@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMERTA ROBOTECH — Kit Edukasi Robotika-IoT Modular Bengkulu</title>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif']
+                    },
+                    colors: {
+                        navy: {
+                            950: '#090E1A',
+                            900: '#0F172A',
+                            800: '#1E3A8A',
+                            700: '#1D4ED8'
+                        },
+                        brandOrange: {
+                            600: '#EA580C',
+                            500: '#F97316',
+                            400: '#FB923C',
+                            50: '#FFF7ED'
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- CSS Kustom Eksplisit Tema Biru Navy & Oranye (Anti-Hilang / Anti-Polos) -->
+    <style>
+        :root {
+            --navy-dark: #0F172A;
+            --navy-main: #1E3A8A;
+            --navy-bright: #1D4ED8;
+            --orange-main: #F97316;
+            --orange-dark: #EA580C;
+            --orange-soft: #FFF7ED;
+            --bg-soft: #F8FAFC;
+        }
+
+        html, body {
+            background-color: var(--bg-soft) !important;
+            color: var(--navy-dark);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .hero-navy-orange {
+            background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 62%, #1D4ED8 100%) !important;
+            color: #FFFFFF !important;
+        }
+
+        .btn-orange-primary {
+            background: linear-gradient(135deg, #F97316 0%, #EA580C 100%) !important;
+            color: #FFFFFF !important;
+            box-shadow: 0 10px 25px -5px rgba(249, 115, 22, 0.4);
+        }
+
+        .btn-orange-primary:hover {
+            background: linear-gradient(135deg, #EA580C 0%, #C2410C 100%) !important;
+        }
+
+        .btn-navy-primary {
+            background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%) !important;
+            color: #FFFFFF !important;
+        }
+
+        .btn-navy-primary:hover {
+            background: linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 100%) !important;
+        }
+
+        .badge-theme-active {
+            background-color: #FFF7ED !important;
+            color: #EA580C !important;
+            border: 1px solid #FDBA74 !important;
+        }
+
+        .card-navy-accent {
+            border-top: 4px solid #1E3A8A !important;
+        }
+
+        .card-orange-accent {
+            border-top: 4px solid #F97316 !important;
+        }
+
+        .nav-active-pill {
+            background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%) !important;
+            color: #FFFFFF !important;
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
+        }
+
+        @keyframes fadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fadeSlide {
+            animation: fadeSlide 0.32s ease-out forwards;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-navy-900">
+
+    <!-- ==================== HEADER & MULTI-PAGE NAVIGATION ==================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+                <!-- Brand Logo + Active Theme Indicator Badge -->
+                <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                    <button onclick="navigateTo('beranda')" class="flex items-center gap-2.5 group text-left">
+                        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white border border-slate-200 overflow-hidden flex items-center justify-center shadow-md group-hover:scale-105 transition-transform shrink-0">
+                            <img src="https://drive.google.com/thumbnail?id=1xV7g9eqmWvH3MoSRb8bwb4lNoeC2IFxF&sz=w400"
+                                 onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1UUTSNh8yC_Ue9nrO-T20YSQvC4_HEoeD&sz=w400';"
+                                 alt="Logo AMERTA ROBOTECH"
+                                 class="w-full h-full object-cover">
+                        </div>
+                        <div class="truncate">
+                            <span class="font-heading font-extrabold text-base sm:text-xl tracking-tight text-navy-900 block leading-none">
+                                AMERTA <span class="text-brandOrange-500">ROBOTECH</span>
+                            </span>
+                            <span class="text-[10px] font-semibold tracking-wider text-navy-800 uppercase">
+                                Universitas Bengkulu • Kit Modular IoT
+                            </span>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Desktop Navigation Links (4 Halaman SPA Terpisah) -->
+                <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-1.5">
+                    <button onclick="navigateTo('beranda')" data-nav="beranda" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold transition-all">
+                        Beranda
+                    </button>
+                    <button onclick="navigateTo('katalog')" data-nav="katalog" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold transition-all">
+                        Katalog
+                    </button>
+                    <button onclick="navigateTo('tentang')" data-nav="tentang" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold transition-all">
+                        Tentang
+                    </button>
+                    <button onclick="navigateTo('kontak')" data-nav="kontak" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold transition-all">
+                        Kontak
+                    </button>
+                </nav>
+
+                <!-- Action Buttons: Instagram, WA, Search, Cart, Mobile Menu -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="https://www.instagram.com/amerta_robotech?utm_source=ig_web_button_share_sheet&knvt=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram @amerta_robotech" class="hidden xl:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-orange-200 bg-brandOrange-50 hover:bg-orange-100 text-brandOrange-600 text-xs font-bold transition-all">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 shrink-0" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                        <span>@amerta_robotech</span>
+                    </a>
+
+                    <button onclick="openDirectWhatsApp('Halo AMERTA ROBOTECH, saya ingin menanyakan katalog kit edukasi robotika-IoT & kemitraan sekolah.')" class="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-navy-800/20 hover:border-brandOrange-500 bg-white text-navy-900 hover:text-brandOrange-600 text-xs font-bold transition-all">
+                        <i data-lucide="message-circle" class="w-4 h-4 text-brandOrange-500"></i>
+                        <span>Chat WA</span>
+                    </button>
+
+                    <button onclick="toggleNavbarSearch()" aria-label="Buka Pencarian" class="p-2.5 rounded-xl bg-slate-100 hover:bg-orange-50 text-navy-900 hover:text-brandOrange-600 transition-colors">
+                        <i data-lucide="search" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                    </button>
+
+                    <button onclick="toggleCartDrawer(true)" aria-label="Buka Keranjang" class="relative p-2.5 rounded-xl btn-navy-primary text-white transition-all shadow-xs">
+                        <i data-lucide="shopping-bag" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                        <span id="cart-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-5 h-5 px-1 rounded-full bg-brandOrange-500 text-white text-[11px] font-extrabold flex items-center justify-center shadow-sm">
+                            0
+                        </span>
+                    </button>
+
+                    <button onclick="toggleMobileMenu()" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 transition-colors">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Expandable Search Bar -->
+            <div id="navbar-search-bar" class="hidden pb-4 transition-all">
+                <div class="relative max-w-xl mx-auto">
+                    <i data-lucide="search" class="w-4 h-4 text-navy-800 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="global-search-input" oninput="handleGlobalSearch(this.value)" placeholder="Cari Kit Inti, Smart Safety, RFID, ESP32, atau Kemitraan Sekolah..." class="w-full pl-10 pr-4 py-2.5 bg-slate-100 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brandOrange-500 focus:bg-white transition-all">
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-1.5 shadow-lg">
+            <div class="px-2 py-1 flex items-center justify-end">
+                <a href="https://www.instagram.com/amerta_robotech?utm_source=ig_web_button_share_sheet&knvt=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-brandOrange-600 inline-flex items-center gap-1.5">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 shrink-0" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                    <span>@amerta_robotech</span>
+                </a>
+            </div>
+            <button onclick="navigateTo('beranda')" data-mobile-nav="beranda" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl text-sm font-semibold transition-colors flex items-center justify-between">
+                <span>Beranda &amp; Keanggotaan Tim</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 opacity-60"></i>
+            </button>
+            <button onclick="navigateTo('katalog')" data-mobile-nav="katalog" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl text-sm font-semibold transition-colors flex items-center justify-between">
+                <span>Katalog Produk</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 opacity-60"></i>
+            </button>
+            <button onclick="navigateTo('tentang')" data-mobile-nav="tentang" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl text-sm font-semibold transition-colors flex items-center justify-between">
+                <span>Tentang AMERTA ROBOTECH</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 opacity-60"></i>
+            </button>
+            <button onclick="navigateTo('kontak')" data-mobile-nav="kontak" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl text-sm font-semibold transition-colors flex items-center justify-between">
+                <span>Kontak &amp; Instagram</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 opacity-60"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN MULTI-PAGE SPA CONTAINER ==================== -->
+    <main class="flex-1">
+
+        <!-- =====================================================================
+             HALAMAN 1: BERANDA (HERO & KEANGGOTAAN / STRUKTUR TIM)
+             ===================================================================== -->
+        <section id="page-beranda" class="page-view animate-fadeSlide">
+            <!-- Hero Biru-Oranye -->
+            <div class="hero-navy-orange text-white py-14 sm:py-20 relative overflow-hidden">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                        <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+                            <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2">
+                                <span class="px-3.5 py-1.5 rounded-full bg-white/15 border border-white/20 text-orange-300 text-xs font-bold">
+                                    AMERTA ROBOTECH • Provinsi Bengkulu
+                                </span>
+                            </div>
+
+                            <h1 class="font-heading text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+                                Kit Edukasi Robotika-IoT <span class="text-orange-400">Modular &amp; Reusable</span> Berbasis Custom Blue PCB
+                            </h1>
+
+                            <p class="text-slate-200 text-sm sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                                Dirancang dengan sistem soket female header tanpa solder mati dan paket pengembangan berjenjang (Arduino Nano hingga IoT ESP32 + QR E-Modul) untuk siswa, mahasiswa, dan sekolah di Bengkulu.
+                            </p>
+
+                            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+                                <button onclick="navigateTo('katalog')" class="btn-orange-primary w-full sm:w-auto px-7 py-3.5 rounded-xl font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2">
+                                    <span>Jelajahi Katalog Kit</span>
+                                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </button>
+                                <button onclick="openDirectWhatsApp('Halo AMERTA ROBOTECH, saya ingin memesan kit edukasi robotika-IoT atau berdiskusi kemitraan sekolah.')" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold text-sm sm:text-base transition-all flex items-center justify-center gap-2">
+                                    <i data-lucide="message-circle" class="w-4 h-4 text-orange-300"></i>
+                                    <span>Pesan via WhatsApp</span>
+                                </button>
+                            </div>
+
+                            <!-- Metrik Utama -->
+                            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/15 max-w-lg mx-auto lg:mx-0">
+                                <div class="bg-white/10 rounded-2xl p-3 border border-white/10">
+                                    <p class="font-heading font-extrabold text-xl sm:text-2xl text-orange-400">46%</p>
+                                    <p class="text-[11px] sm:text-xs text-slate-200">Lebih Hemat Biaya</p>
+                                </div>
+                                <div class="bg-white/10 rounded-2xl p-3 border border-white/10">
+                                    <p class="font-heading font-extrabold text-xl sm:text-2xl text-white">&gt;60%</p>
+                                    <p class="text-[11px] sm:text-xs text-slate-200">Reduksi E-Waste</p>
+                                </div>
+                                <div class="bg-white/10 rounded-2xl p-3 border border-white/10">
+                                    <p class="font-heading font-extrabold text-xl sm:text-2xl text-orange-400">Modular</p>
+                                    <p class="text-[11px] sm:text-xs text-slate-200">Tanpa Solder Mati</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kartu Sorotan Kit Inti -->
+                        <div class="lg:col-span-5">
+                            <div class="bg-white text-navy-900 rounded-3xl p-5 sm:p-6 shadow-2xl card-orange-accent">
+                                <div class="flex items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-100">
+                                    <div class="flex items-center gap-3">
+                                        <img src="https://drive.google.com/thumbnail?id=1UUTSNh8yC_Ue9nrO-T20YSQvC4_HEoeD&sz=w400"
+                                             onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1xV7g9eqmWvH3MoSRb8bwb4lNoeC2IFxF&sz=w400';"
+                                             alt="Emblem AMERTA ROBOTECH"
+                                             class="w-12 h-12 rounded-xl object-cover border border-slate-200 shadow-xs shrink-0">
+                                        <div>
+                                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-brandOrange-600 block">Identitas Resmi</span>
+                                            <span class="font-heading font-extrabold text-sm text-navy-900">AMERTA ROBOTECH</span>
+                                        </div>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-navy-800 text-[11px] font-bold">Bengkulu</span>
+                                </div>
+
+                                <div class="relative rounded-2xl overflow-hidden aspect-[4/3] bg-navy-900 group">
+                                    <img id="hero-kit-img" src="https://drive.google.com/thumbnail?id=1e6gVOFnuY-hFWUS4-oMvuezGnH90fRBb&sz=w900"
+                                         onclick="openProductModal(1)"
+                                         onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1sNt4FNXdXb9f742vhgnpvnOAYb34OuKH&sz=w900';"
+                                         alt="Kit Inti AMERTA ROBOTECH"
+                                         class="w-full h-full object-cover cursor-pointer hover:scale-105 transition-transform duration-500">
+                                    <span class="absolute top-3 left-3 px-3 py-1 rounded-full btn-navy-primary text-xs font-bold pointer-events-none">
+                                        Custom Blue PCB • Level 1
+                                    </span>
+                                    <button type="button" onclick="event.stopPropagation(); stepHeroKitImage(-1)" aria-label="Foto Sebelumnya" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-navy-900/80 hover:bg-brandOrange-500 text-white flex items-center justify-center shadow-md transition-colors">
+                                        <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                                    </button>
+                                    <button type="button" onclick="event.stopPropagation(); stepHeroKitImage(1)" aria-label="Foto Berikutnya" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-navy-900/80 hover:bg-brandOrange-500 text-white flex items-center justify-center shadow-md transition-colors">
+                                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                    </button>
+                                    <div class="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-navy-950/75 px-2.5 py-1 rounded-full">
+                                        <button type="button" onclick="event.stopPropagation(); setHeroKitImage(0)" aria-label="Foto 1" class="hero-kit-dot w-4 h-2 rounded-full bg-brandOrange-500 transition-all"></button>
+                                        <button type="button" onclick="event.stopPropagation(); setHeroKitImage(1)" aria-label="Foto 2" class="hero-kit-dot w-2 h-2 rounded-full bg-white/60 hover:bg-white transition-all"></button>
+                                    </div>
+                                </div>
+                                <div class="mt-4 flex items-center justify-between gap-3">
+                                    <div>
+                                        <span class="text-xs font-bold text-brandOrange-600 uppercase tracking-wider">Produk Unggulan</span>
+                                        <h2 class="font-heading font-extrabold text-lg text-navy-900">KIT INTI (Base Kit Level 1)</h2>
+                                        <button onclick="orderSingleViaWhatsApp(1)" class="font-heading font-extrabold text-sm sm:text-base text-brandOrange-600 hover:text-brandOrange-500 underline underline-offset-4 inline-flex items-center gap-1 mt-0.5 transition-colors">
+                                            <span>More Information</span>
+                                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                                        </button>
+                                    </div>
+                                    <button onclick="openProductModal(1)" class="btn-orange-primary px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold shrink-0">
+                                        Lihat Detail
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bagian Keanggotaan & Struktur Tim AMERTA ROBOTECH -->
+            <div class="py-14 sm:py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-3xl mx-auto mb-12">
+                        <span class="badge-theme-active inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider mb-3">
+                            <i data-lucide="users" class="w-4 h-4"></i>
+                            <span>Keanggotaan &amp; Struktur Tim</span>
+                        </span>
+                        <h2 class="font-heading text-2xl sm:text-4xl font-extrabold text-navy-900">
+                            Tim Inti <span class="text-brandOrange-500">AMERTA ROBOTECH</span>
+                        </h2>
+                        <p class="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
+                            Dikelola oleh mahasiswa Teknik Elektro Universitas Bengkulu yang berpengalaman sebagai asisten laboratorium, mentor robotika, dan peraih prestasi kompetisi ilmiah.
+                        </p>
+                    </div>
+
+                    <!-- 5 Anggota Tim -->
+                    <div id="team-members-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Diisi otomatis via JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             HALAMAN 2: KATALOG (PENCARIAN, FILTER, URUTKAN, & 5 PRODUK RESMI)
+             ===================================================================== -->
+        <section id="page-katalog" class="page-view hidden animate-fadeSlide">
+            <div class="hero-navy-orange text-white py-12 sm:py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div>
+                        <div class="flex items-center gap-2 text-xs text-slate-200 mb-2">
+                            <button onclick="navigateTo('beranda')" class="hover:text-orange-300">Beranda</button>
+                            <span>/</span>
+                            <span class="text-orange-300 font-bold">Katalog Produk</span>
+                        </div>
+                        <h1 class="font-heading text-3xl sm:text-4xl font-extrabold">Katalog Produk AMERTA ROBOTECH</h1>
+                        <p class="text-slate-200 text-sm sm:text-base mt-2 max-w-2xl">
+                            Paket pengembangan berjenjang berbasis Custom Blue PCB modular dan program kemitraan ekstrakurikuler sekolah.
+                        </p>
+                    </div>
+                    <div class="bg-white/15 border border-white/20 rounded-2xl px-5 py-3.5 shrink-0">
+                        <span class="text-xs text-slate-200 block">Status Katalog</span>
+                        <span id="catalog-count-label" class="font-heading font-extrabold text-xl text-orange-300">4 Produk Tersedia</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="py-12 sm:py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <!-- Filter, Pencarian, & Pengurutan -->
+                    <div class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-xs mb-8 card-navy-accent">
+                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                            <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+                                <!-- Diisi otomatis via JavaScript -->
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+                                <div class="relative">
+                                    <i data-lucide="search" class="w-4 h-4 text-navy-800 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                                    <input type="text" id="catalog-search-input" oninput="handleSearch(this.value)" placeholder="Cari produk..." class="w-full sm:w-56 pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brandOrange-500 focus:bg-white">
+                                </div>
+
+                                <select id="sort-select" onchange="handleSort(this.value)" aria-label="Urutkan Produk" class="px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold text-navy-900 focus:outline-none focus:ring-2 focus:ring-brandOrange-500 cursor-pointer">
+                                    <option value="default">Urutan: Standar Level</option>
+                                    <option value="name-asc">Nama: A - Z</option>
+                                    <option value="name-desc">Nama: Z - A</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Grid 5 Produk -->
+                    <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Diisi otomatis via JavaScript -->
+                    </div>
+
+                    <!-- Empty State -->
+                    <div id="empty-state" class="hidden text-center py-14 bg-white rounded-3xl border border-slate-200 mt-6">
+                        <div class="w-14 h-14 rounded-2xl bg-brandOrange-50 text-brandOrange-600 flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="package-search" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-navy-900">Produk tidak ditemukan</h3>
+                        <p class="text-sm text-slate-600 mt-1">Coba kata kunci lain atau reset filter kategori.</p>
+                        <button onclick="resetFilters()" class="btn-navy-primary mt-4 px-5 py-2.5 rounded-xl text-sm font-bold">
+                            Reset Filter
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             HALAMAN 3: TENTANG (KISAH FT UNIB, VISI & 4 MISI, TRAKSI NYATA)
+             ===================================================================== -->
+        <section id="page-tentang" class="page-view hidden animate-fadeSlide">
+            <div class="hero-navy-orange text-white py-12 sm:py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex items-center gap-2 text-xs text-slate-200 mb-2">
+                        <button onclick="navigateTo('beranda')" class="hover:text-orange-300">Beranda</button>
+                        <span>/</span>
+                        <span class="text-orange-300 font-bold">Tentang Kami</span>
+                    </div>
+                    <h1 class="font-heading text-3xl sm:text-4xl font-extrabold">Tentang AMERTA ROBOTECH</h1>
+                    <p class="text-slate-200 text-sm sm:text-base mt-2 max-w-3xl">
+                        Lahir dari Fakultas Teknik Universitas Bengkulu untuk menghadirkan perangkat praktik robotika-IoT modular, hemat biaya, dan ramah lingkungan bagi pelajar di Provinsi Bengkulu.
+                    </p>
+                </div>
+            </div>
+
+            <div class="py-12 sm:py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+                    <!-- Kisah Usaha & Keunggulan Anti-Solder Mati -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                        <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xs card-navy-accent space-y-4">
+                            <span class="badge-theme-active inline-block px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider">
+                                Kisah Usaha • Fakultas Teknik Universitas Bengkulu
+                            </span>
+                            <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-navy-900">
+                                Inovasi Modular-Reusable PCB Anti-Solder Mati
+                            </h2>
+                            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                                Dikembangkan oleh mahasiswa Teknik Elektro Universitas Bengkulu, <strong>AMERTA ROBOTECH</strong> menjawab tantangan keterbatasan fasilitas praktikum, ketergantungan pengiriman luar daerah, serta kerusakan komponen akibat penyolderan berulang.
+                            </p>
+                            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                                Melalui papan induk <strong>Custom Blue PCB bersoket female header</strong> dan sistem ekspansi bertingkat (Smart Safety, Smart RFID, dan IoT Cloud ESP32), pengguna dapat menghemat biaya hingga <strong>46%</strong> dan menekan limbah elektronik (<strong>e-waste &gt;60%</strong>).
+                            </p>
+                        </div>
+
+                        <!-- Visi & 4 Misi -->
+                        <div class="lg:col-span-5 hero-navy-orange text-white rounded-3xl p-6 sm:p-8 shadow-xl space-y-5">
+                            <div>
+                                <span class="px-3 py-1 rounded-full bg-brandOrange-500 text-white text-xs font-extrabold uppercase tracking-wider">
+                                    Visi
+                                </span>
+                                <p class="font-heading font-bold text-base sm:text-lg text-white mt-3 leading-relaxed">
+                                    Menjadi pelopor kit edukasi robotika dan IoT modular berbasis perangkat keras reusable dan QR E-Modul yang inklusif dan berkelanjutan di Provinsi Bengkulu.
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-white/15 space-y-2.5">
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-orange-300 block">
+                                    4 Misi Utama
+                                </span>
+                                <ul class="space-y-2 text-xs sm:text-sm text-slate-100">
+                                    <li class="flex items-start gap-2">
+                                        <span class="w-5 h-5 rounded-full bg-brandOrange-500 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                        <span>Menyediakan Custom Blue PCB bersoket modular plug-and-play tanpa solder mati.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="w-5 h-5 rounded-full bg-brandOrange-500 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                        <span>Menghadirkan paket ekspansi berjenjang untuk menghemat biaya 46% dan e-waste &gt;60%.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="w-5 h-5 rounded-full bg-brandOrange-500 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                                        <span>Menyediakan QR E-Modul digital paperless yang mendukung pembelajaran dan Projek P5.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="w-5 h-5 rounded-full bg-brandOrange-500 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
+                                        <span>Memperkuat pendampingan ekstrakurikuler robotika bersama sekolah dan komunitas lokal.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Validasi Traksi Nyata -->
+                    <div>
+                        <div class="mb-6">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-brandOrange-600">Validasi Lapangan</span>
+                            <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-navy-900 mt-1">Rekam Jejak &amp; Traksi AMERTA ROBOTECH</h2>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs card-navy-accent space-y-2.5">
+                                <div class="w-11 h-11 rounded-2xl btn-navy-primary flex items-center justify-center text-orange-400">
+                                    <i data-lucide="school" class="w-5 h-5"></i>
+                                </div>
+                                <h3 class="font-heading font-bold text-lg text-navy-900">SMPN 2 Kota Bengkulu</h3>
+                                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                    Pendampingan dan pelatihan ekstrakurikuler robotika siswa secara rutin menggunakan kit dan modul ajar AMERTA ROBOTECH.
+                                </p>
+                            </div>
+
+                            <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs card-orange-accent space-y-2.5">
+                                <div class="w-11 h-11 rounded-2xl btn-orange-primary flex items-center justify-center text-white">
+                                    <i data-lucide="award" class="w-5 h-5"></i>
+                                </div>
+                                <h3 class="font-heading font-bold text-lg text-navy-900">Semarak Merah Putih / Expo FT UNIB</h3>
+                                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                    Pameran dan demonstrasi langsung perangkat kit modular serta proyek sensor di lingkungan Fakultas Teknik Universitas Bengkulu.
+                                </p>
+                            </div>
+
+                            <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs card-navy-accent space-y-2.5">
+                                <div class="w-11 h-11 rounded-2xl btn-navy-primary flex items-center justify-center text-orange-400">
+                                    <i data-lucide="network" class="w-5 h-5"></i>
+                                </div>
+                                <h3 class="font-heading font-bold text-lg text-navy-900">Jejaring ROCI Bengkulu</h3>
+                                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                    Kolaborasi bersama jejaring komunitas robotika dan pegiat teknologi di Bengkulu untuk memperluas edukasi STEM dan IoT.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             HALAMAN 4: KONTAK (WORKSHOP FT UNIB, INSTAGRAM, & FORMULIR WA)
+             ===================================================================== -->
+        <section id="page-kontak" class="page-view hidden animate-fadeSlide">
+            <div class="hero-navy-orange text-white py-12 sm:py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex items-center gap-2 text-xs text-slate-200 mb-2">
+                        <button onclick="navigateTo('beranda')" class="hover:text-orange-300">Beranda</button>
+                        <span>/</span>
+                        <span class="text-orange-300 font-bold">Kontak</span>
+                    </div>
+                    <h1 class="font-heading text-3xl sm:text-4xl font-extrabold">Kontak AMERTA ROBOTECH</h1>
+                    <p class="text-slate-200 text-sm sm:text-base mt-2 max-w-2xl">
+                        Hubungi kami untuk pemesanan kit modular, konsultasi teknis, atau kemitraan ekstrakurikuler sekolah di Provinsi Bengkulu.
+                    </p>
+                </div>
+            </div>
+
+            <div class="py-12 sm:py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                        <!-- Informasi Workshop & Instagram -->
+                        <div class="lg:col-span-5 hero-navy-orange text-white rounded-3xl p-6 sm:p-8 shadow-xl space-y-6">
+                            <div>
+                                <h2 class="font-heading font-bold text-xl">Informasi Alamat &amp; Kanal Resmi</h2>
+                                <p class="text-slate-200 text-sm mt-1">AMERTA ROBOTECH • Layanan Cepat Bengkulu</p>
+                            </div>
+
+                            <div class="space-y-4">
+                                <div class="flex items-start gap-3.5">
+                                    <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center text-orange-300 shrink-0">
+                                        <i data-lucide="wrench" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-slate-300 uppercase tracking-wider font-bold">Alamat Workshop</p>
+                                        <a href="https://maps.app.goo.gl/dzkz1oSg2iisnuuY9" target="_blank" rel="noopener noreferrer" class="text-sm text-orange-300 hover:text-orange-200 font-bold underline underline-offset-4 inline-flex items-center gap-1.5 mt-0.5">
+                                            <span>Buka Lokasi Workshop di Google Maps</span>
+                                            <i data-lucide="external-link" class="w-3.5 h-3.5 shrink-0"></i>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-3.5">
+                                    <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center text-orange-300 shrink-0">
+                                        <i data-lucide="map-pin" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-slate-300 uppercase tracking-wider font-bold">Alamat Kampus</p>
+                                        <p class="text-sm text-white mt-0.5">Fakultas Teknik, Universitas Bengkulu, Jl. W.R. Supratman, Kandang Limun, Kota Bengkulu</p>
+                                        <a href="https://maps.app.goo.gl/XmLDoP8FgUMTp9d18" target="_blank" rel="noopener noreferrer" class="text-xs text-orange-300 hover:text-orange-200 font-bold underline underline-offset-4 inline-flex items-center gap-1 mt-1">
+                                            <span>Buka Lokasi Kampus di Google Maps</span>
+                                            <i data-lucide="external-link" class="w-3.5 h-3.5 shrink-0"></i>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-3.5">
+                                    <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center text-orange-300 shrink-0">
+                                        <i data-lucide="phone" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-slate-300 uppercase tracking-wider font-bold">WhatsApp Pemesanan &amp; Kemitraan</p>
+                                        <a href="https://wa.me/6282306734008" target="_blank" rel="noopener noreferrer" class="text-sm text-orange-300 hover:text-orange-200 font-bold underline underline-offset-4 inline-flex items-center gap-1 mt-0.5">
+                                            <span>+62 823-0673-4008</span>
+                                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="pt-4 border-t border-white/15 space-y-2.5">
+                                <button onclick="openDirectWhatsApp('Halo AMERTA ROBOTECH, saya ingin berkonsultasi langsung terkait produk dan kemitraan sekolah.')" class="btn-orange-primary w-full py-3.5 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2">
+                                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                    <span>Chat Langsung via WhatsApp</span>
+                                </button>
+                                <a href="https://www.instagram.com/amerta_robotech?utm_source=ig_web_button_share_sheet&knvt=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 text-orange-300 shrink-0" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                                    <span>Buka Instagram @amerta_robotech</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Formulir Kontak / Pemesanan / Kemitraan -->
+                        <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xs card-orange-accent">
+                            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                                <div>
+                                    <h2 class="font-heading font-bold text-xl text-navy-900">Formulir Kontak, Pemesanan &amp; Kemitraan</h2>
+                                    <p class="text-sm text-slate-600 mt-1">Data formulir langsung tersimpan ke <strong>Google Sheets</strong> atau teruskan ke WhatsApp AMERTA ROBOTECH.</p>
+                                </div>
+                                <button type="button" onclick="toggleSheetsConfigPanel()" class="self-start inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-orange-50 text-navy-800 hover:text-brandOrange-600 border border-slate-200 text-xs font-bold transition-colors shrink-0">
+                                    <span id="sheets-status-dot" class="w-2 h-2 rounded-full bg-amber-500"></span>
+                                    <span id="sheets-status-label">Setup Google Sheets</span>
+                                </button>
+                            </div>
+
+                            <!-- Panel Konfigurasi Google Apps Script Web App URL -->
+                            <div id="sheets-config-panel" class="hidden mt-4 p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                                <div class="flex items-start justify-between gap-2">
+                                    <div>
+                                        <p class="text-xs font-extrabold uppercase tracking-wider text-navy-900">Koneksi Google Apps Script Web App URL</p>
+                                        <p class="text-xs text-slate-600 mt-0.5">Tempel URL deployment Web App (<code class="text-[11px] bg-white px-1.5 py-0.5 rounded border border-slate-200">https://script.google.com/macros/s/.../exec</code>) agar tombol <strong>Kirim Pesan</strong> langsung menyimpan baris baru ke Google Sheets.</p>
+                                    </div>
+                                    <button type="button" onclick="toggleSheetsConfigPanel()" aria-label="Tutup Pengaturan" class="text-slate-400 hover:text-navy-900 p-1">
+                                        <i data-lucide="x" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                                <div class="flex flex-col sm:flex-row gap-2">
+                                    <input type="url" id="sheets-url-input" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="flex-1 px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-brandOrange-500">
+                                    <button type="button" onclick="saveSheetsWebAppUrl()" class="btn-navy-primary px-4 py-2.5 rounded-xl text-xs font-bold shrink-0">
+                                        Simpan URL
+                                    </button>
+                                </div>
+                            </div>
+
+                            <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4 mt-6">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="contact-name" class="block text-sm font-bold text-navy-900 mb-1.5">Nama Lengkap *</label>
+                                        <input type="text" id="contact-name" required placeholder="Nama Anda" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brandOrange-500 focus:bg-white">
+                                    </div>
+                                    <div>
+                                        <label for="contact-org" class="block text-sm font-bold text-navy-900 mb-1.5">Alamat *</label>
+                                        <input type="text" id="contact-org" required placeholder="Alamat Anda" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brandOrange-500 focus:bg-white">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="contact-topic" class="block text-sm font-bold text-navy-900 mb-1.5">Keperluan</label>
+                                    <select id="contact-topic" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brandOrange-500 focus:bg-white">
+                                        <option value="Pemesanan Kit / Expansion Pack">Pemesanan Kit / Expansion Pack</option>
+                                        <option value="Kemitraan Ekskul Sekolah">Kemitraan Ekskul Sekolah</option>
+                                        <option value="Konsultasi Teknis & E-Modul">Konsultasi Teknis &amp; E-Modul</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label for="contact-message" class="block text-sm font-bold text-navy-900 mb-1.5">Pesan / Detail Kebutuhan *</label>
+                                    <textarea id="contact-message" rows="4" required placeholder="Tuliskan detail paket, jumlah unit, atau pertanyaan kemitraan..." class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brandOrange-500 focus:bg-white resize-none"></textarea>
+                                </div>
+
+                                <div class="flex flex-col sm:flex-row items-center gap-3 pt-2">
+                                    <button type="submit" id="contact-submit-btn" class="btn-navy-primary w-full sm:w-auto px-6 py-3.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 disabled:opacity-60">
+                                        <i data-lucide="send" class="w-4 h-4 text-orange-400"></i>
+                                        <span id="contact-submit-label">Kirim Pesan</span>
+                                    </button>
+                                    <button type="button" onclick="sendContactViaWhatsApp()" class="btn-orange-primary w-full sm:w-auto px-6 py-3.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2">
+                                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                        <span>Teruskan ke WhatsApp</span>
+                                    </button>
+                                </div>
+                            </form>
+
+                            <div id="contact-warning" class="hidden mt-5 p-4 rounded-2xl bg-amber-50 border border-amber-300 text-navy-900 flex items-start gap-3">
+                                <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
+                                <div class="text-sm space-y-2">
+                                    <p class="font-bold text-navy-900">URL Google Apps Script Belum Dikonfigurasi</p>
+                                    <p class="text-slate-700">Tempel Web App URL Google Apps Script Anda pada tombol <strong>Setup Google Sheets</strong> di pojok kanan atas formulir atau pada konstanta <code class="text-xs bg-white px-1.5 py-0.5 rounded border border-amber-200">GOOGLE_SHEETS_WEB_APP_URL</code> di kode HTML.</p>
+                                    <button type="button" onclick="toggleSheetsConfigPanel(true)" class="px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold">
+                                        Buka Setup Google Sheets Sekarang
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div id="contact-feedback" class="hidden mt-5 p-4 rounded-2xl bg-emerald-50 border border-emerald-300 text-navy-900 flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+                                <div class="text-sm space-y-2.5 flex-1">
+                                    <div>
+                                        <p class="font-bold text-navy-900">Data Berhasil Tersimpan ke Google Sheets!</p>
+                                        <p class="text-slate-700 mt-0.5">Pesanan atau pesan Anda telah tercatat otomatis ke spreadsheet <strong>AMERTA ROBOTECH</strong>. Ingin respon lebih cepat? Teruskan juga salinan pesan ke WhatsApp admin.</p>
+                                    </div>
+                                    <button type="button" onclick="sendLastSubmittedToWhatsApp()" class="btn-orange-primary inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold">
+                                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                        <span>Teruskan ke WhatsApp</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="hero-navy-orange text-slate-200 py-8 border-t border-white/10 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3 text-center md:text-left">
+                <img src="https://drive.google.com/thumbnail?id=1xV7g9eqmWvH3MoSRb8bwb4lNoeC2IFxF&sz=w400"
+                     onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1UUTSNh8yC_Ue9nrO-T20YSQvC4_HEoeD&sz=w400';"
+                     alt="Logo AMERTA ROBOTECH"
+                     class="w-10 h-10 rounded-xl object-cover bg-white border border-white/20 shrink-0">
+                <div>
+                    <span class="font-heading font-extrabold text-base text-white">AMERTA <span class="text-orange-400">ROBOTECH</span></span>
+                    <p class="text-xs text-slate-300">Fakultas Teknik, Universitas Bengkulu • Provinsi Bengkulu</p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap justify-center items-center gap-4 text-xs sm:text-sm font-semibold">
+                <button onclick="navigateTo('beranda')" class="hover:text-orange-300">Beranda</button>
+                <button onclick="navigateTo('katalog')" class="hover:text-orange-300">Katalog</button>
+                <button onclick="navigateTo('tentang')" class="hover:text-orange-300">Tentang</button>
+                <button onclick="navigateTo('kontak')" class="hover:text-orange-300">Kontak</button>
+                <a href="https://www.instagram.com/amerta_robotech?utm_source=ig_web_button_share_sheet&knvt=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="text-orange-300 hover:text-orange-200 inline-flex items-center gap-1.5">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 shrink-0" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                    <span>@amerta_robotech</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <button onclick="openDirectWhatsApp('Halo AMERTA ROBOTECH, saya ingin bertanya tentang kit edukasi robotika-IoT.')" aria-label="Chat WhatsApp" class="btn-orange-primary fixed bottom-6 right-6 z-40 flex items-center gap-2 p-3.5 sm:px-5 sm:py-3.5 rounded-full font-bold text-sm transition-transform hover:scale-105">
+        <i data-lucide="message-circle" class="w-5 h-5"></i>
+        <span class="hidden sm:inline">WhatsApp</span>
+    </button>
+
+    <!-- ==================== MODAL DETAIL PRODUK ==================== -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-navy-950/75 backdrop-blur-xs p-4 sm:p-6">
+        <div class="min-h-full flex items-center justify-center">
+            <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200 animate-fadeSlide relative my-4">
+                <button onclick="closeProductModal()" aria-label="Tutup Modal" class="fixed sm:absolute top-6 right-6 sm:top-4 sm:right-4 z-20 w-10 h-10 rounded-full bg-navy-900/90 hover:bg-brandOrange-500 text-white flex items-center justify-center shadow-lg transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+
+                <div class="relative bg-navy-900 group flex items-center justify-center">
+                    <img id="modal-img" src="" alt="Detail Produk" class="w-full h-auto max-h-[75vh] object-contain transition-opacity duration-200">
+                    <button id="modal-prev-btn" onclick="stepModalImage(-1)" aria-label="Foto Sebelumnya" class="hidden absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-navy-900/80 hover:bg-brandOrange-500 text-white items-center justify-center shadow-md transition-colors">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+                    <button id="modal-next-btn" onclick="stepModalImage(1)" aria-label="Foto Berikutnya" class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-navy-900/80 hover:bg-brandOrange-500 text-white items-center justify-center shadow-md transition-colors">
+                        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                    </button>
+                    <span id="modal-category" class="absolute bottom-4 left-4 px-3 py-1 rounded-full btn-navy-primary text-xs font-bold"></span>
+                    <span id="modal-photo-counter" class="hidden absolute bottom-4 right-4 px-2.5 py-1 rounded-full bg-navy-950/80 text-white text-xs font-bold"></span>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-5">
+                    <!-- Thumbnail Galeri Multi-Foto -->
+                    <div id="modal-thumbnails" class="hidden flex items-center gap-2.5 overflow-x-auto pb-1 no-scrollbar"></div>
+
+                    <div>
+                        <h2 id="modal-title" class="font-heading font-extrabold text-xl sm:text-2xl text-navy-900"></h2>
+                        <button id="modal-price-btn" class="font-heading font-extrabold text-lg text-brandOrange-600 hover:text-brandOrange-500 underline underline-offset-4 inline-flex items-center gap-1.5 mt-1.5 transition-colors">
+                            <span>More Information</span>
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <p id="modal-desc" class="text-sm text-slate-600 leading-relaxed"></p>
+
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-navy-900 mb-2.5">Spesifikasi &amp; Kelengkapan:</h3>
+                        <ul id="modal-specs" class="space-y-2 text-xs sm:text-sm text-slate-700"></ul>
+                    </div>
+
+                    <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                        <div class="flex items-center justify-between sm:justify-start bg-slate-100 rounded-xl p-1 border border-slate-300">
+                            <button onclick="changeModalQty(-1)" class="w-9 h-9 rounded-lg bg-white text-navy-900 font-bold hover:bg-slate-50">-</button>
+                            <span id="modal-qty" class="w-10 text-center font-extrabold text-sm text-navy-900">1</span>
+                            <button onclick="changeModalQty(1)" class="w-9 h-9 rounded-lg bg-white text-navy-900 font-bold hover:bg-slate-50">+</button>
+                        </div>
+
+                        <button id="modal-add-cart-btn" class="btn-navy-primary flex-1 py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2">
+                            <i data-lucide="shopping-cart" class="w-4 h-4 text-orange-400"></i>
+                            <span>Tambah ke Keranjang</span>
+                        </button>
+
+                        <button id="modal-wa-btn" class="btn-orange-primary flex-1 py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            <span>Pesan via WA</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== KERANJANG SLIDE-OVER DRAWER ==================== -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+        <div onclick="toggleCartDrawer(false)" class="absolute inset-0 bg-navy-950/65 backdrop-blur-xs"></div>
+        <aside class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col animate-fadeSlide">
+            <div class="p-5 border-b border-white/10 flex items-center justify-between hero-navy-orange text-white">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="shopping-bag" class="w-5 h-5 text-orange-400"></i>
+                    <h2 class="font-heading font-bold text-lg">Keranjang Pesanan</h2>
+                </div>
+                <button onclick="toggleCartDrawer(false)" aria-label="Tutup Keranjang" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+            <div id="cart-footer" class="hidden p-5 border-t border-slate-200 bg-slate-50 space-y-4">
+                <div class="space-y-2.5">
+                    <input type="text" id="checkout-name" placeholder="Nama Pemesan / Sekolah *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brandOrange-500">
+                    <input type="text" id="checkout-address" placeholder="Alamat di Bengkulu" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brandOrange-500">
+                </div>
+
+                <div class="flex items-center justify-between pt-2 border-t border-slate-200">
+                    <span class="text-sm font-semibold text-slate-600">Info Harga &amp; Penawaran</span>
+                    <button onclick="openDirectWhatsApp('Halo AMERTA ROBOTECH, saya ingin meminta informasi harga dan penawaran untuk item di keranjang saya.')" class="font-heading font-extrabold text-sm text-brandOrange-600 hover:text-brandOrange-500 underline underline-offset-4 inline-flex items-center gap-1">
+                        <span>More Information</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <button onclick="checkoutViaWhatsApp()" class="btn-orange-primary w-full py-3.5 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    <span>Checkout via WhatsApp</span>
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast-notification" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 px-5 py-3 rounded-2xl btn-navy-primary text-white text-sm font-semibold shadow-2xl">
+        <i data-lucide="check-circle" class="w-4 h-4 text-orange-400"></i>
+        <span id="toast-message">Berhasil</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        const WHATSAPP_NUMBER = "6282306734008";
+        // Web App URL Google Apps Script aktif untuk rekap pesanan & kontak otomatis
+        const GOOGLE_SHEETS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwI2dPzaaCuNJa6L7egd0i7TpvyJQ177ivTms1RgWd2vZiRfn_Fs10ep2zI81rwf4Pm/exec';
+        const SHEETS_STORAGE_KEY = 'amerta_robotech_sheets_webapp_url';
+        let lastSubmittedPayload = null;
+
+        // Struktur Keanggotaan & Tim AMERTA ROBOTECH
+        const teamMembers = [
+            {
+                name: "Tofik Aji Jaya Wardana",
+                npm: "NPM. G1D024049",
+                role: "Ketua Tim / CEO & Lead Engineer",
+                initials: "TA",
+                highlights: "Mentor Robotik • Juara 1 PIM UNIB 2025",
+                accent: "navy"
+            },
+            {
+                name: "M. Aghenia Nuhansah",
+                npm: "NPM. G1D024036",
+                role: "CTO & R&D Expansion",
+                initials: "AN",
+                highlights: "Mentor Robotik • Juara 2 UPC 2025",
+                accent: "orange"
+            },
+            {
+                name: "Sasa Nabila",
+                npm: "NPM. G1D024034",
+                role: "CMO / CFO",
+                initials: "SN",
+                highlights: "Juara 3 LKTI Nasional • Asisten Lab Pengukuran & Sistem Tenaga Listrik",
+                accent: "navy"
+            },
+            {
+                name: "Najwa Kanaya Riyandi",
+                npm: "NPM. G1D024009",
+                role: "COO & Edu-Content Lead",
+                initials: "NK",
+                highlights: "Juara 2 Esai UNDIP • Asisten Lab Konversi Energi Listrik",
+                accent: "orange"
+            },
+            {
+                name: "Angga Satria Deswara",
+                npm: "NPM. G1D024053",
+                role: "Head of Field Ops",
+                initials: "AS",
+                highlights: "Mentor Instalatir • Asisten Lab Konversi Energi Listrik",
+                accent: "navy"
+            }
+        ];
+
+        // 4 Produk Resmi AMERTA ROBOTECH
+        const products = [
+            {
+                id: 1,
+                name: "KIT INTI (Base Kit Level 1)",
+                category: "Kit Inti",
+                badge: "Level 1 • Dasar",
+                price: 285000,
+                images: [
+                    "https://drive.google.com/thumbnail?id=1e6gVOFnuY-hFWUS4-oMvuezGnH90fRBb&sz=w900",
+                    "https://drive.google.com/thumbnail?id=1sNt4FNXdXb9f742vhgnpvnOAYb34OuKH&sz=w900"
+                ],
+                image: "https://drive.google.com/thumbnail?id=1e6gVOFnuY-hFWUS4-oMvuezGnH90fRBb&sz=w900",
+                fallbackImage: "https://drive.google.com/thumbnail?id=1sNt4FNXdXb9f742vhgnpvnOAYb34OuKH&sz=w900",
+                shortDesc: "Arduino Nano Type-C, Custom Blue PCB bersoket female header, LCD 16x2 I2C, LED, Buzzer, boks Royal Foam, Sensor DHT22 & Soil Moisture, serta QR E-Modul.",
+                specs: [
+                    "Mikrokontroler Arduino Nano Type-C",
+                    "Custom Blue PCB bersoket female header (plug-and-play tanpa solder mati)",
+                    "Layar LCD 16x2 I2C, LED, & Buzzer",
+                    "Sensor DHT22 (suhu & kelembapan) & Soil Moisture (kelembapan tanah)",
+                    "Boks Royal Foam pelindung & QR E-Modul digital"
+                ]
+            },
+            {
+                id: 2,
+                name: "EXPANSION PACK 2A - Smart Safety",
+                category: "Expansion Pack",
+                badge: "Level 2A • Safety",
+                price: 95000,
+                images: [
+                    "https://drive.google.com/thumbnail?id=1UUqbtMRrppGP_noEjIOg-ot_VHlQMnpF&sz=w800",
+                    "https://drive.google.com/thumbnail?id=1EIczSVpeBtxda-tKPsgDIn1yqgDKYB2T&sz=w800",
+                    "https://drive.google.com/thumbnail?id=1VIFsX9YScvIp4JVuS5mAzHpT2F7kjxrv&sz=w800"
+                ],
+                image: "https://drive.google.com/thumbnail?id=1UUqbtMRrppGP_noEjIOg-ot_VHlQMnpF&sz=w800",
+                fallbackImage: "https://drive.google.com/thumbnail?id=1EIczSVpeBtxda-tKPsgDIn1yqgDKYB2T&sz=w800",
+                fallbackImage2: "https://drive.google.com/thumbnail?id=1VIFsX9YScvIp4JVuS5mAzHpT2F7kjxrv&sz=w800",
+                shortDesc: "Paket ekspansi plug-and-play dengan Sensor Gas MQ-2 & Flame Sensor Api, konektor siap pasang ke Kit Inti, dan QR E-Modul.",
+                specs: [
+                    "Sensor Gas MQ-2 & Flame Sensor Api",
+                    "Konektor plug-and-play kompatibel langsung dengan Kit Inti",
+                    "QR E-Modul proyek sistem deteksi gas & api"
+                ]
+            },
+            {
+                id: 3,
+                name: "EXPANSION PACK 2B - Smart RFID",
+                category: "Expansion Pack",
+                badge: "Level 2B • RFID",
+                price: 90000,
+                images: [
+                    "https://drive.google.com/thumbnail?id=1tPMUvEl2E3Jlv9R5QFWWuS6pwxIpOiJc&sz=w800",
+                    "https://drive.google.com/thumbnail?id=1rGbsoIVxGBnbaYLKwWc4-G04BqTWwKOa&sz=w800"
+                ],
+                image: "https://drive.google.com/thumbnail?id=1tPMUvEl2E3Jlv9R5QFWWuS6pwxIpOiJc&sz=w800",
+                fallbackImage: "https://drive.google.com/thumbnail?id=1rGbsoIVxGBnbaYLKwWc4-G04BqTWwKOa&sz=w800",
+                shortDesc: "Modul RFID MFRC-522 + Kartu/Tag Pintar plug-and-play dan QR E-Modul untuk proyek presensi digital & smart lock.",
+                specs: [
+                    "Modul RFID MFRC-522 + Kartu/Tag Pintar",
+                    "Koneksi soket plug-and-play tanpa solder mati",
+                    "QR E-Modul aplikasi presensi & smart lock"
+                ]
+            },
+            {
+                id: 4,
+                name: "EXPANSION PACK 3 - IoT Cloud ESP32",
+                category: "Expansion Pack",
+                badge: "Level 3 • IoT ESP32",
+                price: 145000,
+                images: [
+                    "https://drive.google.com/thumbnail?id=1ag6eFIqNYqvrYFGWu2syiHnGExYZ318Z&sz=w800",
+                    "https://drive.google.com/thumbnail?id=1SeQGG3XsFIIPAYXxSoThZZylrYi2SjRi&sz=w800"
+                ],
+                image: "https://drive.google.com/thumbnail?id=1ag6eFIqNYqvrYFGWu2syiHnGExYZ318Z&sz=w800",
+                fallbackImage: "https://drive.google.com/thumbnail?id=1SeQGG3XsFIIPAYXxSoThZZylrYi2SjRi&sz=w800",
+                shortDesc: "ESP32 WiFi/Bluetooth Type-C dengan integrasi Blynk/MQTT serta opsi pengembangan robot 2WD baterai 18650.",
+                specs: [
+                    "Mikrokontroler ESP32 WiFi/Bluetooth Type-C",
+                    "Integrasi dasbor Blynk & protokol MQTT",
+                    "Mendukung opsi pengembangan robot 2WD baterai 18650"
+                ]
+            }
+        ];
+
+        let activeCategory = "Semua";
+        let searchQuery = "";
+        let sortOption = "default";
+        let cart = [];
+        let modalQty = 1;
+        let cardImageIndex = {};
+        let heroKitImageIdx = 0;
+        let currentModalProduct = null;
+        let currentModalImageIdx = 0;
+
+        function setHeroKitImage(idx) {
+            const kit = products.find(p => p.id === 1);
+            if (!kit || !kit.images) return;
+            heroKitImageIdx = (idx + kit.images.length) % kit.images.length;
+            const imgEl = document.getElementById("hero-kit-img");
+            if (imgEl) {
+                imgEl.src = kit.images[heroKitImageIdx];
+            }
+            document.querySelectorAll(".hero-kit-dot").forEach((dot, i) => {
+                if (i === heroKitImageIdx) {
+                    dot.classList.add("bg-brandOrange-500", "w-4");
+                    dot.classList.remove("bg-white/60", "w-2");
+                } else {
+                    dot.classList.remove("bg-brandOrange-500", "w-4");
+                    dot.classList.add("bg-white/60", "w-2");
+                }
+            });
+        }
+
+        function stepHeroKitImage(delta) {
+            setHeroKitImage(heroKitImageIdx + delta);
+        }
+
+        // Multi-Page Navigation (SPA)
+        function navigateTo(pageId) {
+            const pages = document.querySelectorAll(".page-view");
+            pages.forEach(p => p.classList.add("hidden"));
+
+            const target = document.getElementById(`page-${pageId}`);
+            if (target) {
+                target.classList.remove("hidden");
+            }
+
+            // Update Desktop Nav Active State
+            document.querySelectorAll(".nav-link").forEach(btn => {
+                if (btn.dataset.nav === pageId) {
+                    btn.classList.add("nav-active-pill");
+                    btn.classList.remove("text-slate-600", "hover:bg-slate-100");
+                } else {
+                    btn.classList.remove("nav-active-pill");
+                    btn.classList.add("text-slate-600", "hover:bg-slate-100");
+                }
+            });
+
+            // Update Mobile Nav Active State
+            document.querySelectorAll(".mobile-nav-link").forEach(btn => {
+                if (btn.dataset.mobileNav === pageId) {
+                    btn.classList.add("bg-brandOrange-50", "text-brandOrange-600");
+                    btn.classList.remove("text-navy-900", "hover:bg-slate-50");
+                } else {
+                    btn.classList.remove("bg-brandOrange-50", "text-brandOrange-600");
+                    btn.classList.add("text-navy-900", "hover:bg-slate-50");
+                }
+            });
+
+            // Tutup menu mobile otomatis jika terbuka
+            const mobileMenu = document.getElementById("mobile-menu");
+            if (mobileMenu && !mobileMenu.classList.contains("hidden")) {
+                mobileMenu.classList.add("hidden");
+            }
+
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById("mobile-menu");
+            if (mobileMenu) mobileMenu.classList.toggle("hidden");
+        }
+
+        function toggleNavbarSearch() {
+            const bar = document.getElementById("navbar-search-bar");
+            if (!bar) return;
+            bar.classList.toggle("hidden");
+            if (!bar.classList.contains("hidden")) {
+                const inp = document.getElementById("global-search-input");
+                if (inp) inp.focus();
+            }
+        }
+
+        function handleGlobalSearch(val) {
+            searchQuery = val;
+            const catInput = document.getElementById("catalog-search-input");
+            if (catInput) catInput.value = val;
+            navigateTo("katalog");
+            renderProducts();
+        }
+
+        function handleSearch(val) {
+            searchQuery = val;
+            const globalInput = document.getElementById("global-search-input");
+            if (globalInput) globalInput.value = val;
+            renderProducts();
+        }
+
+        function handleSort(val) {
+            sortOption = val;
+            renderProducts();
+        }
+
+        function resetFilters() {
+            activeCategory = "Semua";
+            searchQuery = "";
+            sortOption = "default";
+            const catInput = document.getElementById("catalog-search-input");
+            const globalInput = document.getElementById("global-search-input");
+            const sortSelect = document.getElementById("sort-select");
+            if (catInput) catInput.value = "";
+            if (globalInput) globalInput.value = "";
+            if (sortSelect) sortSelect.value = "default";
+            renderCategoryTabs();
+            renderProducts();
+        }
+
+        // Render Keanggotaan Tim di Halaman Beranda
+        function renderTeamMembers() {
+            const container = document.getElementById("team-members-container");
+            if (!container) return;
+
+            container.innerHTML = teamMembers.map(member => `
+                <article class="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs hover:shadow-lg transition-all ${member.accent === "navy" ? "card-navy-accent" : "card-orange-accent"} flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3.5 mb-4">
+                            <div class="w-13 h-13 w-12 h-12 rounded-2xl ${member.accent === "navy" ? "btn-navy-primary text-orange-300" : "btn-orange-primary text-white"} font-heading font-extrabold text-base flex items-center justify-center shrink-0 shadow-sm">
+                                ${member.initials}
+                            </div>
+                            <div class="min-w-0">
+                                <span class="text-[11px] font-extrabold uppercase tracking-wider ${member.accent === "navy" ? "text-navy-800" : "text-brandOrange-600"} block truncate">
+                                    ${member.role}
+                                </span>
+                                <h3 class="font-heading font-extrabold text-base sm:text-lg text-navy-900 truncate">
+                                    ${member.name}
+                                </h3>
+                                <span class="text-xs font-semibold text-slate-500">${member.npm}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pt-3.5 border-t border-slate-100 flex items-center gap-2 text-xs text-slate-600">
+                        <i data-lucide="award" class="w-4 h-4 text-brandOrange-500 shrink-0"></i>
+                        <span>${member.highlights}</span>
+                    </div>
+                </article>
+            `).join("");
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        // Render Tab Kategori Katalog
+        function renderCategoryTabs() {
+            const container = document.getElementById("category-tabs");
+            if (!container) return;
+
+            const categories = ["Semua", ...new Set(products.map(p => p.category))];
+            container.innerHTML = categories.map(cat => {
+                const isActive = activeCategory === cat;
+                return `
+                    <button onclick="selectCategory('${cat}')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all ${isActive ? "nav-active-pill" : "bg-slate-100 text-slate-700 hover:bg-orange-50 hover:text-brandOrange-600"}">
+                        ${cat}
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function selectCategory(cat) {
+            activeCategory = cat;
+            renderCategoryTabs();
+            renderProducts();
+        }
+
+        // Render Grid Produk Katalog
+        function renderProducts() {
+            const grid = document.getElementById("product-grid");
+            const emptyState = document.getElementById("empty-state");
+            const countLabel = document.getElementById("catalog-count-label");
+            if (!grid) return;
+
+            const query = searchQuery.trim().toLowerCase();
+            let filtered = products.filter(p => {
+                const matchCat = activeCategory === "Semua" || p.category === activeCategory;
+                const matchQuery = !query ||
+                    p.name.toLowerCase().includes(query) ||
+                    p.shortDesc.toLowerCase().includes(query) ||
+                    p.category.toLowerCase().includes(query);
+                return matchCat && matchQuery;
+            });
+
+            if (sortOption === "name-asc") {
+                filtered.sort((a, b) => a.name.localeCompare(b.name));
+            } else if (sortOption === "name-desc") {
+                filtered.sort((a, b) => b.name.localeCompare(a.name));
+            }
+
+            if (countLabel) {
+                countLabel.textContent = `${filtered.length} Produk Tersedia`;
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                if (emptyState) emptyState.classList.remove("hidden");
+            } else {
+                if (emptyState) emptyState.classList.add("hidden");
+                grid.innerHTML = filtered.map((p, idx) => {
+                    const imgs = p.images && p.images.length ? p.images : [p.image];
+                    const activeIdx = cardImageIndex[p.id] || 0;
+                    const activeImg = imgs[activeIdx] || imgs[0];
+                    const hasMulti = imgs.length > 1;
+
+                    return `
+                    <article class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-xl transition-all ${idx % 2 === 0 ? "card-navy-accent" : "card-orange-accent"} flex flex-col h-full">
+                        <div class="relative w-full aspect-[16/10] h-52 sm:h-56 bg-navy-900 overflow-hidden shrink-0 group">
+                            <img id="card-img-${p.id}" src="${activeImg}"
+                                 onclick="openProductModal(${p.id})"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/600x400/1E3A8A/FFFFFF?text=${encodeURIComponent(p.name)}';"
+                                 alt="${p.name}"
+                                 class="w-full h-full object-cover object-center cursor-pointer hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full btn-navy-primary text-xs font-bold pointer-events-none">
+                                ${p.category}
+                            </span>
+                            <span class="badge-theme-active absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-extrabold pointer-events-none">
+                                ${p.badge}
+                            </span>
+                            ${hasMulti ? `
+                                <button type="button" onclick="event.stopPropagation(); stepCardImage(${p.id}, -1)" aria-label="Foto Sebelumnya" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-navy-900/80 hover:bg-brandOrange-500 text-white flex items-center justify-center shadow-md transition-colors">
+                                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                                </button>
+                                <button type="button" onclick="event.stopPropagation(); stepCardImage(${p.id}, 1)" aria-label="Foto Berikutnya" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-navy-900/80 hover:bg-brandOrange-500 text-white flex items-center justify-center shadow-md transition-colors">
+                                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                </button>
+                                <div class="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-navy-950/75 px-2.5 py-1 rounded-full">
+                                    ${imgs.map((_, dotIdx) => `
+                                        <button type="button" onclick="event.stopPropagation(); setCardImage(${p.id}, ${dotIdx})" aria-label="Foto ${dotIdx + 1}" class="w-2 h-2 rounded-full transition-all ${dotIdx === activeIdx ? "bg-brandOrange-500 w-4" : "bg-white/60 hover:bg-white"}"></button>
+                                    `).join("")}
+                                </div>
+                            ` : ""}
+                        </div>
+
+                        <div class="p-5 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 onclick="openProductModal(${p.id})" class="font-heading font-extrabold text-lg text-navy-900 hover:text-brandOrange-600 cursor-pointer transition-colors">
+                                    ${p.name}
+                                </h3>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                                    ${p.shortDesc}
+                                </p>
+                            </div>
+
+                            <div class="mt-5 pt-4 border-t border-slate-100">
+                                <div class="flex items-center justify-between gap-2 mb-3.5">
+                                    <button onclick="orderSingleViaWhatsApp(${p.id})" class="font-heading font-extrabold text-sm sm:text-base text-brandOrange-600 hover:text-brandOrange-500 underline underline-offset-4 inline-flex items-center gap-1 transition-colors">
+                                        <span>More Information</span>
+                                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                                    </button>
+                                    <button onclick="openProductModal(${p.id})" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-navy-900 hover:text-white text-xs font-bold text-navy-900 transition-colors shrink-0">
+                                        Detail Spesifikasi
+                                    </button>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button onclick="addToCart(${p.id}, 1)" class="btn-navy-primary py-2.5 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5">
+                                        <i data-lucide="shopping-cart" class="w-3.5 h-3.5 text-orange-400"></i>
+                                        <span>+ Keranjang</span>
+                                    </button>
+                                    <button onclick="orderSingleViaWhatsApp(${p.id})" class="btn-orange-primary py-2.5 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5">
+                                        <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                                        <span>Pesan WA</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                `;
+                }).join("");
+            }
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function stepCardImage(id, delta) {
+            const p = products.find(item => item.id === id);
+            if (!p || !p.images || p.images.length <= 1) return;
+            const total = p.images.length;
+            const current = cardImageIndex[id] || 0;
+            cardImageIndex[id] = (current + delta + total) % total;
+            renderProducts();
+        }
+
+        function setCardImage(id, idx) {
+            cardImageIndex[id] = idx;
+            renderProducts();
+        }
+
+        function updateModalGallery() {
+            if (!currentModalProduct) return;
+            const imgs = currentModalProduct.images && currentModalProduct.images.length
+                ? currentModalProduct.images
+                : [currentModalProduct.image];
+            const modalImg = document.getElementById("modal-img");
+            const prevBtn = document.getElementById("modal-prev-btn");
+            const nextBtn = document.getElementById("modal-next-btn");
+            const counter = document.getElementById("modal-photo-counter");
+            const thumbs = document.getElementById("modal-thumbnails");
+
+            modalImg.onerror = function () {
+                this.onerror = null;
+                this.src = `https://placehold.co/600x400/1E3A8A/FFFFFF?text=${encodeURIComponent(currentModalProduct.name)}`;
+            };
+            modalImg.src = imgs[currentModalImageIdx] || imgs[0];
+
+            if (imgs.length > 1) {
+                prevBtn.classList.remove("hidden");
+                prevBtn.classList.add("flex");
+                nextBtn.classList.remove("hidden");
+                nextBtn.classList.add("flex");
+                counter.classList.remove("hidden");
+                counter.textContent = `Foto ${currentModalImageIdx + 1} / ${imgs.length}`;
+                thumbs.classList.remove("hidden");
+                thumbs.innerHTML = imgs.map((src, i) => `
+                    <button type="button" onclick="selectModalImage(${i})" class="relative w-20 h-14 rounded-xl overflow-hidden border-2 transition-all shrink-0 ${i === currentModalImageIdx ? "border-brandOrange-500 scale-105 shadow-sm" : "border-slate-200 opacity-70 hover:opacity-100"}">
+                        <img src="${src}" onerror="this.onerror=null; this.src='https://placehold.co/200x140/1E3A8A/FFFFFF?text=Foto+${i + 1}';" alt="Foto ${i + 1}" class="w-full h-full object-cover">
+                    </button>
+                `).join("");
+            } else {
+                prevBtn.classList.add("hidden");
+                prevBtn.classList.remove("flex");
+                nextBtn.classList.add("hidden");
+                nextBtn.classList.remove("flex");
+                counter.classList.add("hidden");
+                thumbs.classList.add("hidden");
+                thumbs.innerHTML = "";
+            }
+        }
+
+        function stepModalImage(delta) {
+            if (!currentModalProduct || !currentModalProduct.images) return;
+            const total = currentModalProduct.images.length;
+            currentModalImageIdx = (currentModalImageIdx + delta + total) % total;
+            updateModalGallery();
+        }
+
+        function selectModalImage(idx) {
+            currentModalImageIdx = idx;
+            updateModalGallery();
+        }
+
+        // Modal Spesifikasi Produk
+        function openProductModal(id) {
+            const p = products.find(item => item.id === id);
+            if (!p) return;
+
+            modalQty = 1;
+            currentModalProduct = p;
+            currentModalImageIdx = cardImageIndex[p.id] || 0;
+            updateModalGallery();
+
+            document.getElementById("modal-category").textContent = p.category;
+            document.getElementById("modal-title").textContent = p.name;
+            document.getElementById("modal-desc").textContent = p.shortDesc;
+            document.getElementById("modal-qty").textContent = modalQty;
+
+            const priceBtn = document.getElementById("modal-price-btn");
+            if (priceBtn) {
+                priceBtn.onclick = () => orderSingleViaWhatsApp(p.id);
+            }
+
+            const specsList = document.getElementById("modal-specs");
+            if (specsList) {
+                specsList.innerHTML = p.specs.map(s => `
+                    <li class="flex items-start gap-2">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-brandOrange-500 shrink-0 mt-0.5"></i>
+                        <span>${s}</span>
+                    </li>
+                `).join("");
+            }
+
+            const addBtn = document.getElementById("modal-add-cart-btn");
+            if (addBtn) {
+                addBtn.onclick = () => {
+                    addToCart(p.id, modalQty);
+                    closeProductModal();
+                };
+            }
+
+            const waBtn = document.getElementById("modal-wa-btn");
+            if (waBtn) {
+                waBtn.onclick = () => {
+                    const msg = `Halo AMERTA ROBOTECH, saya ingin meminta informasi lengkap mengenai produk:\n• *Produk:* ${p.name} (${modalQty} unit)\nMohon info detail harga & ketersediaannya. Terima kasih.`;
+                    openDirectWhatsApp(msg);
+                };
+            }
+
+            const modal = document.getElementById("product-modal");
+            if (modal) {
+                modal.classList.remove("hidden");
+                modal.scrollTop = 0;
+            }
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function changeModalQty(delta) {
+            modalQty = Math.max(1, modalQty + delta);
+            const qtyEl = document.getElementById("modal-qty");
+            if (qtyEl) qtyEl.textContent = modalQty;
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById("product-modal");
+            if (modal) modal.classList.add("hidden");
+        }
+
+        // Keranjang Belanja
+        function addToCart(productId, qty = 1) {
+            const p = products.find(item => item.id === productId);
+            if (!p) return;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += qty;
+            } else {
+                cart.push({ ...p, qty });
+            }
+
+            updateCartUI();
+            showToast(`${p.name} ditambahkan ke keranjang`);
+        }
+
+        function updateCartQty(productId, delta) {
+            const index = cart.findIndex(item => item.id === productId);
+            if (index === -1) return;
+
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById("cart-badge");
+            const container = document.getElementById("cart-items-container");
+            const footer = document.getElementById("cart-footer");
+
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+
+            if (badge) {
+                if (totalItems > 0) {
+                    badge.textContent = totalItems;
+                    badge.classList.remove("hidden");
+                } else {
+                    badge.classList.add("hidden");
+                }
+            }
+
+            if (!container || !footer) return;
+
+            if (cart.length === 0) {
+                footer.classList.add("hidden");
+                container.innerHTML = `
+                    <div class="text-center py-12">
+                        <div class="w-14 h-14 rounded-2xl bg-brandOrange-50 text-brandOrange-500 flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="shopping-bag" class="w-7 h-7"></i>
+                        </div>
+                        <p class="font-heading font-bold text-navy-900">Keranjang Anda masih kosong</p>
+                        <p class="text-xs text-slate-500 mt-1">Pilih Kit Inti, Expansion Pack, atau Kemitraan dari katalog.</p>
+                    </div>
+                `;
+            } else {
+                footer.classList.remove("hidden");
+                container.innerHTML = cart.map(item => `
+                    <div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200">
+                        <img src="${item.image}" onerror="this.onerror=null; this.src='https://placehold.co/100x100/1E3A8A/FFFFFF?text=Kit';" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover bg-navy-900 shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-heading font-bold text-xs sm:text-sm text-navy-900 truncate">${item.name}</h4>
+                            <button onclick="orderSingleViaWhatsApp(${item.id})" class="text-xs font-extrabold text-brandOrange-600 hover:text-brandOrange-500 underline underline-offset-2 inline-flex items-center gap-0.5 mt-0.5">
+                                <span>More Information</span>
+                                <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+                            </button>
+                            <div class="flex items-center gap-2 mt-2">
+                                <button onclick="updateCartQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 text-xs font-bold hover:bg-slate-100">-</button>
+                                <span class="text-xs font-extrabold text-navy-900 w-5 text-center">${item.qty}</span>
+                                <button onclick="updateCartQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 text-xs font-bold hover:bg-slate-100">+</button>
+                            </div>
+                        </div>
+                        <button onclick="removeFromCart(${item.id})" aria-label="Hapus Item" class="p-2 text-slate-400 hover:text-red-500 transition-colors">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                `).join("");
+            }
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function toggleCartDrawer(open) {
+            const drawer = document.getElementById("cart-drawer");
+            if (!drawer) return;
+            if (open) {
+                drawer.classList.remove("hidden");
+                updateCartUI();
+            } else {
+                drawer.classList.add("hidden");
+            }
+        }
+
+        // Integrasi WhatsApp Resmi AMERTA ROBOTECH
+        function openDirectWhatsApp(message) {
+            const encoded = encodeURIComponent(message);
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`, "_blank", "noopener,noreferrer");
+        }
+
+        function orderSingleViaWhatsApp(productId) {
+            const p = products.find(item => item.id === productId);
+            if (!p) return;
+            const msg = `Halo AMERTA ROBOTECH, saya ingin meminta informasi lengkap mengenai produk:\n• *Produk:* ${p.name}\nMohon info detail harga & ketersediaannya. Terima kasih.`;
+            openDirectWhatsApp(msg);
+        }
+
+        function checkoutViaWhatsApp() {
+            if (cart.length === 0) {
+                showToast("Keranjang masih kosong");
+                return;
+            }
+
+            const name = document.getElementById("checkout-name").value.trim() || "Calon Pemesan";
+            const address = document.getElementById("checkout-address").value.trim() || "Bengkulu";
+
+            const itemLines = cart.map((item, i) => `${i + 1}. ${item.name} (${item.qty} unit)`).join("\n");
+            const msg = `Halo AMERTA ROBOTECH, saya ingin memesan / menanyakan penawaran produk berikut:\n\n*Pemesan:* ${name}\n*Alamat:* ${address}\n\n*Daftar Pesanan:*\n${itemLines}\n\nMohon informasi detail harga & konfirmasi ketersediaannya. Terima kasih.`;
+            openDirectWhatsApp(msg);
+        }
+
+        function getActiveSheetsWebAppUrl() {
+            const saved = (localStorage.getItem(SHEETS_STORAGE_KEY) || '').trim();
+            if (saved && saved.startsWith('https://script.google.com/')) {
+                return saved;
+            }
+            const fallback = (GOOGLE_SHEETS_WEB_APP_URL || '').trim();
+            if (fallback && fallback !== 'TEMPEL_WEB_APP_URL_APPS_SCRIPT_DI_SINI' && fallback.startsWith('https://script.google.com/')) {
+                return fallback;
+            }
+            return '';
+        }
+
+        function updateSheetsStatusIndicator() {
+            const activeUrl = getActiveSheetsWebAppUrl();
+            const dot = document.getElementById('sheets-status-dot');
+            const label = document.getElementById('sheets-status-label');
+            const input = document.getElementById('sheets-url-input');
+
+            if (input && activeUrl && !input.value) {
+                input.value = activeUrl;
+            }
+
+            if (dot && label) {
+                if (activeUrl) {
+                    dot.classList.remove('bg-amber-500');
+                    dot.classList.add('bg-emerald-500');
+                    label.textContent = 'Google Sheets Terhubung';
+                } else {
+                    dot.classList.remove('bg-emerald-500');
+                    dot.classList.add('bg-amber-500');
+                    label.textContent = 'Setup Google Sheets';
+                }
+            }
+        }
+
+        function toggleSheetsConfigPanel(forceOpen) {
+            const panel = document.getElementById('sheets-config-panel');
+            if (!panel) return;
+            if (typeof forceOpen === 'boolean') {
+                panel.classList.toggle('hidden', !forceOpen);
+            } else {
+                panel.classList.toggle('hidden');
+            }
+            if (!panel.classList.contains('hidden')) {
+                const input = document.getElementById('sheets-url-input');
+                if (input) {
+                    input.value = getActiveSheetsWebAppUrl();
+                    input.focus();
+                }
+            }
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function saveSheetsWebAppUrl() {
+            const input = document.getElementById('sheets-url-input');
+            const warn = document.getElementById('contact-warning');
+            if (!input) return;
+
+            const val = input.value.trim();
+            if (!val) {
+                localStorage.removeItem(SHEETS_STORAGE_KEY);
+                updateSheetsStatusIndicator();
+                showToast('URL Google Sheets dihapus');
+                return;
+            }
+
+            if (!val.startsWith('https://script.google.com/')) {
+                showToast('Masukkan URL Google Apps Script yang valid (https://script.google.com/...)');
+                input.focus();
+                return;
+            }
+
+            localStorage.setItem(SHEETS_STORAGE_KEY, val);
+            updateSheetsStatusIndicator();
+            if (warn) warn.classList.add('hidden');
+            toggleSheetsConfigPanel(false);
+            showToast('URL Google Apps Script berhasil disimpan!');
+        }
+
+        async function handleContactSubmit(e) {
+            e.preventDefault();
+            const webAppUrl = getActiveSheetsWebAppUrl();
+            const warn = document.getElementById('contact-warning');
+            const fb = document.getElementById('contact-feedback');
+            const submitBtn = document.getElementById('contact-submit-btn');
+            const submitLabel = document.getElementById('contact-submit-label');
+
+            if (!webAppUrl) {
+                if (fb) fb.classList.add('hidden');
+                if (warn) warn.classList.remove('hidden');
+                toggleSheetsConfigPanel(true);
+                showToast('Konfigurasikan URL Google Apps Script terlebih dahulu');
+                if (window.lucide) lucide.createIcons();
+                return;
+            }
+
+            const payload = {
+                nama: document.getElementById('contact-name').value.trim(),
+                alamat: document.getElementById('contact-org').value.trim(),
+                keperluan: document.getElementById('contact-topic').value,
+                pesan: document.getElementById('contact-message').value.trim(),
+                status: 'Belum Dihubungi'
+            };
+
+            if (warn) warn.classList.add('hidden');
+            if (fb) fb.classList.add('hidden');
+
+            if (submitBtn && submitLabel) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = `
+                    <svg class="animate-spin w-4 h-4 text-orange-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+                    </svg>
+                    <span>Mengirim ke Google Sheets...</span>
+                `;
+            }
+
+            try {
+                await fetch(webAppUrl, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                lastSubmittedPayload = payload;
+                if (fb) fb.classList.remove('hidden');
+                e.target.reset();
+                showToast('Data Berhasil Tersimpan ke Google Sheets!');
+            } catch (err) {
+                showToast('Gagal mengirim ke Google Sheets. Periksa koneksi internet Anda.');
+            } finally {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = `
+                        <i data-lucide="send" class="w-4 h-4 text-orange-400"></i>
+                        <span id="contact-submit-label">Kirim Pesan</span>
+                    `;
+                }
+                if (window.lucide) lucide.createIcons();
+            }
+        }
+
+        function sendLastSubmittedToWhatsApp() {
+            if (!lastSubmittedPayload) {
+                sendContactViaWhatsApp();
+                return;
+            }
+            const { nama, alamat, keperluan, pesan } = lastSubmittedPayload;
+            const msg = `Halo AMERTA ROBOTECH,\n\n*Nama:* ${nama}\n*Alamat:* ${alamat || '-'}\n*Keperluan:* ${keperluan}\n\n*Pesan:*\n${pesan}`;
+            openDirectWhatsApp(msg);
+        }
+
+        function sendContactViaWhatsApp() {
+            const name = document.getElementById("contact-name").value.trim();
+            const org = document.getElementById("contact-org").value.trim();
+            const topic = document.getElementById("contact-topic").value;
+            const message = document.getElementById("contact-message").value.trim();
+
+            if (!name || !message) {
+                showToast("Isi Nama Lengkap dan Pesan terlebih dahulu");
+                return;
+            }
+
+            const msg = `Halo AMERTA ROBOTECH,\n\n*Nama:* ${name}\n*Alamat:* ${org || "-"}\n*Keperluan:* ${topic}\n\n*Pesan:*\n${message}`;
+            openDirectWhatsApp(msg);
+        }
+
+        let toastTimer = null;
+        function showToast(text) {
+            const toast = document.getElementById("toast-notification");
+            const msgEl = document.getElementById("toast-message");
+            if (!toast || !msgEl) return;
+
+            msgEl.textContent = text;
+            toast.classList.remove("hidden");
+            toast.classList.add("flex");
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add("hidden");
+                toast.classList.remove("flex");
+            }, 3000);
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            renderTeamMembers();
+            renderCategoryTabs();
+            renderProducts();
+            updateCartUI();
+            updateSheetsStatusIndicator();
+            navigateTo("beranda");
+        });
+    </script>
+</body>
+</html>
