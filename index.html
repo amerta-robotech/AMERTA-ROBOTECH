@@ -802,28 +802,36 @@
     </main>
 
     <!-- ==================== FOOTER ==================== -->
-    <footer class="hero-navy-orange text-slate-200 py-8 border-t border-white/10 mt-auto">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
-            <div class="flex items-center gap-3 text-center md:text-left">
-                <img src="https://drive.google.com/thumbnail?id=1xV7g9eqmWvH3MoSRb8bwb4lNoeC2IFxF&sz=w400"
-                     onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1UUTSNh8yC_Ue9nrO-T20YSQvC4_HEoeD&sz=w400';"
-                     alt="Logo AMERTA ROBOTECH"
-                     class="w-10 h-10 rounded-xl object-cover bg-white border border-white/20 shrink-0">
-                <div>
-                    <span class="font-heading font-extrabold text-base text-white">AMERTA <span class="text-orange-400">ROBOTECH</span></span>
-                    <p class="text-xs text-slate-300">Fakultas Teknik, Universitas Bengkulu • Provinsi Bengkulu</p>
+    <footer class="hero-navy-orange text-slate-200 pt-8 pb-6 border-t border-white/10 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3 text-center md:text-left">
+                    <img src="https://drive.google.com/thumbnail?id=1xV7g9eqmWvH3MoSRb8bwb4lNoeC2IFxF&sz=w400"
+                         onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1UUTSNh8yC_Ue9nrO-T20YSQvC4_HEoeD&sz=w400';"
+                         alt="Logo AMERTA ROBOTECH"
+                         class="w-10 h-10 rounded-xl object-cover bg-white border border-white/20 shrink-0">
+                    <div>
+                        <span class="font-heading font-extrabold text-base text-white">AMERTA <span class="text-orange-400">ROBOTECH</span></span>
+                        <p class="text-xs text-slate-300">Fakultas Teknik, Universitas Bengkulu • Provinsi Bengkulu</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-center items-center gap-4 text-xs sm:text-sm font-semibold">
+                    <button onclick="navigateTo('beranda')" class="hover:text-orange-300">Beranda</button>
+                    <button onclick="navigateTo('katalog')" class="hover:text-orange-300">Katalog</button>
+                    <button onclick="navigateTo('tentang')" class="hover:text-orange-300">Tentang</button>
+                    <button onclick="navigateTo('kontak')" class="hover:text-orange-300">Kontak</button>
+                    <a href="https://www.instagram.com/amerta_robotech?utm_source=ig_web_button_share_sheet&knvt=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="text-orange-300 hover:text-orange-200 inline-flex items-center gap-1.5">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 shrink-0" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                        <span>@amerta_robotech</span>
+                    </a>
                 </div>
             </div>
 
-            <div class="flex flex-wrap justify-center items-center gap-4 text-xs sm:text-sm font-semibold">
-                <button onclick="navigateTo('beranda')" class="hover:text-orange-300">Beranda</button>
-                <button onclick="navigateTo('katalog')" class="hover:text-orange-300">Katalog</button>
-                <button onclick="navigateTo('tentang')" class="hover:text-orange-300">Tentang</button>
-                <button onclick="navigateTo('kontak')" class="hover:text-orange-300">Kontak</button>
-                <a href="https://www.instagram.com/amerta_robotech?utm_source=ig_web_button_share_sheet&knvt=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="text-orange-300 hover:text-orange-200 inline-flex items-center gap-1.5">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 shrink-0" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
-                    <span>@amerta_robotech</span>
-                </a>
+            <!-- Baris Hak Cipta Resmi -->
+            <div class="pt-4 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] sm:text-xs text-slate-300 text-center sm:text-left">
+                <p>&copy; <span id="copyright-year">2026</span> <strong class="text-white">AMERTA ROBOTECH</strong>. Hak Cipta Dilindungi Undang-Undang.</p>
+                <p class="text-slate-400">Desain Custom Blue PCB, Perangkat Lunak &amp; QR E-Modul merupakan kekayaan intelektual Tim AMERTA ROBOTECH.</p>
             </div>
         </div>
     </footer>
@@ -2194,6 +2202,8 @@
         }
 
         window.addEventListener("DOMContentLoaded", () => {
+            const yearEl = document.getElementById("copyright-year");
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
             renderTeamMembers();
             renderReviewFilterTabs();
             loadReviewsFromSheets();
