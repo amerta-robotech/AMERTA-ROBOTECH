@@ -368,6 +368,69 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Bagian Ulasan & Testimoni Pembeli (Tampilkan & Tulis Review) -->
+            <div id="beranda-reviews-section" class="py-14 sm:py-20 bg-white border-t border-slate-200">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <!-- Header & Ringkasan Rating -->
+                    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                        <div class="max-w-2xl">
+                            <span class="badge-theme-active inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider mb-3">
+                                <i data-lucide="star" class="w-4 h-4"></i>
+                                <span>Testimoni &amp; Ulasan Pembeli</span>
+                            </span>
+                            <h2 class="font-heading text-2xl sm:text-4xl font-extrabold text-navy-900">
+                                Pengalaman Pengguna <span class="text-brandOrange-500">Kit AMERTA ROBOTECH</span>
+                            </h2>
+                            <p class="text-slate-600 text-sm sm:text-base mt-2.5 leading-relaxed">
+                                Ulasan asli dari siswa, guru pembina ekstrakurikuler, mahasiswa, dan sekolah mitra yang telah menggunakan kit edukasi robotika-IoT modular kami.
+                            </p>
+                        </div>
+
+                        <!-- Kartu Ringkasan Skor & Tombol Tulis Review -->
+                        <div class="flex flex-wrap sm:flex-nowrap items-center gap-4 bg-slate-50 p-4 sm:p-5 rounded-3xl border border-slate-200 card-orange-accent shrink-0">
+                            <div class="flex items-center gap-3 pr-4 border-r border-slate-200">
+                                <span id="review-avg-score" class="font-heading font-extrabold text-3xl sm:text-4xl text-navy-900">5.0</span>
+                                <div>
+                                    <div id="review-avg-stars" class="flex items-center gap-0.5 text-brandOrange-500">
+                                        <!-- Bintang diisi otomatis via JS -->
+                                    </div>
+                                    <span id="review-total-count" class="text-xs font-semibold text-slate-500 block mt-0.5">0 Ulasan Terverifikasi</span>
+                                </div>
+                            </div>
+                            <button type="button" onclick="toggleReviewFormModal(true)" class="btn-orange-primary px-5 py-3 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-2 shrink-0">
+                                <i data-lucide="pen-square" class="w-4 h-4"></i>
+                                <span>Tulis Review Anda</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Filter Ulasan Berdasarkan Paket -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                        <div id="review-filter-tabs" class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+                            <!-- Tab filter diisi otomatis via JS -->
+                        </div>
+                        <div id="review-sync-status" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500">
+                            <span id="review-sync-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                            <span id="review-sync-label">Sinkronisasi Google Sheets Aktif</span>
+                        </div>
+                    </div>
+
+                    <!-- Grid Kartu Ulasan Pembeli -->
+                    <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Kartu ulasan diisi otomatis via JavaScript -->
+                    </div>
+
+                    <!-- Empty State Filter Ulasan -->
+                    <div id="reviews-empty-state" class="hidden text-center py-12 bg-slate-50 rounded-3xl border border-slate-200 mt-4">
+                        <p class="font-heading font-bold text-base text-navy-900">Belum ada ulasan untuk kategori paket ini</p>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">Jadilah yang pertama membagikan pengalaman praktik Anda!</p>
+                        <button type="button" onclick="toggleReviewFormModal(true)" class="btn-navy-primary mt-4 px-5 py-2.5 rounded-xl text-xs font-bold">
+                            Tulis Review Pertama
+                        </button>
+                    </div>
+                </div>
+            </div>
         </section>
 
         <!-- =====================================================================
@@ -870,6 +933,91 @@
         </aside>
     </div>
 
+    <!-- ==================== MODAL TULIS REVIEW PEMBELI ==================== -->
+    <div id="review-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-navy-950/75 backdrop-blur-xs p-4 sm:p-6">
+        <div class="min-h-full flex items-center justify-center">
+            <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 animate-fadeSlide relative my-4 card-orange-accent">
+                <div class="p-6 sm:p-7">
+                    <div class="flex items-start justify-between gap-3 pb-4 border-b border-slate-100">
+                        <div>
+                            <span class="badge-theme-active inline-block px-3 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider mb-1.5">
+                                Bagikan Pengalaman Anda
+                            </span>
+                            <h3 class="font-heading font-extrabold text-xl text-navy-900">Tulis Review Pembeli</h3>
+                        </div>
+                        <button type="button" onclick="toggleReviewFormModal(false)" aria-label="Tutup Form Review" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-brandOrange-500 text-navy-900 hover:text-white flex items-center justify-center transition-colors shrink-0">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <form id="review-form" onsubmit="handleReviewSubmit(event)" class="space-y-4 mt-5">
+                        <!-- Pemilih Bintang Interaktif -->
+                        <div>
+                            <label class="block text-sm font-bold text-navy-900 mb-1.5">Rating Kepuasan *</label>
+                            <div class="flex items-center gap-2 bg-slate-50 p-3 rounded-2xl border border-slate-200">
+                                <div id="review-star-picker" class="flex items-center gap-1">
+                                    <button type="button" onclick="setReviewRating(1)" data-star="1" aria-label="1 Bintang" class="review-star-btn p-1 text-brandOrange-500 transition-transform hover:scale-110">
+                                        <i data-lucide="star" class="w-6 h-6 fill-current"></i>
+                                    </button>
+                                    <button type="button" onclick="setReviewRating(2)" data-star="2" aria-label="2 Bintang" class="review-star-btn p-1 text-brandOrange-500 transition-transform hover:scale-110">
+                                        <i data-lucide="star" class="w-6 h-6 fill-current"></i>
+                                    </button>
+                                    <button type="button" onclick="setReviewRating(3)" data-star="3" aria-label="3 Bintang" class="review-star-btn p-1 text-brandOrange-500 transition-transform hover:scale-110">
+                                        <i data-lucide="star" class="w-6 h-6 fill-current"></i>
+                                    </button>
+                                    <button type="button" onclick="setReviewRating(4)" data-star="4" aria-label="4 Bintang" class="review-star-btn p-1 text-brandOrange-500 transition-transform hover:scale-110">
+                                        <i data-lucide="star" class="w-6 h-6 fill-current"></i>
+                                    </button>
+                                    <button type="button" onclick="setReviewRating(5)" data-star="5" aria-label="5 Bintang" class="review-star-btn p-1 text-brandOrange-500 transition-transform hover:scale-110">
+                                        <i data-lucide="star" class="w-6 h-6 fill-current"></i>
+                                    </button>
+                                </div>
+                                <span id="review-rating-text" class="text-xs font-extrabold text-navy-800 ml-2">5 / 5 — Sangat Puas</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <div>
+                                <label for="reviewer-name" class="block text-sm font-bold text-navy-900 mb-1.5">Nama Anda *</label>
+                                <input type="text" id="reviewer-name" required placeholder="Contoh: Budi Santoso" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brandOrange-500 focus:bg-white">
+                            </div>
+                            <div>
+                                <label for="reviewer-org" class="block text-sm font-bold text-navy-900 mb-1.5">Sekolah / Instansi *</label>
+                                <input type="text" id="reviewer-org" required placeholder="Contoh: SMPN 2 Kota Bengkulu" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brandOrange-500 focus:bg-white">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="reviewer-product" class="block text-sm font-bold text-navy-900 mb-1.5">Paket Kit yang Digunakan *</label>
+                            <select id="reviewer-product" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brandOrange-500 focus:bg-white">
+                                <option value="KIT INTI (Base Kit Level 1)">KIT INTI (Base Kit Level 1)</option>
+                                <option value="EXPANSION PACK 2A - Smart Safety">EXPANSION PACK 2A - Smart Safety</option>
+                                <option value="EXPANSION PACK 2B - Smart RFID">EXPANSION PACK 2B - Smart RFID</option>
+                                <option value="EXPANSION PACK 3 - IoT Cloud ESP32">EXPANSION PACK 3 - IoT Cloud ESP32</option>
+                                <option value="Paket Lengkap / Ekstrakurikuler Sekolah">Paket Lengkap / Ekstrakurikuler Sekolah</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="reviewer-comment" class="block text-sm font-bold text-navy-900 mb-1.5">Ulasan &amp; Pengalaman Praktik *</label>
+                            <textarea id="reviewer-comment" rows="3" required placeholder="Ceritakan kemudahan perakitan soket PCB, kelengkapan sensor, atau panduan QR E-Modul..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brandOrange-500 focus:bg-white resize-none"></textarea>
+                        </div>
+
+                        <div class="flex items-center justify-end gap-2.5 pt-2">
+                            <button type="button" onclick="toggleReviewFormModal(false)" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 font-bold text-xs sm:text-sm">
+                                Batal
+                            </button>
+                            <button type="submit" id="review-submit-btn" class="btn-orange-primary px-6 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-2 disabled:opacity-60">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                <span>Kirim Ulasan</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Toast Notification -->
     <div id="toast-notification" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 px-5 py-3 rounded-2xl btn-navy-primary text-white text-sm font-semibold shadow-2xl">
         <i data-lucide="check-circle" class="w-4 h-4 text-orange-400"></i>
@@ -882,7 +1030,40 @@
         // Web App URL Google Apps Script aktif untuk rekap pesanan & kontak otomatis
         const GOOGLE_SHEETS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwI2dPzaaCuNJa6L7egd0i7TpvyJQ177ivTms1RgWd2vZiRfn_Fs10ep2zI81rwf4Pm/exec';
         const SHEETS_STORAGE_KEY = 'amerta_robotech_sheets_webapp_url';
+        const REVIEWS_LOCAL_KEY = 'amerta_robotech_user_reviews_v1';
         let lastSubmittedPayload = null;
+
+        // Data Ulasan Awal (Validasi Lapangan) + Ulasan Baru dari Google Sheets
+        const defaultReviews = [
+            {
+                name: "Pembina Ekskul Robotika",
+                org: "SMPN 2 Kota Bengkulu",
+                product: "KIT INTI (Base Kit Level 1)",
+                rating: 5,
+                comment: "Custom Blue PCB bersoket female header sangat membantu siswa pemula. Tidak perlu solder ulang saat berganti proyek sensor DHT22 maupun soil moisture, komponen jadi jauh lebih awet.",
+                date: "Terverifikasi • Mitra Sekolah"
+            },
+            {
+                name: "Rizky Pratama",
+                org: "Mahasiswa Teknik Elektro UNIB",
+                product: "EXPANSION PACK 3 - IoT Cloud ESP32",
+                rating: 5,
+                comment: "Integrasi ke Blynk dan MQTT berjalan mulus tinggal tancap ke papan induk. Panduan QR E-Modul-nya jelas dan terstruktur dari dasar hingga kontrol IoT.",
+                date: "Terverifikasi • Pengguna Kit"
+            },
+            {
+                name: "Dina Maharani",
+                org: "Guru Prakarya & Projek P5 Bengkulu",
+                product: "EXPANSION PACK 2A - Smart Safety",
+                rating: 5,
+                comment: "Sensor gas MQ-2 dan flame sensor sangat responsif untuk simulasi mitigasi kebakaran di kelas. Anak-anak antusias karena perakitannya rapi dan aman.",
+                date: "Terverifikasi • Pendidik"
+            }
+        ];
+
+        let allReviews = [...defaultReviews];
+        let activeReviewFilter = "Semua";
+        let selectedReviewRating = 5;
 
         // Struktur Keanggotaan & Tim AMERTA ROBOTECH
         const teamMembers = [
@@ -1728,6 +1909,273 @@
             openDirectWhatsApp(msg);
         }
 
+        // ==================== SISTEM REVIEW & ULASAN PEMBELI ====================
+        function getSavedLocalReviews() {
+            try {
+                const raw = localStorage.getItem(REVIEWS_LOCAL_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (err) {
+                return [];
+            }
+        }
+
+        function saveLocalReview(reviewItem) {
+            try {
+                const current = getSavedLocalReviews();
+                current.unshift(reviewItem);
+                localStorage.setItem(REVIEWS_LOCAL_KEY, JSON.stringify(current.slice(0, 50)));
+            } catch (err) {
+                // Abaikan jika storage penuh
+            }
+        }
+
+        function renderStarIcons(rating, sizeClass = "w-4 h-4") {
+            const safeRating = Math.max(1, Math.min(5, Math.round(Number(rating) || 5)));
+            let html = "";
+            for (let i = 1; i <= 5; i++) {
+                if (i <= safeRating) {
+                    html += `<i data-lucide="star" class="${sizeClass} text-brandOrange-500 fill-current"></i>`;
+                } else {
+                    html += `<i data-lucide="star" class="${sizeClass} text-slate-300"></i>`;
+                }
+            }
+            return html;
+        }
+
+        function renderReviewFilterTabs() {
+            const container = document.getElementById("review-filter-tabs");
+            if (!container) return;
+
+            const filters = [
+                "Semua",
+                "KIT INTI (Base Kit Level 1)",
+                "EXPANSION PACK 2A - Smart Safety",
+                "EXPANSION PACK 2B - Smart RFID",
+                "EXPANSION PACK 3 - IoT Cloud ESP32"
+            ];
+
+            container.innerHTML = filters.map(f => {
+                const isActive = activeReviewFilter === f;
+                const shortLabel = f === "Semua" ? "Semua Ulasan" : f.split(" - ")[0];
+                return `
+                    <button type="button" onclick="selectReviewFilter('${f.replace(/'/g, "\\'")}')" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${isActive ? "nav-active-pill" : "bg-slate-100 text-slate-700 hover:bg-orange-50 hover:text-brandOrange-600"}">
+                        ${shortLabel}
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function selectReviewFilter(filterName) {
+            activeReviewFilter = filterName;
+            renderReviewFilterTabs();
+            renderReviews();
+        }
+
+        function renderReviews() {
+            const grid = document.getElementById("reviews-grid");
+            const emptyState = document.getElementById("reviews-empty-state");
+            const avgScoreEl = document.getElementById("review-avg-score");
+            const avgStarsEl = document.getElementById("review-avg-stars");
+            const totalCountEl = document.getElementById("review-total-count");
+            if (!grid) return;
+
+            // Hitung rata-rata dari seluruh ulasan
+            const totalAll = allReviews.length;
+            const avg = totalAll > 0
+                ? (allReviews.reduce((acc, r) => acc + (Number(r.rating) || 5), 0) / totalAll).toFixed(1)
+                : "5.0";
+
+            if (avgScoreEl) avgScoreEl.textContent = avg;
+            if (avgStarsEl) avgStarsEl.innerHTML = renderStarIcons(Math.round(Number(avg)), "w-4 h-4");
+            if (totalCountEl) totalCountEl.textContent = `${totalAll} Ulasan Pengguna`;
+
+            const filtered = activeReviewFilter === "Semua"
+                ? allReviews
+                : allReviews.filter(r => (r.product || "").toLowerCase().includes(activeReviewFilter.toLowerCase()));
+
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                if (emptyState) emptyState.classList.remove("hidden");
+            } else {
+                if (emptyState) emptyState.classList.add("hidden");
+                grid.innerHTML = filtered.map((rev, idx) => {
+                    const initials = (rev.name || "P")
+                        .split(" ")
+                        .slice(0, 2)
+                        .map(w => w[0] || "")
+                        .join("")
+                        .toUpperCase();
+                    return `
+                        <article class="bg-slate-50 rounded-3xl p-6 border border-slate-200 shadow-xs hover:shadow-md transition-all ${idx % 2 === 0 ? "card-navy-accent" : "card-orange-accent"} flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-3">
+                                    <div class="flex items-center gap-0.5">
+                                        ${renderStarIcons(rev.rating, "w-4 h-4")}
+                                    </div>
+                                    <span class="badge-theme-active px-2.5 py-0.5 rounded-full text-[10px] font-extrabold truncate max-w-[175px]">
+                                        ${rev.product || "Kit AMERTA ROBOTECH"}
+                                    </span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed italic">
+                                    "${rev.comment}"
+                                </p>
+                            </div>
+
+                            <div class="pt-4 mt-5 border-t border-slate-200/80 flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl ${idx % 2 === 0 ? "btn-navy-primary text-orange-300" : "btn-orange-primary text-white"} font-heading font-extrabold text-xs flex items-center justify-center shrink-0">
+                                    ${initials}
+                                </div>
+                                <div class="min-w-0">
+                                    <h3 class="font-heading font-bold text-sm text-navy-900 truncate">${rev.name}</h3>
+                                    <p class="text-[11px] text-slate-500 truncate">${rev.org || "Pengguna AMERTA ROBOTECH"} • ${rev.date || "Baru saja"}</p>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                }).join("");
+            }
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        async function loadReviewsFromSheets() {
+            const localSaved = getSavedLocalReviews();
+            allReviews = [...localSaved, ...defaultReviews];
+            renderReviews();
+
+            const webAppUrl = getActiveSheetsWebAppUrl();
+            if (!webAppUrl) return;
+
+            try {
+                const res = await fetch(`${webAppUrl}?action=getReviews`, { method: "GET" });
+                if (!res.ok) return;
+                const data = await res.json();
+                if (data && Array.isArray(data.reviews) && data.reviews.length > 0) {
+                    const sheetReviews = data.reviews.map(item => ({
+                        name: item.nama || item.name || "Pembeli",
+                        org: item.instansi || item.org || "Pengguna Kit",
+                        product: item.paket || item.product || "KIT INTI (Base Kit Level 1)",
+                        rating: Number(item.rating) || 5,
+                        comment: item.ulasan || item.comment || "",
+                        date: item.tanggal || "Terverifikasi"
+                    })).filter(r => r.comment);
+
+                    // Gabungkan ulasan Google Sheets + lokal unik + default
+                    const seen = new Set(sheetReviews.map(r => `${r.name}|${r.comment}`));
+                    const extraLocal = localSaved.filter(r => !seen.has(`${r.name}|${r.comment}`));
+                    allReviews = [...sheetReviews, ...extraLocal, ...defaultReviews];
+                    renderReviews();
+                }
+            } catch (err) {
+                // Tetap tampilkan ulasan lokal & default jika doGet belum diaktifkan di Apps Script
+            }
+        }
+
+        function toggleReviewFormModal(open) {
+            const modal = document.getElementById("review-modal");
+            if (!modal) return;
+            if (open) {
+                setReviewRating(5);
+                modal.classList.remove("hidden");
+                modal.scrollTop = 0;
+            } else {
+                modal.classList.add("hidden");
+            }
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function setReviewRating(rating) {
+            selectedReviewRating = rating;
+            const labels = {
+                1: "1 / 5 — Kurang Puas",
+                2: "2 / 5 — Cukup",
+                3: "3 / 5 — Baik",
+                4: "4 / 5 — Puas",
+                5: "5 / 5 — Sangat Puas"
+            };
+            const textEl = document.getElementById("review-rating-text");
+            if (textEl) textEl.textContent = labels[rating] || "5 / 5 — Sangat Puas";
+
+            document.querySelectorAll(".review-star-btn").forEach(btn => {
+                const starVal = Number(btn.dataset.star);
+                if (starVal <= rating) {
+                    btn.classList.add("text-brandOrange-500");
+                    btn.classList.remove("text-slate-300");
+                } else {
+                    btn.classList.remove("text-brandOrange-500");
+                    btn.classList.add("text-slate-300");
+                }
+            });
+        }
+
+        async function handleReviewSubmit(e) {
+            e.preventDefault();
+            const submitBtn = document.getElementById("review-submit-btn");
+            const name = document.getElementById("reviewer-name").value.trim();
+            const org = document.getElementById("reviewer-org").value.trim();
+            const product = document.getElementById("reviewer-product").value;
+            const comment = document.getElementById("reviewer-comment").value.trim();
+
+            if (!name || !org || !comment) {
+                showToast("Lengkapi nama, instansi, dan ulasan Anda");
+                return;
+            }
+
+            const newReview = {
+                action: "addReview",
+                nama: name,
+                instansi: org,
+                paket: product,
+                rating: selectedReviewRating,
+                ulasan: comment,
+                status: "Tampilkan"
+            };
+
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = `<span>Mengirim Ulasan...</span>`;
+            }
+
+            const webAppUrl = getActiveSheetsWebAppUrl();
+            if (webAppUrl) {
+                try {
+                    await fetch(webAppUrl, {
+                        method: "POST",
+                        mode: "no-cors",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(newReview)
+                    });
+                } catch (err) {
+                    // Tetap simpan lokal agar langsung muncul di layar pengguna
+                }
+            }
+
+            const displayObj = {
+                name,
+                org,
+                product,
+                rating: selectedReviewRating,
+                comment,
+                date: "Baru saja"
+            };
+
+            saveLocalReview(displayObj);
+            allReviews.unshift(displayObj);
+            activeReviewFilter = "Semua";
+            renderReviewFilterTabs();
+            renderReviews();
+
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = `<i data-lucide="send" class="w-4 h-4"></i><span>Kirim Ulasan</span>`;
+            }
+
+            e.target.reset();
+            toggleReviewFormModal(false);
+            showToast("Terima kasih! Ulasan Anda berhasil ditambahkan.");
+        }
+
         let toastTimer = null;
         function showToast(text) {
             const toast = document.getElementById("toast-notification");
@@ -1747,6 +2195,8 @@
 
         window.addEventListener("DOMContentLoaded", () => {
             renderTeamMembers();
+            renderReviewFilterTabs();
+            loadReviewsFromSheets();
             renderCategoryTabs();
             renderProducts();
             updateCartUI();
