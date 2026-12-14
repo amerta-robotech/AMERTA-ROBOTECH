@@ -1,0 +1,30 @@
+[
+  {
+    "invoice": "AMR-2026-1001",
+    "customerName": "Pembina Ekskul Robotika SMPN 2",
+    "customerPhone": "081234567890",
+    "customerAddress": "Jl. Ahmad Yani, Kota Bengkulu",
+    "destinationCity": "Kota Bengkulu",
+    "shippingCourier": "AMERTA",
+    "shippingService": "COD / Ambil di Workshop Bengkulu",
+    "shippingCost": 0,
+    "paymentMethod": "QRIS",
+    "paymentCode": "QRIS-AMR-2026-1001",
+    "items": [
+      {
+        "productId": 5,
+        "name": "STARTER BUNDLE (Kit Inti + 2A Smart Safety)",
+        "unitPrice": 355000,
+        "qty": 2,
+        "lineTotal": 710000
+      }
+    ],
+    "subtotal": 710000,
+    "total": 710000,
+    "status": "SELESAI",
+    "trackingNumber": "COD-BKL-001",
+    "createdAt": "2026-12-10T09:15:00.000Z",
+    "paidAt": "2026-12-10T09:18:00.000Z",
+    "updatedAt": "2026-12-14T15:47:40.048Z"
+  }
+]
