@@ -1,0 +1,14 @@
+# Dependencies & environment
+node_modules/
+.env
+.env.local
+.env.*.local
+
+# Sensitive runtime settings (e.g. Google Sheets webhook URL)
+data/settings.json
+
+# Unrelated local folders & OS/editor artifacts
+matlab/
+.DS_Store
+Thumbs.db
+*.log

@@ -6,6 +6,31 @@
     <title>AMERTA ROBOTECH — Kit Edukasi Robotika-IoT Modular Bengkulu</title>
     <meta name="description" content="AMERTA ROBOTECH — Kit edukasi robotika-IoT modular & reusable berbasis Custom Blue PCB tanpa solder mati, dari Fakultas Teknik Universitas Bengkulu.">
     <meta name="theme-color" content="#050814">
+    <!-- Open Graph & Social Preview (WA / Instagram / Google) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AMERTA ROBOTECH">
+    <meta property="og:title" content="AMERTA ROBOTECH — Kit Edukasi Robotika-IoT Modular Tanpa Solder Mati">
+    <meta property="og:description" content="Papan induk Custom Blue PCB bersoket female header (Arduino Nano hingga IoT ESP32 + QR E-Modul). Hemat biaya 46%, reduksi e-waste >60%. Siap kirim seluruh Indonesia & COD Bengkulu.">
+    <meta property="og:url" content="https://amerta-robotech.github.io/AMERTA-ROBOTECH/">
+    <meta property="og:image" content="https://drive.google.com/thumbnail?id=1e6gVOFnuY-hFWUS4-oMvuezGnH90fRBb&sz=w1200">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Store",
+      "name": "AMERTA ROBOTECH",
+      "description": "Kit Edukasi Robotika-IoT Modular & Reusable berbasis Custom Blue PCB tanpa solder mati, dari Fakultas Teknik Universitas Bengkulu.",
+      "url": "https://amerta-robotech.github.io/AMERTA-ROBOTECH/",
+      "telephone": "+62-823-0673-4008",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Fakultas Teknik, Universitas Bengkulu, Jl. W.R. Supratman, Kandang Limun",
+        "addressLocality": "Kota Bengkulu",
+        "addressRegion": "Bengkulu",
+        "addressCountry": "ID"
+      }
+    }
+    </script>
     <!-- Inline SVG Favicon (anti 404) -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050814'/%3E%3Cpath d='M12 44h14l8-16h18' fill='none' stroke='%2338BDF8' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12 24h10l6 8' fill='none' stroke='%232563EB' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='52' cy='28' r='6' fill='%23F97316'/%3E%3Ccircle cx='12' cy='44' r='4' fill='%2338BDF8'/%3E%3C/svg%3E">
 
@@ -237,6 +262,16 @@
         }
         .animate-fadeSlide { animation: fadeSlide 0.32s ease-out forwards; }
 
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-up.reveal-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         :focus-visible { outline: 2px solid #38BDF8; outline-offset: 2px; }
@@ -273,6 +308,7 @@
                     <button onclick="navigateTo('katalog')" data-nav="katalog" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold text-slate-300 hover:text-white transition-all">Katalog</button>
                     <button onclick="navigateTo('tentang')" data-nav="tentang" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold text-slate-300 hover:text-white transition-all">Tentang</button>
                     <button onclick="navigateTo('kontak')" data-nav="kontak" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold text-slate-300 hover:text-white transition-all">Kontak</button>
+                    <button onclick="navigateTo('orders')" data-nav="orders" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold text-slate-300 hover:text-white transition-all">Lacak Pesanan</button>
                 </nav>
 
                 <div class="flex items-center gap-2 shrink-0">
@@ -328,6 +364,14 @@
             <button onclick="navigateTo('kontak')" data-mobile-nav="kontak" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-200 transition-colors flex items-center justify-between">
                 <span>Kontak &amp; Instagram</span>
                 <i data-lucide="chevron-right" class="w-4 h-4 opacity-60"></i>
+            </button>
+            <button onclick="navigateTo('orders')" data-mobile-nav="orders" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-200 transition-colors flex items-center justify-between">
+                <span>Lacak Pesanan &amp; Resi</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 opacity-60"></i>
+            </button>
+            <button onclick="navigateTo('admin')" data-mobile-nav="admin" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl text-xs font-semibold text-slate-400 transition-colors flex items-center justify-between">
+                <span>Admin Panel (Internal)</span>
+                <i data-lucide="lock" class="w-3.5 h-3.5 opacity-60"></i>
             </button>
             <div class="pt-2 border-t border-white/10 flex items-center justify-between px-2">
                 <a href="https://www.instagram.com/amerta_robotech?utm_source=ig_web_button_share_sheet&knvt=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-sig-400 inline-flex items-center gap-1.5">
@@ -504,6 +548,64 @@
                 </div>
             </div>
 
+            <!-- BAND 1B: CARA KERJA 3 LANGKAH (TANCAP -> SCAN QR -> PRAKTIK) -->
+            <div class="bg-white py-14 sm:py-18 border-b border-slate-200">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-2xl mx-auto mb-10 reveal-up">
+                        <span class="font-mono-tech inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-sig-600 bg-orange-50 border border-orange-200 px-3 py-1 rounded-full">
+                            Cara Kerja Modular
+                        </span>
+                        <h2 class="font-heading text-2xl sm:text-3xl font-bold text-slate-900 mt-3 tracking-tight">
+                            Dari buka boks ke proyek jalan dalam <span class="text-pcb-600">3 langkah</span>
+                        </h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
+                        <!-- Step 01 -->
+                        <div class="studio-card p-6 relative reveal-up">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 rounded-2xl bg-obsidian-900 text-sky-300 flex items-center justify-center shadow-sm">
+                                    <i data-lucide="plug-zap" class="w-6 h-6"></i>
+                                </div>
+                                <span class="font-mono-tech text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600">LANGKAH 01</span>
+                            </div>
+                            <h3 class="font-heading font-bold text-lg text-slate-900">Tancap Modul ke Female Header</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                                Pasang sensor atau mikrokontroler langsung ke soket <strong>Custom Blue PCB</strong>. Tanpa solder mati dan tanpa kabel jumper yang mudah lepas.
+                            </p>
+                        </div>
+
+                        <!-- Step 02 -->
+                        <div class="studio-card p-6 relative reveal-up">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 rounded-2xl btn-orange text-white flex items-center justify-center shadow-sm">
+                                    <i data-lucide="qr-code" class="w-6 h-6"></i>
+                                </div>
+                                <span class="font-mono-tech text-xs font-bold px-2.5 py-1 rounded-lg bg-orange-50 text-sig-600 border border-orange-200">LANGKAH 02</span>
+                            </div>
+                            <h3 class="font-heading font-bold text-lg text-slate-900">Scan QR E-Modul Digital</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                                Arahkan kamera HP ke stiker QR di boks Royal Foam untuk membuka panduan wiring, penjelasan konsep, dan contoh program siap pakai.
+                            </p>
+                        </div>
+
+                        <!-- Step 03 -->
+                        <div class="studio-card p-6 relative reveal-up">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 rounded-2xl bg-obsidian-900 text-sig-400 flex items-center justify-center shadow-sm">
+                                    <i data-lucide="rocket" class="w-6 h-6"></i>
+                                </div>
+                                <span class="font-mono-tech text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600">LANGKAH 03</span>
+                            </div>
+                            <h3 class="font-heading font-bold text-lg text-slate-900">Upload Kode &amp; Jalankan Proyek</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                                Hubungkan via kabel Type-C, upload kode ke Arduino Nano / ESP32, lalu kembangkan ke level berikutnya cukup dengan mengganti modul ekspansi.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <!-- BAND 2: EKOSISTEM MODULAR BERJENJANG (CRISP LIGHT STUDIO) -->
             <div class="studio-dot-grid py-16 sm:py-24 border-b border-slate-200">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -528,6 +630,23 @@
 
                     <!-- Bento Showcase (rendered via JS: Featured LVL 01 + Plug & Play Bus + 3 Expansions) -->
                     <div id="roadmap-bento" class="space-y-6"></div>
+
+                    <!-- Paket Bundling Hemat & Penawaran Sekolah (B2B) -->
+                    <div class="mt-14 pt-12 border-t border-slate-200">
+                        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                            <div>
+                                <span class="font-mono-tech inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-sig-600 bg-orange-50 border border-orange-200 px-3 py-1 rounded-full">
+                                    Paket Bundling &amp; Pengadaan Sekolah
+                                </span>
+                                <h3 class="font-heading text-2xl sm:text-3xl font-bold text-slate-900 mt-3 tracking-tight">
+                                    Lebih hemat dengan <span class="text-sig-500">Paket Bundling</span>
+                                </h3>
+                            </div>
+                            <span class="font-mono-tech text-xs text-slate-500">Ready Stock • Garansi Tukar Komponen 7 Hari</span>
+                        </div>
+
+                        <div id="bundles-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-5"></div>
+                    </div>
                 </div>
             </div>
 
@@ -667,6 +786,88 @@
                         <p class="font-heading font-bold text-base text-slate-900">Belum ada ulasan untuk kategori paket ini</p>
                         <p class="text-xs sm:text-sm text-slate-500 mt-1">Jadilah yang pertama membagikan pengalaman praktik Anda!</p>
                         <button type="button" onclick="toggleReviewFormModal(true)" class="btn-dark-cta mt-4 px-5 py-2.5 rounded-xl text-xs font-bold">Tulis Review Pertama</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BAND 5B: JAMINAN PEMBELI & FAQ -->
+            <div class="py-16 sm:py-20 bg-white border-b border-slate-200">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <!-- Trust Bar -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-12">
+                        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center shrink-0">
+                                <i data-lucide="shield-check" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-heading font-bold text-sm sm:text-base text-slate-900">Garansi Tukar 7 Hari</h3>
+                                <p class="text-xs text-slate-600 mt-1 leading-relaxed">Sensor atau modul bermasalah saat tiba? Kami ganti unit baru (cukup sertakan video unboxing).</p>
+                            </div>
+                        </div>
+                        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 text-pcb-600 flex items-center justify-center shrink-0">
+                                <i data-lucide="truck" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-heading font-bold text-sm sm:text-base text-slate-900">Kirim Nasional &amp; COD Bengkulu</h3>
+                                <p class="text-xs text-slate-600 mt-1 leading-relaxed">Gratis ambil di Workshop / COD area Kota Bengkulu, serta pengiriman JNE/J&amp;T/SiCepat seluruh Indonesia.</p>
+                            </div>
+                        </div>
+                        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-orange-50 border border-orange-200 text-sig-600 flex items-center justify-center shrink-0">
+                                <i data-lucide="life-buoy" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-heading font-bold text-sm sm:text-base text-slate-900">Dukungan Teknis &amp; E-Modul</h3>
+                                <p class="text-xs text-slate-600 mt-1 leading-relaxed">Disertai panduan QR E-Modul langkah demi langkah + konsultasi langsung via WhatsApp tim Teknik Elektro UNIB.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Accordion -->
+                    <div class="max-w-3xl mx-auto">
+                        <div class="text-center mb-8">
+                            <span class="font-mono-tech text-xs font-bold uppercase tracking-widest text-pcb-600">Pertanyaan Umum (FAQ)</span>
+                            <h2 class="font-heading text-2xl sm:text-3xl font-bold text-slate-900 mt-2">Hal yang sering ditanyakan sebelum memesan</h2>
+                        </div>
+                        <div class="space-y-3">
+                            <details class="group rounded-2xl border border-slate-200 bg-slate-50/70 open:bg-white open:shadow-sm transition-all">
+                                <summary class="flex items-center justify-between gap-4 p-5 cursor-pointer font-heading font-bold text-sm sm:text-base text-slate-900 list-none">
+                                    <span>Apakah kit ini cocok untuk pemula yang belum pernah coding atau menyolder?</span>
+                                    <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 group-open:rotate-180 transition-transform shrink-0"></i>
+                                </summary>
+                                <div class="px-5 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                    Sangat cocok. Custom Blue PCB kami menggunakan soket female header <strong>tanpa solder mati</strong> (tinggal tancap). Setiap paket sudah dilengkapi QR E-Modul berisi panduan instalasi Arduino IDE, skematik, dan contoh kode siap pakai dari nol.
+                                </div>
+                            </details>
+                            <details class="group rounded-2xl border border-slate-200 bg-slate-50/70 open:bg-white open:shadow-sm transition-all">
+                                <summary class="flex items-center justify-between gap-4 p-5 cursor-pointer font-heading font-bold text-sm sm:text-base text-slate-900 list-none">
+                                    <span>Apakah Expansion Pack 2A, 2B, atau 3 bisa dipakai tanpa Kit Inti?</span>
+                                    <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 group-open:rotate-180 transition-transform shrink-0"></i>
+                                </summary>
+                                <div class="px-5 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                    Expansion Pack dirancang khusus untuk langsung ditancapkan ke papan induk <strong>KIT INTI (Base Kit Level 1)</strong>. Jika belum memiliki Kit Inti, kami sarankan memilih <strong>Starter Bundle</strong> atau <strong>Full-Stack Lab Bundle</strong> agar lebih hemat.
+                                </div>
+                            </details>
+                            <details class="group rounded-2xl border border-slate-200 bg-slate-50/70 open:bg-white open:shadow-sm transition-all">
+                                <summary class="flex items-center justify-between gap-4 p-5 cursor-pointer font-heading font-bold text-sm sm:text-base text-slate-900 list-none">
+                                    <span>Bagaimana cara pembayaran dan pengiriman ke luar Provinsi Bengkulu?</span>
+                                    <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 group-open:rotate-180 transition-transform shrink-0"></i>
+                                </summary>
+                                <div class="px-5 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                    Masukkan produk ke keranjang lalu klik <strong>Checkout via WhatsApp</strong>. Admin kami akan mengonfirmasi ongkir JNE/J&amp;T/SiCepat sesuai alamat Anda beserta pembayaran via QRIS / transfer bank. Untuk wilayah Kota Bengkulu tersedia opsi COD atau ambil langsung di workshop tanpa ongkir.
+                                </div>
+                            </details>
+                            <details class="group rounded-2xl border border-slate-200 bg-slate-50/70 open:bg-white open:shadow-sm transition-all">
+                                <summary class="flex items-center justify-between gap-4 p-5 cursor-pointer font-heading font-bold text-sm sm:text-base text-slate-900 list-none">
+                                    <span>Apakah bisa pesan jumlah banyak untuk ekstrakurikuler sekolah atau Projek P5?</span>
+                                    <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 group-open:rotate-180 transition-transform shrink-0"></i>
+                                </summary>
+                                <div class="px-5 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                    Bisa! Untuk pemesanan &gt;5 unit atau kemitraan ekstrakurikuler sekolah, kami menyediakan harga khusus institusi, surat penawaran resmi (PDF), serta opsi pendampingan pelatihan oleh tim mentor AMERTA ROBOTECH.
+                                </div>
+                            </details>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -950,9 +1151,14 @@
                                         <input type="text" id="contact-name" required placeholder="Nama Anda" class="field-light">
                                     </div>
                                     <div>
-                                        <label for="contact-org" class="block text-sm font-bold text-slate-800 mb-1.5">Alamat *</label>
-                                        <input type="text" id="contact-org" required placeholder="Alamat Anda" class="field-light">
+                                        <label for="contact-phone" class="block text-sm font-bold text-slate-800 mb-1.5">No. WhatsApp *</label>
+                                        <input type="tel" id="contact-phone" required placeholder="08xxxxxxxxxx" class="field-light">
                                     </div>
+                                </div>
+
+                                <div>
+                                    <label for="contact-org" class="block text-sm font-bold text-slate-800 mb-1.5">Sekolah / Instansi / Alamat *</label>
+                                    <input type="text" id="contact-org" required placeholder="Mis. SMPN 2 Bengkulu / FT UNIB / Alamat Anda" class="field-light">
                                 </div>
 
                                 <div>
@@ -967,6 +1173,17 @@
                                 <div>
                                     <label for="contact-message" class="block text-sm font-bold text-slate-800 mb-1.5">Pesan / Detail Kebutuhan *</label>
                                     <textarea id="contact-message" rows="4" required placeholder="Tuliskan detail paket, jumlah unit, atau pertanyaan kemitraan..." class="field-light resize-none"></textarea>
+                                </div>
+
+                                <div class="space-y-2 pt-1 text-xs text-slate-600">
+                                    <label class="flex items-start gap-2 cursor-pointer">
+                                        <input type="checkbox" id="contact-privacy" required checked class="mt-0.5 w-4 h-4 accent-orange-500">
+                                        <span>Saya menyetujui <button type="button" onclick="togglePrivacyModal(true)" class="font-bold text-blue-600 underline">Kebijakan Privasi</button> dan bersedia dihubungi tim AMERTA ROBOTECH terkait pesan ini. *</span>
+                                    </label>
+                                    <label class="flex items-start gap-2 cursor-pointer">
+                                        <input type="checkbox" id="contact-optin" checked class="mt-0.5 w-4 h-4 accent-orange-500">
+                                        <span>Kirimkan juga info promo kit terbaru &amp; modul robotika via WhatsApp (opsional).</span>
+                                    </label>
                                 </div>
 
                                 <div class="flex flex-col sm:flex-row items-center gap-3 pt-2">
@@ -1009,6 +1226,409 @@
             </div>
         </section>
 
+        <!-- ==================== PAGE: CHECKOUT ONLINE ==================== -->
+        <section id="page-checkout" class="page-view hidden animate-fadeSlide">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <span class="font-mono-tech text-xs font-bold uppercase tracking-wider text-sig-600">Checkout Online AMERTA</span>
+                        <h1 class="font-heading text-2xl sm:text-3xl font-bold text-slate-900">Checkout Pesanan</h1>
+                        <p class="text-sm text-slate-500">Lengkapi alamat pengiriman, pilih kurir dari Kota Bengkulu, dan metode pembayaran.</p>
+                    </div>
+                    <button onclick="navigateTo('katalog')" class="text-sm font-bold text-blue-600 hover:text-sig-600">← Tambah Produk</button>
+                </div>
+
+                <div id="checkout-empty" class="hidden bg-white border border-slate-200 rounded-2xl p-12 text-center">
+                    <p class="font-heading font-bold text-lg text-slate-900">Keranjang belanja masih kosong</p>
+                    <p class="text-sm text-slate-500 mt-1">Pilih kit robotika di halaman Katalog terlebih dahulu.</p>
+                    <button onclick="navigateTo('katalog')" class="btn-orange mt-4 px-6 py-2.5 rounded-xl text-sm font-bold">Ke Halaman Katalog</button>
+                </div>
+
+                <div id="checkout-content" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="bg-white border border-slate-200 rounded-2xl p-5">
+                            <h2 class="font-heading font-bold text-base text-slate-900 mb-3 flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-obsidian-900 text-white text-xs inline-flex items-center justify-center">1</span>
+                                Produk Dipesan
+                            </h2>
+                            <div id="checkout-items" class="space-y-3"></div>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3.5">
+                            <h2 class="font-heading font-bold text-base text-slate-900 flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-obsidian-900 text-white text-xs inline-flex items-center justify-center">2</span>
+                                Alamat Pengiriman
+                            </h2>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label for="co-name" class="block text-xs font-bold text-slate-700 mb-1">Nama Penerima *</label>
+                                    <input id="co-name" type="text" placeholder="Nama lengkap / sekolah" class="field-light">
+                                </div>
+                                <div>
+                                    <label for="co-phone" class="block text-xs font-bold text-slate-700 mb-1">No. WhatsApp *</label>
+                                    <input id="co-phone" type="tel" placeholder="08xxxxxxxxxx" class="field-light">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="co-city" class="block text-xs font-bold text-slate-700 mb-1">Kota / Kabupaten Tujuan *</label>
+                                <select id="co-city" onchange="refreshShipping()" class="field-light font-semibold"></select>
+                            </div>
+                            <div>
+                                <label for="co-address" class="block text-xs font-bold text-slate-700 mb-1">Alamat Lengkap (Jalan, RT/RW, Kode Pos) *</label>
+                                <textarea id="co-address" rows="2" placeholder="Jl. ... Kecamatan ... Kode Pos ..." class="field-light resize-none"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h2 class="font-heading font-bold text-base text-slate-900 flex items-center gap-2">
+                                    <span class="w-6 h-6 rounded-full bg-obsidian-900 text-white text-xs inline-flex items-center justify-center">3</span>
+                                    Opsi Pengiriman
+                                </h2>
+                                <span id="co-weight-badge" class="font-mono-tech text-[11px] text-slate-500">Berat: 0g</span>
+                            </div>
+                            <div id="shipping-options" class="space-y-2.5"></div>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3">
+                            <h2 class="font-heading font-bold text-base text-slate-900 flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-obsidian-900 text-white text-xs inline-flex items-center justify-center">4</span>
+                                Metode Pembayaran
+                            </h2>
+                            <div id="payment-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5">
+                        <div class="bg-white border border-slate-200 rounded-2xl p-6 sticky top-24 space-y-4">
+                            <h2 class="font-heading font-bold text-lg text-slate-900">Ringkasan Pembayaran</h2>
+                            <div class="space-y-2 text-sm border-b border-slate-100 pb-4">
+                                <div class="flex justify-between text-slate-600">
+                                    <span>Subtotal Produk</span>
+                                    <span id="sum-subtotal" class="font-semibold text-slate-900">Rp0</span>
+                                </div>
+                                <div class="flex justify-between text-slate-600">
+                                    <span>Ongkos Kirim</span>
+                                    <span id="sum-shipping" class="font-semibold text-slate-900">Rp0</span>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-baseline">
+                                <span class="font-bold text-slate-900">Total Pembayaran</span>
+                                <span id="sum-total" class="font-heading font-extrabold text-2xl text-sig-600">Rp0</span>
+                            </div>
+                            <div class="space-y-2 pt-2 border-t border-slate-100 text-[11px] text-slate-600">
+                                <label class="flex items-start gap-2 cursor-pointer">
+                                    <input type="checkbox" id="co-privacy" checked class="mt-0.5 w-4 h-4 accent-orange-500 shrink-0">
+                                    <span>Saya menyetujui <button type="button" onclick="togglePrivacyModal(true)" class="font-bold text-blue-600 underline">Kebijakan Privasi</button> untuk pemrosesan pesanan &amp; pengiriman. *</span>
+                                </label>
+                                <label class="flex items-start gap-2 cursor-pointer">
+                                    <input type="checkbox" id="co-optin" checked class="mt-0.5 w-4 h-4 accent-orange-500 shrink-0">
+                                    <span>Saya bersedia menerima info promo &amp; update modul AMERTA via WhatsApp (opsional).</span>
+                                </label>
+                            </div>
+                            <button id="place-order-btn" onclick="submitOnlineOrder()" class="btn-orange w-full py-3.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2">
+                                <i data-lucide="shield-check" class="w-4 h-4"></i>
+                                <span>Buat Pesanan Sekarang</span>
+                            </button>
+                            <p class="text-[11px] text-slate-500 text-center">Mode Sandbox: pembayaran QRIS/VA bisa disimulasikan langsung setelah pesanan dibuat.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE: PESANAN SAYA & LACAK RESI ==================== -->
+        <section id="page-orders" class="page-view hidden animate-fadeSlide">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="font-mono-tech text-xs font-bold uppercase tracking-wider text-sig-600">Tracking Real-Time</span>
+                        <h1 class="font-heading text-2xl sm:text-3xl font-bold text-slate-900">Pesanan Saya &amp; Lacak Resi</h1>
+                        <p class="text-sm text-slate-500">Pantau status pembayaran, pengemasan, dan nomor resi pengiriman.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <label for="order-search" class="sr-only">Cari nomor invoice</label>
+                        <input id="order-search" type="text" placeholder="Cari invoice (AMR-2026-...)" class="field-light sm:w-64 bg-white">
+                        <button onclick="loadOrders()" class="px-4 py-2 rounded-xl bg-obsidian-900 text-white text-xs font-bold shrink-0">Cari</button>
+                    </div>
+                </div>
+
+                <div id="active-order-detail" class="hidden"></div>
+                <div id="orders-list" class="space-y-3"></div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE: DASHBOARD ADMIN ==================== -->
+        <section id="page-admin" class="page-view hidden animate-fadeSlide">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-mono-tech text-xs font-bold uppercase tracking-wider text-sig-600">Panel Internal Tim AMERTA</span>
+                            <span id="admin-role-badge" class="font-mono-tech text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">Belum Login</span>
+                        </div>
+                        <h1 class="font-heading text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Dashboard Admin &amp; CRM</h1>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <label for="admin-pin" class="text-xs font-bold text-slate-600">PIN Role:</label>
+                        <input id="admin-pin" type="password" placeholder="Masukkan PIN tim..." onkeydown="if(event.key==='Enter') loginAdminRole()" class="field-light w-44 bg-white py-2 text-xs font-mono-tech">
+                        <button onclick="loginAdminRole()" class="btn-orange px-4 py-2 rounded-xl text-xs font-bold">Masuk</button>
+                        <button id="admin-logout-btn" onclick="logoutAdminRole()" class="hidden px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Ganti Role</button>
+                        <button onclick="refreshActiveAdminTab()" class="px-3.5 py-2 rounded-xl bg-obsidian-900 text-white text-xs font-bold">Refresh</button>
+                    </div>
+                </div>
+
+                <!-- Lock Screen saat belum login -->
+                <div id="admin-auth-gate" class="bg-white border border-slate-200 rounded-2xl p-8 max-w-2xl mx-auto text-center space-y-4">
+                    <div class="w-12 h-12 rounded-2xl bg-obsidian-900 text-sky-300 flex items-center justify-center mx-auto">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-heading font-bold text-xl text-slate-900">Login Multi-Role Tim AMERTA (RBAC)</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">Masukkan PIN sesuai peran tim di kolom kanan atas untuk membuka akses modul yang diizinkan.</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-left text-xs pt-2">
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                            <p class="font-bold text-slate-900">Owner (Akses Penuh)</p>
+                            <p class="text-slate-500 mt-0.5">Pesanan, Produk, Keuangan, CRM &amp; Settings</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                            <p class="font-bold text-slate-900">CFO / Keuangan</p>
+                            <p class="text-slate-500 mt-0.5">Keuangan, Buku Kas, Export CSV &amp; Lihat Pesanan</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                            <p class="font-bold text-slate-900">Operasional &amp; Gudang</p>
+                            <p class="text-slate-500 mt-0.5">Update Status/Resi Pesanan &amp; Kelola Stok/Harga</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                            <p class="font-bold text-slate-900">Marketing &amp; CRM</p>
+                            <p class="text-slate-500 mt-0.5">Direktori Pelanggan, Segmentasi &amp; Follow-up WA</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="admin-workspace" class="hidden space-y-6">
+                <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+                    <button onclick="showAdminTab('orders')" data-admintab="orders" class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-obsidian-900 text-white">Pesanan</button>
+                    <button onclick="showAdminTab('products')" data-admintab="products" class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50">Kelola Produk &amp; Stok</button>
+                    <button onclick="showAdminTab('finance')" data-admintab="finance" class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50">Keuangan &amp; Spreadsheet</button>
+                    <button onclick="showAdminTab('crm')" data-admintab="crm" class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50">CRM Pelanggan</button>
+                </div>
+
+                <div id="admin-panel-orders" class="admin-panel space-y-6">
+                    <div id="admin-stats" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+                    <div id="admin-orders-list" class="space-y-4"></div>
+                </div>
+
+                <div id="admin-panel-products" class="admin-panel hidden space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h2 class="font-heading font-bold text-lg text-slate-900">Katalog Produk, Harga &amp; Stok</h2>
+                            <p class="text-xs text-slate-500">Ubah harga atau stok langsung di baris produk, atau tambah produk baru (otomatis update di halaman depan).</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="exportCsv('products')" class="px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-bold">Export CSV Produk</button>
+                            <button onclick="openAdminProductModal()" class="btn-orange px-4 py-2.5 rounded-xl text-xs font-bold">+ Tambah Produk Baru</button>
+                        </div>
+                    </div>
+                    <div id="admin-products-list" class="space-y-3"></div>
+                </div>
+
+                <div id="admin-panel-finance" class="admin-panel hidden space-y-6">
+                    <div id="finance-stats" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+                    <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-4">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h2 class="font-heading font-bold text-base text-slate-900">Integrasi Google Sheets &amp; Export Spreadsheet</h2>
+                                    <span id="sheets-status-badge" class="font-mono-tech text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">Belum terhubung</span>
+                                </div>
+                                <p class="text-xs text-slate-500 mt-0.5">Otomatis kirim pesanan, arus kas, dan stok produk ke Google Sheets (3 tab: Pesanan, Keuangan, Produk_Stok).</p>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="exportCsv('finance')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Download CSV Keuangan (Excel/Sheets)</button>
+                                <button id="sync-sheets-btn" onclick="syncAllToSheets()" class="px-3.5 py-2 rounded-xl bg-obsidian-900 hover:bg-obsidian-800 text-white text-xs font-bold">Sync Semua ke Google Sheets</button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-end pt-2 border-t border-slate-100">
+                            <div class="lg:col-span-7">
+                                <label for="sheets-webhook-url" class="block text-xs font-bold text-slate-700 mb-1">Google Apps Script Web App URL</label>
+                                <input id="sheets-webhook-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="field-light bg-slate-50 font-mono-tech text-xs">
+                            </div>
+                            <div class="lg:col-span-3 flex items-center gap-2 pb-2.5">
+                                <input id="sheets-autosync" type="checkbox" checked class="w-4 h-4 accent-orange-500">
+                                <label for="sheets-autosync" class="text-xs font-semibold text-slate-700">Auto-Sync real-time</label>
+                            </div>
+                            <div class="lg:col-span-2">
+                                <button onclick="saveSheetsSettings()" class="btn-orange w-full py-2.5 rounded-xl text-xs font-bold">Simpan URL</button>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+                            <span id="sheets-last-sync">Sinkronisasi terakhir: belum pernah</span>
+                            <button type="button" onclick="toggleSheetsGuide()" class="font-bold text-blue-600 hover:text-sig-600">Lihat Panduan Setup Google Sheets (2 Menit) ▾</button>
+                        </div>
+
+                        <div id="sheets-guide" class="hidden rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-3 text-xs text-slate-700">
+                            <ol class="list-decimal pl-5 space-y-1">
+                                <li>Buat Google Spreadsheet baru, lalu klik menu <strong>Extensions → Apps Script</strong>.</li>
+                                <li>Hapus kode bawaan, tempel kode dari tombol <strong>Salin Kode Apps Script</strong> di bawah (atau file <code>scripts/google-apps-script.gs</code>), lalu Save.</li>
+                                <li>Klik <strong>Deploy → New deployment → Web app</strong>, pilih <em>Execute as: Me</em> dan <em>Who has access: Anyone</em>, lalu klik <strong>Deploy</strong>.</li>
+                                <li>Salin <strong>Web app URL</strong>, tempel di kolom atas, klik <strong>Simpan URL</strong>, lalu klik <strong>Sync Semua ke Google Sheets</strong>.</li>
+                            </ol>
+                            <button type="button" onclick="copyAppsScript()" class="px-3.5 py-2 rounded-lg bg-obsidian-900 text-white text-xs font-bold">Salin Kode Apps Script</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-4">
+                        <h2 class="font-heading font-bold text-base text-slate-900">Catat Pemasukan / Pengeluaran Manual</h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+                            <div>
+                                <label for="fin-date" class="block text-xs font-bold text-slate-700 mb-1">Tanggal</label>
+                                <input id="fin-date" type="date" class="field-light text-xs">
+                            </div>
+                            <div>
+                                <label for="fin-type" class="block text-xs font-bold text-slate-700 mb-1">Jenis</label>
+                                <select id="fin-type" class="field-light text-xs font-semibold">
+                                    <option value="EXPENSE">Pengeluaran (-)</option>
+                                    <option value="INCOME">Pemasukan (+)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="fin-category" class="block text-xs font-bold text-slate-700 mb-1">Kategori</label>
+                                <input id="fin-category" type="text" placeholder="Belanja Komponen / PCB / Offline" class="field-light text-xs">
+                            </div>
+                            <div class="lg:col-span-2">
+                                <label for="fin-desc" class="block text-xs font-bold text-slate-700 mb-1">Keterangan *</label>
+                                <input id="fin-desc" type="text" placeholder="Mis. Beli 20x Arduino Nano & Sensor DHT22" class="field-light text-xs">
+                            </div>
+                            <div>
+                                <label for="fin-amount" class="block text-xs font-bold text-slate-700 mb-1">Nominal (Rp) *</label>
+                                <input id="fin-amount" type="number" min="1" placeholder="250000" class="field-light text-xs font-mono-tech">
+                            </div>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-end justify-between">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1">
+                                <div>
+                                    <label for="fin-method" class="block text-xs font-bold text-slate-700 mb-1">Metode</label>
+                                    <input id="fin-method" type="text" value="Transfer / Kas" class="field-light text-xs">
+                                </div>
+                                <div>
+                                    <label for="fin-notes" class="block text-xs font-bold text-slate-700 mb-1">Catatan (Opsional)</label>
+                                    <input id="fin-notes" type="text" placeholder="No. nota / supplier" class="field-light text-xs">
+                                </div>
+                            </div>
+                            <button onclick="addFinanceEntry()" class="btn-orange px-5 py-2.5 rounded-xl text-xs font-bold shrink-0">+ Simpan Catatan Kas</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <h2 class="font-heading font-bold text-base text-slate-900">Buku Kas (Pesanan Web + Transaksi Manual)</h2>
+                            <div class="flex gap-1.5 text-xs font-bold">
+                                <button onclick="setFinanceFilter('ALL')" data-finfilter="ALL" class="fin-filter-btn px-3 py-1.5 rounded-lg bg-obsidian-900 text-white">Semua</button>
+                                <button onclick="setFinanceFilter('INCOME')" data-finfilter="INCOME" class="fin-filter-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700">Pemasukan</button>
+                                <button onclick="setFinanceFilter('EXPENSE')" data-finfilter="EXPENSE" class="fin-filter-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700">Pengeluaran</button>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-xs">
+                                <thead>
+                                    <tr class="border-b border-slate-200 text-slate-500 uppercase font-mono-tech text-[10px]">
+                                        <th class="py-2.5 pr-3">Tanggal</th>
+                                        <th class="py-2.5 pr-3">Referensi</th>
+                                        <th class="py-2.5 pr-3">Kategori</th>
+                                        <th class="py-2.5 pr-3">Keterangan</th>
+                                        <th class="py-2.5 pr-3 text-right">Pemasukan</th>
+                                        <th class="py-2.5 pr-3 text-right">Pengeluaran</th>
+                                        <th class="py-2.5 pr-3">Status</th>
+                                        <th class="py-2.5 text-right">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="finance-ledger-body" class="divide-y divide-slate-100"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUB-TAB 4: CRM PELANGGAN & SEGMENTASI -->
+                <div id="admin-panel-crm" class="admin-panel hidden space-y-6">
+                    <div id="crm-stats" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+                    <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <h2 class="font-heading font-bold text-base text-slate-900">Tambah Kontak / Prospek Manual (CRM)</h2>
+                                <p class="text-xs text-slate-500">Pembeli dari Checkout dan pengisi Form Kontak otomatis tercatat di sini.</p>
+                            </div>
+                            <button onclick="exportCsv('crm')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shrink-0">Export CSV CRM</button>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+                            <div>
+                                <label for="crm-name" class="block text-xs font-bold text-slate-700 mb-1">Nama Kontak *</label>
+                                <input id="crm-name" type="text" placeholder="Nama / Pembina" class="field-light text-xs">
+                            </div>
+                            <div>
+                                <label for="crm-phone" class="block text-xs font-bold text-slate-700 mb-1">No. WhatsApp *</label>
+                                <input id="crm-phone" type="tel" placeholder="08xxxxxxxxxx" class="field-light text-xs font-mono-tech">
+                            </div>
+                            <div>
+                                <label for="crm-inst" class="block text-xs font-bold text-slate-700 mb-1">Sekolah / Instansi</label>
+                                <input id="crm-inst" type="text" placeholder="SMAN 1 / FT UNIB" class="field-light text-xs">
+                            </div>
+                            <div>
+                                <label for="crm-seg" class="block text-xs font-bold text-slate-700 mb-1">Segmen</label>
+                                <select id="crm-seg" class="field-light text-xs font-semibold">
+                                    <option value="SEKOLAH">Sekolah / Instansi (B2B)</option>
+                                    <option value="MAHASISWA">Mahasiswa / Kampus</option>
+                                    <option value="UMUM">Umum / Pelajar</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="crm-city" class="block text-xs font-bold text-slate-700 mb-1">Kota</label>
+                                <input id="crm-city" type="text" value="Kota Bengkulu" class="field-light text-xs">
+                            </div>
+                            <div class="flex items-end">
+                                <button onclick="addCrmContact()" class="btn-orange w-full py-2.5 rounded-xl text-xs font-bold">+ Simpan Kontak</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-4">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                            <div class="flex flex-wrap gap-1.5 text-xs font-bold">
+                                <button onclick="setCrmFilter('ALL')" data-crmfilter="ALL" class="crm-filter-btn px-3 py-1.5 rounded-lg bg-obsidian-900 text-white">Semua</button>
+                                <button onclick="setCrmFilter('SEKOLAH')" data-crmfilter="SEKOLAH" class="crm-filter-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700">Sekolah / B2B</button>
+                                <button onclick="setCrmFilter('MAHASISWA')" data-crmfilter="MAHASISWA" class="crm-filter-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700">Mahasiswa</button>
+                                <button onclick="setCrmFilter('UMUM')" data-crmfilter="UMUM" class="crm-filter-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700">Umum</button>
+                                <button onclick="setCrmFilter('LEAD')" data-crmfilter="LEAD" class="crm-filter-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700">Lead Belum Beli</button>
+                            </div>
+                            <input id="crm-search" type="text" oninput="renderCrmTable()" placeholder="Cari nama, WA, sekolah, kota..." class="field-light md:w-64 py-1.5 text-xs bg-slate-50">
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-xs">
+                                <thead>
+                                    <tr class="border-b border-slate-200 text-slate-500 uppercase font-mono-tech text-[10px]">
+                                        <th class="py-2.5 pr-3">Nama &amp; Instansi</th>
+                                        <th class="py-2.5 pr-3">WhatsApp &amp; Kota</th>
+                                        <th class="py-2.5 pr-3">Segmen</th>
+                                        <th class="py-2.5 pr-3">Sumber</th>
+                                        <th class="py-2.5 pr-3 text-right">Order / Belanja</th>
+                                        <th class="py-2.5 pr-3">Opt-in WA</th>
+                                        <th class="py-2.5 text-right">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="crm-table-body" class="divide-y divide-slate-100"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <!-- ==================== FOOTER ==================== -->
@@ -1030,6 +1650,11 @@
                     <button onclick="navigateTo('katalog')" class="hover:text-sig-400 transition-colors">Katalog</button>
                     <button onclick="navigateTo('tentang')" class="hover:text-sig-400 transition-colors">Tentang</button>
                     <button onclick="navigateTo('kontak')" class="hover:text-sig-400 transition-colors">Kontak</button>
+                    <button onclick="navigateTo('orders')" class="hover:text-sig-400 transition-colors">Lacak Pesanan</button>
+                    <button onclick="togglePrivacyModal(true)" class="text-slate-400 hover:text-white transition-colors text-xs">Kebijakan Privasi</button>
+                    <button onclick="navigateTo('admin')" class="text-slate-400 hover:text-sky-300 transition-colors text-xs inline-flex items-center gap-1">
+                        <i data-lucide="lock" class="w-3.5 h-3.5"></i><span>Admin</span>
+                    </button>
                     <a href="https://www.instagram.com/amerta_robotech?utm_source=ig_web_button_share_sheet&knvt=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="text-sig-400 hover:text-sig-300 inline-flex items-center gap-1.5">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 shrink-0" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
                         <span>@amerta_robotech</span>
@@ -1043,6 +1668,11 @@
             </div>
         </div>
     </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="Kembali ke atas" class="hidden fixed bottom-20 right-5 z-40 w-11 h-11 rounded-full bg-obsidian-900/90 hover:bg-obsidian-800 text-sky-300 border border-white/15 shadow-lg items-center justify-center transition-all">
+        <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
 
     <!-- Compact Floating WhatsApp Button -->
     <button onclick="openDirectWhatsApp('Halo AMERTA ROBOTECH, saya ingin bertanya tentang kit edukasi robotika-IoT.')" aria-label="Chat WhatsApp" class="btn-orange fixed bottom-5 right-5 z-40 flex items-center gap-2 p-3.5 sm:px-4 sm:py-3 rounded-full font-bold text-xs sm:text-sm">
@@ -1075,11 +1705,18 @@
                     <div id="modal-thumbnails" class="hidden flex items-center gap-2.5 overflow-x-auto pb-1 no-scrollbar"></div>
 
                     <div>
+                        <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                            <span id="modal-stock" class="font-mono-tech text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Ready Stock • Garansi 7 Hari</span>
+                        </div>
                         <h2 id="modal-title" class="font-heading font-bold text-xl sm:text-2xl text-slate-900"></h2>
-                        <button id="modal-price-btn" class="font-heading font-bold text-base text-sig-600 hover:text-sig-500 underline underline-offset-4 inline-flex items-center gap-1.5 mt-1.5 transition-colors">
-                            <span>More Information</span>
-                            <i data-lucide="message-circle" class="w-4 h-4"></i>
-                        </button>
+                        <div class="flex flex-wrap items-baseline gap-2.5 mt-1.5">
+                            <span id="modal-price" class="font-heading font-extrabold text-2xl text-sig-600"></span>
+                            <span id="modal-original-price" class="hidden text-sm font-semibold text-slate-400 line-through"></span>
+                            <button id="modal-price-btn" class="text-xs font-bold text-pcb-600 hover:text-sig-600 underline underline-offset-4 inline-flex items-center gap-1 ml-auto transition-colors">
+                                <span>Tanya Grosir / Sekolah</span>
+                                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
                     </div>
 
                     <p id="modal-desc" class="text-sm text-slate-600 leading-relaxed"></p>
@@ -1087,6 +1724,11 @@
                     <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
                         <h3 class="font-mono-tech text-xs font-bold uppercase tracking-wider text-slate-900 mb-2.5">Spesifikasi &amp; Kelengkapan</h3>
                         <ul id="modal-specs" class="space-y-2 text-xs sm:text-sm text-slate-700"></ul>
+                    </div>
+
+                    <div id="modal-projects-wrap" class="bg-blue-50/70 p-4 rounded-2xl border border-blue-200/80">
+                        <h3 class="font-mono-tech text-xs font-bold uppercase tracking-wider text-pcb-600 mb-2">Contoh Proyek yang Bisa Dibuat</h3>
+                        <div id="modal-projects" class="flex flex-wrap gap-1.5"></div>
                     </div>
 
                     <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
@@ -1125,26 +1767,37 @@
 
             <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
 
-            <div id="cart-footer" class="hidden p-5 border-t border-slate-200 bg-slate-50 space-y-4">
-                <div class="space-y-2.5">
+            <div id="cart-footer" class="hidden p-5 border-t border-slate-200 bg-slate-50 space-y-3.5">
+                <div class="space-y-2">
                     <label for="checkout-name" class="sr-only">Nama Pemesan atau Sekolah</label>
                     <input type="text" id="checkout-name" placeholder="Nama Pemesan / Sekolah *" class="field-light bg-white">
-                    <label for="checkout-address" class="sr-only">Alamat di Bengkulu</label>
-                    <input type="text" id="checkout-address" placeholder="Alamat di Bengkulu" class="field-light bg-white">
+                    <label for="checkout-address" class="sr-only">Alamat Pengiriman</label>
+                    <input type="text" id="checkout-address" placeholder="Alamat Lengkap / Kota Tujuan *" class="field-light bg-white">
+                    <label for="checkout-shipping" class="sr-only">Metode Pengiriman</label>
+                    <select id="checkout-shipping" class="field-light bg-white text-xs sm:text-sm font-semibold">
+                        <option value="COD / Ambil di Workshop Kota Bengkulu (Gratis Ongkir)">COD / Ambil di Workshop Bengkulu (Gratis Ongkir)</option>
+                        <option value="Ekspedisi Luar Kota (JNE / J&T / SiCepat — ongkir dikonfirmasi admin)">Ekspedisi Luar Kota (JNE / J&amp;T / SiCepat)</option>
+                    </select>
                 </div>
 
-                <div class="flex items-center justify-between pt-2 border-t border-slate-200">
-                    <span class="text-sm font-semibold text-slate-600">Info Harga &amp; Penawaran</span>
-                    <button onclick="openDirectWhatsApp('Halo AMERTA ROBOTECH, saya ingin meminta informasi harga dan penawaran untuk item di keranjang saya.')" class="font-heading font-bold text-sm text-sig-600 hover:text-sig-500 underline underline-offset-4 inline-flex items-center gap-1">
-                        <span>More Information</span>
-                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                <div class="pt-2.5 border-t border-slate-200 space-y-1">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-semibold text-slate-600">Estimasi Subtotal</span>
+                        <span id="cart-subtotal" class="font-heading font-extrabold text-xl text-slate-900">Rp0</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500">Belum termasuk ongkir luar kota. Pembayaran via QRIS / Transfer Bank setelah konfirmasi admin.</p>
+                </div>
+
+                <div class="space-y-2">
+                    <button onclick="openOnlineCheckout()" class="btn-orange w-full py-3.5 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2">
+                        <i data-lucide="credit-card" class="w-5 h-5"></i>
+                        <span>Checkout Online (Ongkir &amp; QRIS/VA)</span>
+                    </button>
+                    <button onclick="checkoutViaWhatsApp()" class="w-full py-2.5 px-4 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center gap-2">
+                        <i data-lucide="message-circle" class="w-4 h-4 text-emerald-600"></i>
+                        <span>Atau Pesan via WhatsApp</span>
                     </button>
                 </div>
-
-                <button onclick="checkoutViaWhatsApp()" class="btn-orange w-full py-3.5 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2">
-                    <i data-lucide="message-circle" class="w-5 h-5"></i>
-                    <span>Checkout via WhatsApp</span>
-                </button>
             </div>
         </aside>
     </div>
@@ -1217,6 +1870,107 @@
         </div>
     </div>
 
+    <!-- MODAL ADMIN TAMBAH / EDIT PRODUK -->
+    <div id="admin-product-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian-950/70 p-4 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100">
+                <h3 id="apm-title" class="font-heading font-bold text-lg text-slate-900">Tambah Produk Baru</h3>
+                <button onclick="closeAdminProductModal()" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 font-bold">✕</button>
+            </div>
+            <div class="p-6 space-y-4">
+                <input id="apm-id" type="hidden">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="sm:col-span-2">
+                        <label for="apm-name" class="block text-xs font-bold text-slate-700 mb-1">Nama Produk *</label>
+                        <input id="apm-name" type="text" placeholder="Mis. EXPANSION PACK 4 - Smart Agriculture" class="field-light">
+                    </div>
+                    <div>
+                        <label for="apm-category" class="block text-xs font-bold text-slate-700 mb-1">Kategori</label>
+                        <input id="apm-category" type="text" placeholder="Kit Inti / Expansion Pack / Paket Bundling" class="field-light">
+                    </div>
+                    <div>
+                        <label for="apm-level" class="block text-xs font-bold text-slate-700 mb-1">Kode Level / Tag</label>
+                        <input id="apm-level" type="text" placeholder="LVL 04" class="field-light font-mono-tech">
+                    </div>
+                    <div>
+                        <label for="apm-price" class="block text-xs font-bold text-slate-700 mb-1">Harga Jual (Rp) *</label>
+                        <input id="apm-price" type="number" min="0" placeholder="125000" class="field-light font-mono-tech">
+                    </div>
+                    <div>
+                        <label for="apm-orig-price" class="block text-xs font-bold text-slate-700 mb-1">Harga Coret / Diskon (Opsional)</label>
+                        <input id="apm-orig-price" type="number" min="0" placeholder="150000" class="field-light font-mono-tech">
+                    </div>
+                    <div>
+                        <label for="apm-cost-price" class="block text-xs font-bold text-slate-700 mb-1">Modal / HPP per Unit (Opsional)</label>
+                        <input id="apm-cost-price" type="number" min="0" placeholder="85000" class="field-light font-mono-tech">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label for="apm-stock" class="block text-xs font-bold text-slate-700 mb-1">Stok *</label>
+                            <input id="apm-stock" type="number" min="0" value="10" class="field-light font-mono-tech">
+                        </div>
+                        <div>
+                            <label for="apm-weight" class="block text-xs font-bold text-slate-700 mb-1">Berat (gram)</label>
+                            <input id="apm-weight" type="number" min="50" value="350" class="field-light font-mono-tech">
+                        </div>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label for="apm-image" class="block text-xs font-bold text-slate-700 mb-1">URL Foto Produk</label>
+                        <input id="apm-image" type="url" placeholder="https://..." class="field-light font-mono-tech text-xs">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label for="apm-desc" class="block text-xs font-bold text-slate-700 mb-1">Deskripsi Singkat</label>
+                        <textarea id="apm-desc" rows="2" placeholder="Deskripsi singkat komponen dan fitur produk..." class="field-light resize-none"></textarea>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label for="apm-specs" class="block text-xs font-bold text-slate-700 mb-1">Daftar Spesifikasi (1 poin per baris)</label>
+                        <textarea id="apm-specs" rows="3" placeholder="Sensor Soil Moisture Kapasitif&#10;Relay 1 Channel + Pompa Mini 5V&#10;QR E-Modul proyek" class="field-light resize-none text-xs"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="px-6 py-4 border-t border-slate-100 flex justify-end gap-2">
+                <button onclick="closeAdminProductModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Batal</button>
+                <button onclick="saveAdminProductModal()" class="btn-orange px-5 py-2.5 rounded-xl text-xs font-bold">Simpan Produk</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BANNER PRIVASI & COOKIE CONSENT -->
+    <div id="privacy-banner" class="hidden fixed bottom-4 left-4 right-20 sm:right-auto sm:max-w-md z-40 rounded-2xl bg-obsidian-900/95 text-slate-200 border border-sky-400/30 p-4 shadow-2xl backdrop-blur-md">
+        <div class="flex items-start gap-3">
+            <i data-lucide="shield-check" class="w-5 h-5 text-sky-400 shrink-0 mt-0.5"></i>
+            <div class="space-y-2 text-xs">
+                <p class="leading-relaxed">Website ini menyimpan keranjang belanja lokal &amp; data pesanan untuk keperluan pengiriman serta layanan pelanggan sesuai <button type="button" onclick="togglePrivacyModal(true)" class="text-sky-300 underline font-semibold">Kebijakan Privasi AMERTA</button>.</p>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="acceptPrivacyBanner()" class="btn-orange px-3.5 py-1.5 rounded-lg text-[11px] font-bold">Saya Setuju</button>
+                    <button type="button" onclick="togglePrivacyModal(true)" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-slate-200 text-[11px] font-semibold">Detail</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL KEBIJAKAN PRIVASI -->
+    <div id="privacy-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian-950/75 p-4 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-lg w-full max-h-[85vh] overflow-y-auto shadow-2xl border border-slate-200">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100">
+                <h3 class="font-heading font-bold text-lg text-slate-900">Kebijakan Privasi &amp; Keamanan Data</h3>
+                <button onclick="togglePrivacyModal(false)" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 font-bold">✕</button>
+            </div>
+            <div class="p-6 space-y-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <p><strong class="text-slate-900">AMERTA ROBOTECH</strong> menghormati privasi data pribadi Anda sesuai prinsip perlindungan data pribadi (UU PDP):</p>
+                <ul class="list-disc pl-5 space-y-1.5">
+                    <li><strong>Data yang dikumpulkan:</strong> Nama, nomor WhatsApp, alamat pengiriman, instansi/sekolah, dan riwayat pesanan yang Anda kirimkan saat checkout atau mengisi formulir kontak.</li>
+                    <li><strong>Tujuan penggunaan:</strong> Memproses pesanan, menghitung ongkos kirim, menerbitkan resi, memberikan dukungan teknis QR E-Modul, serta mengirimkan informasi promo <em>hanya</em> jika Anda mencentang persetujuan opt-in.</li>
+                    <li><strong>Akses terbatas (RBAC):</strong> Data pelanggan hanya dapat diakses oleh tim internal berwenang (Owner, Keuangan, Operasional, dan Marketing sesuai peran masing-masing).</li>
+                    <li><strong>Hak Anda:</strong> Anda dapat meminta pembaruan atau penghapusan data kontak kapan saja melalui WhatsApp resmi AMERTA ROBOTECH (+62 823-0673-4008).</li>
+                </ul>
+            </div>
+            <div class="px-6 py-4 border-t border-slate-100 flex justify-end">
+                <button onclick="acceptPrivacyBanner(); togglePrivacyModal(false);" class="btn-orange px-5 py-2 rounded-xl text-xs font-bold">Mengerti &amp; Setuju</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Toast Notification -->
     <div id="toast-notification" role="status" aria-live="polite" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 px-5 py-3 rounded-2xl bg-obsidian-900 border border-sky-400/40 text-white text-sm font-semibold shadow-2xl max-w-[92vw]">
         <i data-lucide="circle-check" class="w-4 h-4 text-sig-400 shrink-0"></i>
@@ -1284,13 +2038,38 @@
             { name: "Angga Satria Deswara", npm: "NPM. G1D024053", role: "Head of Field Ops", initials: "AS", highlights: "Mentor Instalatir • Asisten Lab Konversi Energi Listrik", accent: "blue" }
         ];
 
-        const products = [
+        let SHOW_PRICES = true;
+        let PRICE_FALLBACK_LABEL = "Info Harga via WA";
+
+        function formatRupiah(amount) {
+            return 'Rp' + Number(amount || 0).toLocaleString('id-ID');
+        }
+
+        function renderPriceHtml(p, sizeClass = "text-xl") {
+            if (SHOW_PRICES && p.price) {
+                return `
+                    <div class="flex items-baseline gap-2">
+                        <span class="font-heading font-extrabold ${sizeClass} text-sig-600">${formatRupiah(p.price)}</span>
+                        ${p.originalPrice ? `<span class="text-xs font-semibold text-slate-400 line-through">${formatRupiah(p.originalPrice)}</span>` : ""}
+                    </div>
+                `;
+            }
+            return `
+                <button onclick="orderSingleViaWhatsApp(${p.id})" class="font-heading font-bold text-sm text-sig-600 hover:text-sig-500 underline underline-offset-4 inline-flex items-center gap-1 transition-colors">
+                    <span>${escapeHtml(PRICE_FALLBACK_LABEL)}</span>
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </button>
+            `;
+        }
+
+        let products = [
             {
                 id: 1,
                 name: "KIT INTI (Base Kit Level 1)",
                 category: "Kit Inti",
                 badge: "Level 1 • Dasar",
                 levelCode: "LVL 01",
+                stockLabel: "Ready Stock • Kirim 1–2 Hari",
                 accentBg: "bg-blue-50 text-pcb-600 border-blue-200",
                 price: 285000,
                 images: [
@@ -1306,7 +2085,8 @@
                     "Layar LCD 16x2 I2C, LED, & Buzzer",
                     "Sensor DHT22 (suhu & kelembapan) & Soil Moisture (kelembapan tanah)",
                     "Boks Royal Foam pelindung & QR E-Modul digital"
-                ]
+                ],
+                projects: ["Termometer & Hygrometer LCD", "Monitoring Kelembapan Tanah", "Sistem Alarm Buzzer & LED", "Dasar Logika Mikrokontroler"]
             },
             {
                 id: 2,
@@ -1314,6 +2094,7 @@
                 category: "Expansion Pack",
                 badge: "Level 2A • Safety",
                 levelCode: "LVL 2A",
+                stockLabel: "Ready Stock • Kirim 1–2 Hari",
                 accentBg: "bg-orange-50 text-sig-600 border-orange-200",
                 price: 95000,
                 images: [
@@ -1329,7 +2110,8 @@
                     "Sensor Gas MQ-2 & Flame Sensor Api",
                     "Konektor plug-and-play kompatibel langsung dengan Kit Inti",
                     "QR E-Modul proyek sistem deteksi gas & api"
-                ]
+                ],
+                projects: ["Detektor Kebocoran Gas LPG", "Alarm Kebakaran Dini", "Simulasi Mitigasi Bencana P5"]
             },
             {
                 id: 3,
@@ -1337,6 +2119,7 @@
                 category: "Expansion Pack",
                 badge: "Level 2B • RFID",
                 levelCode: "LVL 2B",
+                stockLabel: "Ready Stock • Kirim 1–2 Hari",
                 accentBg: "bg-sky-50 text-sky-700 border-sky-200",
                 price: 90000,
                 images: [
@@ -1350,7 +2133,8 @@
                     "Modul RFID MFRC-522 + Kartu/Tag Pintar",
                     "Koneksi soket plug-and-play tanpa solder mati",
                     "QR E-Modul aplikasi presensi & smart lock"
-                ]
+                ],
+                projects: ["Presensi Siswa Kartu RFID", "Smart Door Lock Prototype", "Sistem Akses Ruangan Lab"]
             },
             {
                 id: 4,
@@ -1358,6 +2142,7 @@
                 category: "Expansion Pack",
                 badge: "Level 3 • IoT ESP32",
                 levelCode: "LVL 03",
+                stockLabel: "Ready Stock • Kirim 1–2 Hari",
                 accentBg: "bg-indigo-50 text-indigo-700 border-indigo-200",
                 price: 145000,
                 images: [
@@ -1371,7 +2156,59 @@
                     "Mikrokontroler ESP32 WiFi/Bluetooth Type-C",
                     "Integrasi dasbor Blynk & protokol MQTT",
                     "Mendukung opsi pengembangan robot 2WD baterai 18650"
-                ]
+                ],
+                projects: ["Smart Home Kontrol HP (Blynk)", "Telemetry Sensor via MQTT", "Smart Greenhouse IoT", "Upgrade Robot 2WD"]
+            },
+            {
+                id: 5,
+                name: "STARTER BUNDLE (Kit Inti + 2A Smart Safety)",
+                category: "Paket Bundling",
+                badge: "Paket Hemat Pemula",
+                levelCode: "BUNDLE 01",
+                stockLabel: "Ready Stock • Paling Populer",
+                accentBg: "bg-orange-50 text-sig-600 border-orange-200",
+                price: 355000,
+                originalPrice: 380000,
+                images: [
+                    "https://drive.google.com/thumbnail?id=1e6gVOFnuY-hFWUS4-oMvuezGnH90fRBb&sz=w900",
+                    "https://drive.google.com/thumbnail?id=1UUqbtMRrppGP_noEjIOg-ot_VHlQMnpF&sz=w800"
+                ],
+                image: "https://drive.google.com/thumbnail?id=1e6gVOFnuY-hFWUS4-oMvuezGnH90fRBb&sz=w900",
+                fallbackImage: "https://drive.google.com/thumbnail?id=1UUqbtMRrppGP_noEjIOg-ot_VHlQMnpF&sz=w800",
+                shortDesc: "Paket hemat pemula: KIT INTI Level 1 lengkap ditambah Expansion Pack 2A Smart Safety (MQ-2 & Flame Sensor) + QR E-Modul.",
+                specs: [
+                    "1× KIT INTI (Base Kit Level 1) lengkap dengan boks Royal Foam",
+                    "1× EXPANSION PACK 2A - Smart Safety (Gas MQ-2 & Flame Sensor)",
+                    "Akses penuh QR E-Modul Level 1 & 2A (7+ proyek siap praktik)",
+                    "Garansi tukar komponen rusak 7 hari"
+                ],
+                projects: ["7+ Proyek Dasar hingga Mitigasi Gas & Api", "Cocok untuk Siswa SMP/SMA & Pemula"]
+            },
+            {
+                id: 6,
+                name: "FULL-STACK LAB BUNDLE (Kit Inti + 2A + 2B + 3 ESP32)",
+                category: "Paket Bundling",
+                badge: "Paket Lengkap 4 Level",
+                levelCode: "BUNDLE FULL",
+                stockLabel: "Ready Stock • Paket Lengkap",
+                accentBg: "bg-emerald-50 text-emerald-700 border-emerald-200",
+                price: 565000,
+                originalPrice: 615000,
+                images: [
+                    "https://drive.google.com/thumbnail?id=1e6gVOFnuY-hFWUS4-oMvuezGnH90fRBb&sz=w900",
+                    "https://drive.google.com/thumbnail?id=1ag6eFIqNYqvrYFGWu2syiHnGExYZ318Z&sz=w800",
+                    "https://drive.google.com/thumbnail?id=1tPMUvEl2E3Jlv9R5QFWWuS6pwxIpOiJc&sz=w800"
+                ],
+                image: "https://drive.google.com/thumbnail?id=1e6gVOFnuY-hFWUS4-oMvuezGnH90fRBb&sz=w900",
+                fallbackImage: "https://drive.google.com/thumbnail?id=1ag6eFIqNYqvrYFGWu2syiHnGExYZ318Z&sz=w800",
+                shortDesc: "Seluruh ekosistem AMERTA dalam satu paket: Kit Inti + Smart Safety + Smart RFID + IoT Cloud ESP32. Siap untuk 15+ proyek lomba & riset.",
+                specs: [
+                    "1× KIT INTI (Base Kit Level 1) Custom Blue PCB + Arduino Nano",
+                    "1× EXPANSION PACK 2A (Smart Safety) & 1× 2B (Smart RFID)",
+                    "1× EXPANSION PACK 3 (IoT Cloud ESP32 + Blynk/MQTT)",
+                    "Seluruh QR E-Modul Level 1–3 + Garansi tukar komponen 7 hari"
+                ],
+                projects: ["15+ Proyek Robotika, Safety, RFID & IoT Cloud", "Ideal untuk Mahasiswa, Lomba & Lab Sekolah"]
             }
         ];
 
@@ -1439,6 +2276,7 @@
             if (mobileMenu && !mobileMenu.classList.contains("hidden")) mobileMenu.classList.add("hidden");
 
             window.scrollTo({ top: 0, behavior: "smooth" });
+            if (typeof window.onUnifiedPageChange === "function") window.onUnifiedPageChange(pageId);
             if (window.lucide) lucide.createIcons();
         }
 
@@ -1497,7 +2335,7 @@
             if (!container) return;
 
             const baseKit = products[0];
-            const expansions = products.slice(1);
+            const expansions = products.slice(1, 4);
 
             container.innerHTML = `
                 <!-- Featured Spotlight: KIT INTI (LVL 01) -->
@@ -1515,12 +2353,13 @@
                         <div>
                             <div class="flex flex-wrap items-center gap-2 mb-2.5">
                                 <span class="font-mono-tech text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${baseKit.accentBg}">${escapeHtml(baseKit.badge)}</span>
-                                <span class="font-mono-tech text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">Wajib untuk Semua Ekspansi</span>
+                                <span class="font-mono-tech text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">${escapeHtml(baseKit.stockLabel)}</span>
                             </div>
                             <h3 onclick="openProductModal(${baseKit.id})" class="font-heading text-2xl sm:text-3xl font-bold text-slate-900 hover:text-pcb-600 cursor-pointer transition-colors">
                                 ${escapeHtml(baseKit.name)}
                             </h3>
-                            <p class="text-slate-600 text-sm sm:text-base mt-2.5 leading-relaxed">${escapeHtml(baseKit.shortDesc)}</p>
+                            <div class="mt-1.5">${renderPriceHtml(baseKit, "text-2xl")}</div>
+                            <p class="text-slate-600 text-sm sm:text-base mt-2 leading-relaxed">${escapeHtml(baseKit.shortDesc)}</p>
                             <div class="mt-4 flex flex-wrap gap-2">
                                 ${baseKit.specs.slice(0, 4).map(s => `
                                     <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 bg-slate-100 px-3 py-1.5 rounded-lg">
@@ -1530,16 +2369,16 @@
                             </div>
                         </div>
                         <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center gap-3">
-                            <button onclick="openProductModal(${baseKit.id})" class="btn-dark-cta px-5 py-2.5 rounded-xl text-sm font-bold inline-flex items-center gap-1.5">
-                                <span>Detail Spesifikasi</span>
-                                <i data-lucide="arrow-up-right" class="w-4 h-4 text-sig-400"></i>
-                            </button>
                             <button onclick="addToCart(${baseKit.id}, 1)" class="btn-orange px-5 py-2.5 rounded-xl text-sm font-bold inline-flex items-center gap-1.5">
                                 <i data-lucide="shopping-cart" class="w-4 h-4"></i>
                                 <span>+ Keranjang</span>
                             </button>
-                            <button onclick="orderSingleViaWhatsApp(${baseKit.id})" class="text-sm font-bold text-sig-600 hover:text-sig-500 underline underline-offset-4 ml-auto">
-                                More Information ↗
+                            <button onclick="openProductModal(${baseKit.id})" class="btn-dark-cta px-5 py-2.5 rounded-xl text-sm font-bold inline-flex items-center gap-1.5">
+                                <span>Detail &amp; Proyek</span>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4 text-sig-400"></i>
+                            </button>
+                            <button onclick="orderSingleViaWhatsApp(${baseKit.id})" class="text-sm font-bold text-pcb-600 hover:text-sig-600 underline underline-offset-4 ml-auto">
+                                Beli via WA ↗
                             </button>
                         </div>
                     </div>
@@ -1571,6 +2410,7 @@
                                 <h3 onclick="openProductModal(${p.id})" class="font-heading font-bold text-lg text-slate-900 hover:text-pcb-600 cursor-pointer transition-colors leading-snug">
                                     ${escapeHtml(p.name)}
                                 </h3>
+                                <div class="mt-1">${renderPriceHtml(p, "text-xl")}</div>
                                 <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">${escapeHtml(p.shortDesc)}</p>
                                 <div class="mt-auto pt-5 flex items-center gap-2">
                                     <button onclick="openProductModal(${p.id})" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs font-bold transition-colors">Detail</button>
@@ -1580,6 +2420,62 @@
                         </article>
                     `).join("")}
                 </div>
+            `;
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        // Render Paket Bundling B2C & Penawaran Sekolah B2B
+        function renderBundles() {
+            const container = document.getElementById("bundles-grid");
+            if (!container) return;
+
+            const bundles = products.filter(p => p.category === "Paket Bundling");
+            container.innerHTML = bundles.map((b, i) => `
+                <article class="studio-card p-6 flex flex-col justify-between ${i === 1 ? "ring-2 ring-sig-500/80" : ""}">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="font-mono-tech text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-obsidian-900 text-white">${b.levelCode}</span>
+                            <span class="font-mono-tech text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${b.accentBg}">${escapeHtml(b.badge)}</span>
+                        </div>
+                        <h4 onclick="openProductModal(${b.id})" class="font-heading font-bold text-lg text-slate-900 hover:text-pcb-600 cursor-pointer transition-colors">${escapeHtml(b.name)}</h4>
+                        <div class="mt-2">${renderPriceHtml(b, "text-2xl")}</div>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-2.5 leading-relaxed">${escapeHtml(b.shortDesc)}</p>
+                        <ul class="mt-4 space-y-1.5 text-xs text-slate-700">
+                            ${b.specs.slice(0, 3).map(s => `<li class="flex items-start gap-2"><i data-lucide="circle-check" class="w-3.5 h-3.5 text-sig-500 shrink-0 mt-0.5"></i><span>${escapeHtml(s)}</span></li>`).join("")}
+                        </ul>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 grid grid-cols-2 gap-2">
+                        <button onclick="openProductModal(${b.id})" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs font-bold transition-colors">Detail</button>
+                        <button onclick="addToCart(${b.id}, 1)" class="btn-orange py-2.5 px-3 rounded-xl text-xs font-bold">+ Keranjang</button>
+                    </div>
+                </article>
+            `).join("") + `
+                <!-- Kartu Khusus B2B Sekolah / Ekskul -->
+                <article class="hero-futuristic text-white rounded-[1.35rem] p-6 border border-white/15 shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="font-mono-tech text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-sky-400/15 border border-sky-400/35 text-sky-300">B2B • SEKOLAH</span>
+                            <span class="font-mono-tech text-[11px] font-bold text-sig-300">&gt;5 Unit</span>
+                        </div>
+                        <h4 class="font-heading font-bold text-xl text-white">Paket Lab &amp; Ekskul Sekolah</h4>
+                        <p class="font-heading font-bold text-lg text-sig-400 mt-2">Harga Khusus Institusi</p>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-2.5 leading-relaxed">
+                            Cocok untuk pengadaan laboratorium sekolah, ekstrakurikuler robotika, dan Projek P5. Tersedia surat penawaran resmi (PDF) &amp; pendampingan pelatihan mentor UNIB.
+                        </p>
+                        <ul class="mt-4 space-y-1.5 text-xs text-slate-200">
+                            <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-sky-300 shrink-0 mt-0.5"></i><span>Diskon grosir &amp; kustomisasi paket level</span></li>
+                            <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-sky-300 shrink-0 mt-0.5"></i><span>Surat penawaran &amp; invoice resmi tim</span></li>
+                            <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-sky-300 shrink-0 mt-0.5"></i><span>Opsi workshop/pelatihan langsung</span></li>
+                        </ul>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/15">
+                        <button onclick="openDirectWhatsApp('Halo AMERTA ROBOTECH, saya ingin meminta Surat Penawaran (Quotation) untuk pengadaan Paket Lab / Ekskul Sekolah (>5 unit).')" class="btn-orange w-full py-3 px-4 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2">
+                            <i data-lucide="file-text" class="w-4 h-4"></i>
+                            <span>Minta Penawaran Sekolah</span>
+                        </button>
+                    </div>
+                </article>
             `;
 
             if (window.lucide) lucide.createIcons();
@@ -1718,10 +2614,7 @@
 
                             <div class="mt-5 pt-4 border-t border-slate-100">
                                 <div class="flex items-center justify-between gap-2 mb-3.5">
-                                    <button onclick="orderSingleViaWhatsApp(${p.id})" class="font-heading font-bold text-sm text-sig-600 hover:text-sig-500 underline underline-offset-4 inline-flex items-center gap-1 transition-colors">
-                                        <span>More Information</span>
-                                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-                                    </button>
+                                    <div>${renderPriceHtml(p, "text-xl")}</div>
                                     <button onclick="openProductModal(${p.id})" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-obsidian-900 hover:text-white text-xs font-bold text-slate-800 transition-colors shrink-0">
                                         Detail Spesifikasi
                                     </button>
@@ -1828,8 +2721,34 @@
             document.getElementById("modal-desc").textContent = p.shortDesc;
             document.getElementById("modal-qty").textContent = modalQty;
 
+            const stockEl = document.getElementById("modal-stock");
+            if (stockEl) stockEl.textContent = `${p.stockLabel || "Ready Stock"} • Garansi 7 Hari`;
+
+            const priceEl = document.getElementById("modal-price");
+            const origEl = document.getElementById("modal-original-price");
+            if (priceEl) {
+                if (SHOW_PRICES && p.price) {
+                    priceEl.textContent = formatRupiah(p.price);
+                    priceEl.classList.remove("text-base");
+                    priceEl.classList.add("text-2xl");
+                    if (origEl) {
+                        if (p.originalPrice) {
+                            origEl.textContent = formatRupiah(p.originalPrice);
+                            origEl.classList.remove("hidden");
+                        } else {
+                            origEl.classList.add("hidden");
+                        }
+                    }
+                } else {
+                    priceEl.textContent = PRICE_FALLBACK_LABEL;
+                    priceEl.classList.remove("text-2xl");
+                    priceEl.classList.add("text-base");
+                    if (origEl) origEl.classList.add("hidden");
+                }
+            }
+
             const priceBtn = document.getElementById("modal-price-btn");
-            if (priceBtn) priceBtn.onclick = () => orderSingleViaWhatsApp(p.id);
+            if (priceBtn) priceBtn.onclick = () => openDirectWhatsApp(`Halo AMERTA ROBOTECH, saya ingin meminta penawaran harga grosir / sekolah untuk produk *${p.name}*.`);
 
             const specsList = document.getElementById("modal-specs");
             if (specsList) {
@@ -1839,6 +2758,19 @@
                         <span>${escapeHtml(s)}</span>
                     </li>
                 `).join("");
+            }
+
+            const projWrap = document.getElementById("modal-projects-wrap");
+            const projList = document.getElementById("modal-projects");
+            if (projWrap && projList) {
+                if (p.projects && p.projects.length) {
+                    projWrap.classList.remove("hidden");
+                    projList.innerHTML = p.projects.map(pr => `
+                        <span class="px-2.5 py-1 rounded-lg bg-white border border-blue-200 text-xs font-semibold text-slate-800">${escapeHtml(pr)}</span>
+                    `).join("");
+                } else {
+                    projWrap.classList.add("hidden");
+                }
             }
 
             const addBtn = document.getElementById("modal-add-cart-btn");
@@ -1902,6 +2834,7 @@
         }
 
         function updateCartUI() {
+            window.cart = cart;
             const badge = document.getElementById("cart-badge");
             const container = document.getElementById("cart-items-container");
             const footer = document.getElementById("cart-footer");
@@ -1933,15 +2866,16 @@
                 `;
             } else {
                 footer.classList.remove("hidden");
+                const subtotal = cart.reduce((sum, item) => sum + (Number(item.price) || 0) * item.qty, 0);
+                const subtotalEl = document.getElementById("cart-subtotal");
+                if (subtotalEl) subtotalEl.textContent = SHOW_PRICES ? formatRupiah(subtotal) : PRICE_FALLBACK_LABEL;
+
                 container.innerHTML = cart.map(item => `
                     <div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200">
                         <img src="${item.image}" onerror="this.onerror=null; this.src='${productPlaceholder("Kit", "100x100")}';" alt="${escapeHtml(item.name)}" class="w-16 h-16 rounded-xl object-contain bg-white border border-slate-200 p-1 shrink-0">
                         <div class="flex-1 min-w-0">
                             <h4 class="font-heading font-bold text-xs sm:text-sm text-slate-900 truncate">${escapeHtml(item.name)}</h4>
-                            <button onclick="orderSingleViaWhatsApp(${item.id})" class="text-xs font-bold text-sig-600 hover:text-sig-500 underline underline-offset-2 inline-flex items-center gap-0.5 mt-0.5">
-                                <span>More Information</span>
-                                <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
-                            </button>
+                            <p class="font-heading font-bold text-xs text-sig-600 mt-0.5">${SHOW_PRICES ? `${formatRupiah(item.price)} <span class="text-slate-400 font-normal">× ${item.qty}</span>` : `${escapeHtml(PRICE_FALLBACK_LABEL)} • ${item.qty} unit`}</p>
                             <div class="flex items-center gap-2 mt-2">
                                 <button onclick="updateCartQty(${item.id}, -1)" aria-label="Kurangi" class="w-7 h-7 rounded-lg bg-white border border-slate-300 text-xs font-bold hover:bg-slate-100">-</button>
                                 <span class="text-xs font-bold text-slate-900 w-5 text-center">${item.qty}</span>
@@ -1977,7 +2911,8 @@
         function orderSingleViaWhatsApp(productId) {
             const p = products.find(item => item.id === productId);
             if (!p) return;
-            const msg = `Halo AMERTA ROBOTECH, saya ingin meminta informasi lengkap mengenai produk:\n• *Produk:* ${p.name}\nMohon info detail harga & ketersediaannya. Terima kasih.`;
+            const priceLine = SHOW_PRICES && p.price ? `\n• *Harga:* ${formatRupiah(p.price)}` : "";
+            const msg = `Halo AMERTA ROBOTECH, saya ingin meminta informasi / memesan produk:\n• *Produk:* ${p.name}${priceLine}\nMohon info detail harga, ketersediaan & cara pembayarannya. Terima kasih.`;
             openDirectWhatsApp(msg);
         }
 
@@ -1988,8 +2923,14 @@
             }
             const name = document.getElementById("checkout-name").value.trim() || "Calon Pemesan";
             const address = document.getElementById("checkout-address").value.trim() || "Bengkulu";
-            const itemLines = cart.map((item, i) => `${i + 1}. ${item.name} (${item.qty} unit)`).join("\n");
-            const msg = `Halo AMERTA ROBOTECH, saya ingin memesan / menanyakan penawaran produk berikut:\n\n*Pemesan:* ${name}\n*Alamat:* ${address}\n\n*Daftar Pesanan:*\n${itemLines}\n\nMohon informasi detail harga & konfirmasi ketersediaannya. Terima kasih.`;
+            const shippingEl = document.getElementById("checkout-shipping");
+            const shipping = shippingEl ? shippingEl.value : "Konfirmasi Admin";
+            const subtotal = cart.reduce((sum, item) => sum + (Number(item.price) || 0) * item.qty, 0);
+            const itemLines = cart.map((item, i) => SHOW_PRICES
+                ? `${i + 1}. ${item.name} (${item.qty} × ${formatRupiah(item.price)} = ${formatRupiah((item.price || 0) * item.qty)})`
+                : `${i + 1}. ${item.name} (${item.qty} unit)`).join("\n");
+            const totalLine = SHOW_PRICES ? `\n\n*Estimasi Subtotal:* ${formatRupiah(subtotal)}` : "";
+            const msg = `Halo AMERTA ROBOTECH, saya ingin memesan / meminta info penawaran produk berikut:\n\n*Pemesan:* ${name}\n*Alamat:* ${address}\n*Pengiriman:* ${shipping}\n\n*Daftar Pesanan:*\n${itemLines}${totalLine}\n\nMohon konfirmasi total harga, ongkir & info pembayaran. Terima kasih.`;
             openDirectWhatsApp(msg);
         }
 
@@ -2098,6 +3039,23 @@
             }
 
             try {
+                // Otomatis simpan lead ke CRM internal server
+                const phoneVal = document.getElementById('contact-phone')?.value.trim() || '';
+                const optInVal = document.getElementById('contact-optin')?.checked !== false;
+                if (phoneVal) {
+                    fetch('/api/leads', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            name: payload.nama,
+                            phone: phoneVal,
+                            institution: payload.alamat,
+                            notes: `[${payload.keperluan}] ${payload.pesan}`,
+                            optInPromo: optInVal,
+                            privacyConsent: true
+                        })
+                    }).catch(() => {});
+                }
                 await fetch(webAppUrl, {
                     method: 'POST',
                     mode: 'no-cors',
@@ -2398,10 +3356,93 @@
             if (mobileMenu) mobileMenu.classList.add("hidden");
         });
 
-        window.addEventListener("DOMContentLoaded", () => {
+        async function loadCatalogData() {
+            window.products = products;
+            window.IS_BACKEND_ACTIVE = false;
+            if (window.location.protocol === "file:") return;
+            try {
+                const res = await fetch("/api/products", { cache: "no-cache" });
+                if (res.ok && (res.headers.get("content-type") || "").includes("application/json")) {
+                    const data = await res.json();
+                    window.IS_BACKEND_ACTIVE = true;
+                    SHOW_PRICES = true;
+                    window.storeCities = Array.isArray(data.cities) && data.cities.length ? data.cities : ["Kota Bengkulu"];
+                    if (Array.isArray(data.products) && data.products.length > 0) {
+                        products = data.products.map(p => ({
+                            ...p,
+                            images: Array.isArray(p.images) && p.images.length ? p.images : (p.image ? [p.image] : []),
+                            stockLabel: (p.stock ?? 0) > 0 ? `Stok: ${p.stock} • Ready` : "Stok Habis",
+                            accentBg: p.accentBg || "bg-blue-50 text-pcb-600 border-blue-200",
+                            projects: Array.isArray(p.projects) ? p.projects : []
+                        }));
+                    }
+                    window.products = products;
+                    return;
+                }
+            } catch (err) {}
+            try {
+                const resStatic = await fetch("./products.json", { cache: "no-cache" });
+                if (resStatic.ok) {
+                    const data = await resStatic.json();
+                    const arr = Array.isArray(data) ? data : data.products;
+                    if (Array.isArray(arr) && arr.length > 0) {
+                        products = arr.map(p => ({
+                            ...p,
+                            images: Array.isArray(p.images) && p.images.length ? p.images : (p.image ? [p.image] : []),
+                            stockLabel: p.stockLabel || ((p.stock ?? 0) > 0 ? `Stok: ${p.stock} • Ready` : "Ready"),
+                            accentBg: p.accentBg || "bg-blue-50 text-pcb-600 border-blue-200",
+                            projects: Array.isArray(p.projects) ? p.projects : []
+                        }));
+                    }
+                }
+            } catch (err) {}
+            window.products = products;
+        }
+
+        window.refreshLiveCatalog = async function () {
+            await loadCatalogData();
+            renderRoadmapBento();
+            renderBundles();
+            renderCategoryTabs();
+            renderProducts();
+        };
+
+        function initScrollReveal() {
+            const els = document.querySelectorAll(".reveal-up");
+            if (!("IntersectionObserver" in window)) {
+                els.forEach(el => el.classList.add("reveal-visible"));
+                return;
+            }
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("reveal-visible");
+                        io.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+            els.forEach(el => io.observe(el));
+        }
+
+        window.addEventListener("scroll", () => {
+            const btn = document.getElementById("back-to-top");
+            if (!btn) return;
+            if (window.scrollY > 420) {
+                btn.classList.remove("hidden");
+                btn.classList.add("flex");
+            } else {
+                btn.classList.add("hidden");
+                btn.classList.remove("flex");
+            }
+        }, { passive: true });
+
+        window.addEventListener("DOMContentLoaded", async () => {
+            window.cart = cart;
             const yearEl = document.getElementById("copyright-year");
             if (yearEl) yearEl.textContent = new Date().getFullYear();
+            await loadCatalogData();
             renderRoadmapBento();
+            renderBundles();
             renderTeamMembers();
             renderReviewFilterTabs();
             loadReviewsFromSheets();
@@ -2409,8 +3450,12 @@
             renderProducts();
             updateCartUI();
             updateSheetsStatusIndicator();
-            navigateTo("beranda");
+            const pathMap = { "/katalog": "katalog", "/tentang": "tentang", "/kontak": "kontak", "/checkout": "checkout", "/orders": "orders", "/admin": "admin" };
+            const initialPage = pathMap[window.location.pathname.toLowerCase()] || "beranda";
+            navigateTo(initialPage);
+            initScrollReveal();
         });
     </script>
+    <script src="./store-admin.js"></script>
 </body>
 </html>

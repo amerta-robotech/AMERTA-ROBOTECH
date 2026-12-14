@@ -1,0 +1,12 @@
+{
+  "name": "amerta-robotech-store",
+  "version": "1.0.0",
+  "description": "AMERTA ROBOTECH D2C Online Store — Checkout ala Shopee, Ongkir Otomatis, Payment Sandbox/Midtrans, Lacak Pesanan & Dashboard Admin",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

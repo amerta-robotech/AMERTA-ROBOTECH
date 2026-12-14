@@ -1,0 +1,182 @@
+[
+  {
+    "id": 1,
+    "name": "KIT INTI (Base Kit Level 1)",
+    "category": "Kit Inti",
+    "badge": "Level 1 • Dasar",
+    "levelCode": "LVL 01",
+    "stockLabel": "Tersedia • Garansi 7 Hari",
+    "accentBg": "bg-blue-50 text-pcb-600 border-blue-200",
+    "price": 285000,
+    "images": [
+      "https://drive.google.com/thumbnail?id=1e6gVOFnuY-hFWUS4-oMvuezGnH90fRBb&sz=w900",
+      "https://drive.google.com/thumbnail?id=1sNt4FNXdXb9f742vhgnpvnOAYb34OuKH&sz=w900"
+    ],
+    "image": "https://drive.google.com/thumbnail?id=1e6gVOFnuY-hFWUS4-oMvuezGnH90fRBb&sz=w900",
+    "fallbackImage": "https://drive.google.com/thumbnail?id=1sNt4FNXdXb9f742vhgnpvnOAYb34OuKH&sz=w900",
+    "shortDesc": "Arduino Nano Type-C, Custom Blue PCB bersoket female header, LCD 16x2 I2C, LED, Buzzer, boks Royal Foam, Sensor DHT22 & Soil Moisture, serta QR E-Modul.",
+    "specs": [
+      "Mikrokontroler Arduino Nano Type-C",
+      "Custom Blue PCB bersoket female header (plug-and-play tanpa solder mati)",
+      "Layar LCD 16x2 I2C, LED, & Buzzer",
+      "Sensor DHT22 & Soil Moisture + boks Royal Foam + QR E-Modul"
+    ],
+    "projects": [
+      "Termometer & Hygrometer LCD",
+      "Monitoring Kelembapan Tanah",
+      "Sistem Alarm Buzzer & LED",
+      "Dasar Logika Mikrokontroler"
+    ],
+    "weightGrams": 520,
+    "stock": 14
+  },
+  {
+    "id": 2,
+    "name": "EXPANSION PACK 2A - Smart Safety",
+    "category": "Expansion Pack",
+    "badge": "Level 2A • Safety",
+    "levelCode": "LVL 2A",
+    "stockLabel": "Dalam Pengembangan • Pre-Order",
+    "accentBg": "bg-orange-50 text-sig-600 border-orange-200",
+    "price": 95000,
+    "images": [
+      "https://drive.google.com/thumbnail?id=1UUqbtMRrppGP_noEjIOg-ot_VHlQMnpF&sz=w800",
+      "https://drive.google.com/thumbnail?id=1EIczSVpeBtxda-tKPsgDIn1yqgDKYB2T&sz=w800",
+      "https://drive.google.com/thumbnail?id=1VIFsX9YScvIp4JVuS5mAzHpT2F7kjxrv&sz=w800"
+    ],
+    "image": "https://drive.google.com/thumbnail?id=1UUqbtMRrppGP_noEjIOg-ot_VHlQMnpF&sz=w800",
+    "fallbackImage": "https://drive.google.com/thumbnail?id=1EIczSVpeBtxda-tKPsgDIn1yqgDKYB2T&sz=w800",
+    "fallbackImage2": "https://drive.google.com/thumbnail?id=1VIFsX9YScvIp4JVuS5mAzHpT2F7kjxrv&sz=w800",
+    "shortDesc": "Paket ekspansi plug-and-play dengan Sensor Gas MQ-2 & Flame Sensor Api, konektor siap pasang ke Kit Inti, dan QR E-Modul.",
+    "specs": [
+      "Sensor Gas MQ-2 & Flame Sensor Api",
+      "Konektor plug-and-play kompatibel langsung dengan Kit Inti",
+      "QR E-Modul proyek sistem deteksi gas & api"
+    ],
+    "projects": [
+      "Detektor Kebocoran Gas LPG",
+      "Alarm Kebakaran Dini",
+      "Simulasi Mitigasi Bencana P5"
+    ],
+    "weightGrams": 180,
+    "stock": 25
+  },
+  {
+    "id": 3,
+    "name": "EXPANSION PACK 2B - Smart RFID",
+    "category": "Expansion Pack",
+    "badge": "Level 2B • RFID",
+    "levelCode": "LVL 2B",
+    "stockLabel": "Dalam Pengembangan • Pre-Order",
+    "accentBg": "bg-sky-50 text-sky-700 border-sky-200",
+    "price": 90000,
+    "images": [
+      "https://drive.google.com/thumbnail?id=1tPMUvEl2E3Jlv9R5QFWWuS6pwxIpOiJc&sz=w800",
+      "https://drive.google.com/thumbnail?id=1rGbsoIVxGBnbaYLKwWc4-G04BqTWwKOa&sz=w800"
+    ],
+    "image": "https://drive.google.com/thumbnail?id=1tPMUvEl2E3Jlv9R5QFWWuS6pwxIpOiJc&sz=w800",
+    "fallbackImage": "https://drive.google.com/thumbnail?id=1rGbsoIVxGBnbaYLKwWc4-G04BqTWwKOa&sz=w800",
+    "shortDesc": "Modul RFID MFRC-522 + Kartu/Tag Pintar plug-and-play dan QR E-Modul untuk proyek presensi digital & smart lock.",
+    "specs": [
+      "Modul RFID MFRC-522 + Kartu/Tag Pintar",
+      "Koneksi soket plug-and-play tanpa solder mati",
+      "QR E-Modul aplikasi presensi & smart lock"
+    ],
+    "projects": [
+      "Presensi Siswa Kartu RFID",
+      "Smart Door Lock Prototype",
+      "Sistem Akses Ruangan Lab"
+    ],
+    "weightGrams": 160,
+    "stock": 22
+  },
+  {
+    "id": 4,
+    "name": "EXPANSION PACK 3 - IoT Cloud ESP32",
+    "category": "Expansion Pack",
+    "badge": "Level 3 • IoT ESP32",
+    "levelCode": "LVL 03",
+    "stockLabel": "Dalam Pengembangan • Pre-Order",
+    "accentBg": "bg-indigo-50 text-indigo-700 border-indigo-200",
+    "price": 145000,
+    "images": [
+      "https://drive.google.com/thumbnail?id=1ag6eFIqNYqvrYFGWu2syiHnGExYZ318Z&sz=w800",
+      "https://drive.google.com/thumbnail?id=1SeQGG3XsFIIPAYXxSoThZZylrYi2SjRi&sz=w800"
+    ],
+    "image": "https://drive.google.com/thumbnail?id=1ag6eFIqNYqvrYFGWu2syiHnGExYZ318Z&sz=w800",
+    "fallbackImage": "https://drive.google.com/thumbnail?id=1SeQGG3XsFIIPAYXxSoThZZylrYi2SjRi&sz=w800",
+    "shortDesc": "ESP32 WiFi/Bluetooth Type-C dengan integrasi Blynk/MQTT serta opsi pengembangan robot 2WD baterai 18650.",
+    "specs": [
+      "Mikrokontroler ESP32 WiFi/Bluetooth Type-C",
+      "Integrasi dasbor Blynk & protokol MQTT",
+      "Mendukung opsi pengembangan robot 2WD baterai 18650"
+    ],
+    "projects": [
+      "Smart Home Kontrol HP (Blynk)",
+      "Telemetry Sensor via MQTT",
+      "Smart Greenhouse IoT",
+      "Upgrade Robot 2WD"
+    ],
+    "weightGrams": 220,
+    "stock": 15
+  },
+  {
+    "id": 5,
+    "name": "STARTER BUNDLE (Kit Inti + 2A Smart Safety)",
+    "category": "Paket Bundling",
+    "badge": "Hemat Rp25.000",
+    "levelCode": "BUNDLE 01",
+    "stockLabel": "Tersedia • Info via WA",
+    "accentBg": "bg-orange-50 text-sig-600 border-orange-200",
+    "price": 355000,
+    "originalPrice": 380000,
+    "images": [
+      "https://drive.google.com/thumbnail?id=1e6gVOFnuY-hFWUS4-oMvuezGnH90fRBb&sz=w900",
+      "https://drive.google.com/thumbnail?id=1UUqbtMRrppGP_noEjIOg-ot_VHlQMnpF&sz=w800"
+    ],
+    "image": "https://drive.google.com/thumbnail?id=1e6gVOFnuY-hFWUS4-oMvuezGnH90fRBb&sz=w900",
+    "fallbackImage": "https://drive.google.com/thumbnail?id=1UUqbtMRrppGP_noEjIOg-ot_VHlQMnpF&sz=w800",
+    "shortDesc": "Paket hemat pemula: KIT INTI Level 1 lengkap ditambah Expansion Pack 2A Smart Safety + QR E-Modul.",
+    "specs": [
+      "1× KIT INTI (Base Kit Level 1) + boks Royal Foam",
+      "1× EXPANSION PACK 2A - Smart Safety (MQ-2 & Flame)",
+      "QR E-Modul Level 1 & 2A + Garansi 7 hari"
+    ],
+    "projects": [
+      "7+ Proyek Dasar hingga Mitigasi Gas & Api",
+      "Cocok untuk Siswa SMP/SMA & Pemula"
+    ],
+    "weightGrams": 680,
+    "stock": 12
+  },
+  {
+    "id": 6,
+    "name": "FULL-STACK LAB BUNDLE (Kit Inti + 2A + 2B + 3 ESP32)",
+    "category": "Paket Bundling",
+    "badge": "Hemat Rp50.000",
+    "levelCode": "BUNDLE FULL",
+    "stockLabel": "Tersedia • Info via WA",
+    "accentBg": "bg-emerald-50 text-emerald-700 border-emerald-200",
+    "price": 565000,
+    "originalPrice": 615000,
+    "images": [
+      "https://drive.google.com/thumbnail?id=1e6gVOFnuY-hFWUS4-oMvuezGnH90fRBb&sz=w900",
+      "https://drive.google.com/thumbnail?id=1ag6eFIqNYqvrYFGWu2syiHnGExYZ318Z&sz=w800",
+      "https://drive.google.com/thumbnail?id=1tPMUvEl2E3Jlv9R5QFWWuS6pwxIpOiJc&sz=w800"
+    ],
+    "image": "https://drive.google.com/thumbnail?id=1e6gVOFnuY-hFWUS4-oMvuezGnH90fRBb&sz=w900",
+    "fallbackImage": "https://drive.google.com/thumbnail?id=1ag6eFIqNYqvrYFGWu2syiHnGExYZ318Z&sz=w800",
+    "shortDesc": "Seluruh ekosistem AMERTA dalam satu paket: Kit Inti + Smart Safety + Smart RFID + IoT Cloud ESP32.",
+    "specs": [
+      "1× KIT INTI + 2A Smart Safety + 2B Smart RFID + 3 IoT ESP32",
+      "Seluruh QR E-Modul Level 1–3 (15+ proyek siap praktik)",
+      "Garansi tukar komponen rusak 7 hari"
+    ],
+    "projects": [
+      "15+ Proyek Robotika, Safety, RFID & IoT Cloud",
+      "Ideal untuk Mahasiswa, Lomba & Lab Sekolah"
+    ],
+    "weightGrams": 980,
+    "stock": 8
+  }
+]
