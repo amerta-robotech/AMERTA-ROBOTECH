@@ -1,11 +1,14 @@
 import http from 'node:http';
 import fs from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const DATA_DIR = path.join(__dirname, 'data');
+const IS_VERCEL = Boolean(process.env.VERCEL);
+const SEED_DATA_DIR = path.join(__dirname, 'data');
+const DATA_DIR = IS_VERCEL ? path.join(os.tmpdir(), 'amerta-data') : SEED_DATA_DIR;
 const PUBLIC_DIR = path.join(__dirname, 'public');
 const PRODUCTS_FILE = path.join(DATA_DIR, 'products.json');
 const ORDERS_FILE = path.join(DATA_DIR, 'orders.json');
@@ -71,6 +74,15 @@ async function readJson(filePath, fallback) {
     const raw = await fs.readFile(filePath, 'utf8');
     return JSON.parse(raw);
   } catch {
+    if (IS_VERCEL && filePath.startsWith(DATA_DIR)) {
+      try {
+        const seedPath = path.join(SEED_DATA_DIR, path.basename(filePath));
+        const rawSeed = await fs.readFile(seedPath, 'utf8');
+        return JSON.parse(rawSeed);
+      } catch {
+        return fallback;
+      }
+    }
     return fallback;
   }
 }
@@ -465,9 +477,9 @@ const MIME_TYPES = {
   '.webp': 'image/webp'
 };
 
-const server = http.createServer(async (req, res) => {
+async function handleRequest(req, res) {
   try {
-    const url = new URL(req.url, `http://${req.headers.host}`);
+    const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
     const pathname = url.pathname;
     const method = req.method || 'GET';
 
@@ -1089,10 +1101,15 @@ const server = http.createServer(async (req, res) => {
   } catch (err) {
     return sendJson(res, 500, { error: err.message || 'Internal Server Error' });
   }
-});
+}
 
-const HOST = process.env.HOST || '0.0.0.0';
-server.listen(PORT, HOST, () => {
-  console.log(`AMERTA ROBOTECH Store Server aktif di http://localhost:${PORT}`);
-  console.log(`Mode Pembayaran: ${MIDTRANS_SERVER_KEY ? 'Midtrans API' : 'Sandbox Lokal (Simulasi 1-Klik)'}`);
-});
+export default handleRequest;
+
+if (!IS_VERCEL) {
+  const server = http.createServer(handleRequest);
+  const HOST = process.env.HOST || '0.0.0.0';
+  server.listen(PORT, HOST, () => {
+    console.log(`AMERTA ROBOTECH Store Server aktif di http://localhost:${PORT}`);
+    console.log(`Mode Pembayaran: ${MIDTRANS_SERVER_KEY ? 'Midtrans API' : 'Sandbox Lokal (Simulasi 1-Klik)'}`);
+  });
+}
