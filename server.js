@@ -414,6 +414,20 @@ async function maybeCreateMidtransSnap(order) {
     ? 'https://app.midtrans.com/snap/v1/transactions'
     : 'https://app.sandbox.midtrans.com/snap/v1/transactions';
   const auth = Buffer.from(`${MIDTRANS_SERVER_KEY}:`).toString('base64');
+  const itemDetails = (order.items || []).map(it => ({
+    id: String(it.productId),
+    price: Number(it.unitPrice),
+    quantity: Number(it.qty),
+    name: String(it.name || 'Produk').slice(0, 50)
+  }));
+  if (Number(order.shippingCost) > 0) {
+    itemDetails.push({
+      id: 'SHIPPING',
+      price: Number(order.shippingCost),
+      quantity: 1,
+      name: `Ongkir (${String(order.shippingCourier || 'Kurir').slice(0, 35)})`
+    });
+  }
   const res = await fetch(endpoint, {
     method: 'POST',
     headers: {
@@ -423,9 +437,16 @@ async function maybeCreateMidtransSnap(order) {
     },
     body: JSON.stringify({
       transaction_details: { order_id: order.invoice, gross_amount: order.total },
+      item_details: itemDetails,
       customer_details: {
         first_name: order.customerName,
-        phone: order.customerPhone
+        phone: order.customerPhone,
+        shipping_address: {
+          first_name: order.customerName,
+          phone: order.customerPhone,
+          address: order.customerAddress,
+          city: order.destinationCity
+        }
       }
     })
   });
@@ -455,6 +476,7 @@ async function handleRequest(req, res) {
       const products = await storage.getProducts();
       return sendJson(res, 200, {
         mode: MIDTRANS_SERVER_KEY ? 'midtrans' : 'sandbox-local',
+        midtransIsProd: MIDTRANS_IS_PROD,
         cities: Object.keys(CITY_ZONES),
         products
       });
@@ -621,9 +643,12 @@ async function handleRequest(req, res) {
       return sendJson(res, 200, auth);
     }
 
-    // 6. POST /api/orders/:invoice/simulate-pay (Mode Sandbox)
+    // 6. POST /api/orders/:invoice/simulate-pay (Mode Sandbox — diblokir otomatis saat Midtrans aktif)
     const simPayMatch = pathname.match(/^\/api\/orders\/([A-Z0-9-]+)\/simulate-pay$/);
     if (method === 'POST' && simPayMatch) {
+      if (MIDTRANS_SERVER_KEY) {
+        return sendJson(res, 403, { error: 'Mode Midtrans aktif: silakan selesaikan pembayaran melalui Midtrans.' });
+      }
       const order = await storage.getOrderByInvoice(simPayMatch[1]);
       if (!order) return sendJson(res, 404, { error: 'Pesanan tidak ditemukan' });
       if (order.status !== 'MENUNGGU_BAYAR') {
@@ -637,6 +662,27 @@ async function handleRequest(req, res) {
       });
       pushToGoogleSheets({ action: 'upsert_order', order: updated }).catch(() => {});
       return sendJson(res, 200, { order: updated });
+    }
+
+    // 6b. POST /api/orders/:invoice/midtrans-token (Buat ulang / ambil link pembayaran Midtrans Snap)
+    const midTokenMatch = pathname.match(/^\/api\/orders\/([A-Z0-9-]+)\/midtrans-token$/);
+    if (method === 'POST' && midTokenMatch) {
+      if (!MIDTRANS_SERVER_KEY) {
+        return sendJson(res, 400, { error: 'MIDTRANS_SERVER_KEY belum dikonfigurasi di server.' });
+      }
+      const order = await storage.getOrderByInvoice(midTokenMatch[1]);
+      if (!order) return sendJson(res, 404, { error: 'Pesanan tidak ditemukan' });
+      if (order.status !== 'MENUNGGU_BAYAR') {
+        return sendJson(res, 400, { error: 'Pesanan ini sudah tidak dalam status Menunggu Pembayaran.' });
+      }
+      if (order.midtransRedirectUrl) {
+        return sendJson(res, 200, { redirect_url: order.midtransRedirectUrl, token: order.midtransToken || '' });
+      }
+      const snap = await maybeCreateMidtransSnap(order);
+      if (!snap?.redirect_url) {
+        return sendJson(res, 502, { error: 'Gagal membuat transaksi Midtrans. Periksa MIDTRANS_SERVER_KEY & mode Sandbox/Production.' });
+      }
+      return sendJson(res, 200, { redirect_url: snap.redirect_url, token: snap.token || '' });
     }
 
     // 7. POST /api/orders/:invoice/confirm (Pembeli klik "Pesanan Diterima")

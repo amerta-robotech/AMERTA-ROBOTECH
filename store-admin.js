@@ -112,6 +112,12 @@
         }).join('');
 
         renderPaymentOptions();
+        const payNote = document.getElementById('co-payment-note');
+        if (payNote) {
+            payNote.textContent = window.PAYMENT_MODE === 'midtrans'
+                ? 'Midtrans Aktif: total pembayaran terkunci otomatis lewat QRIS / Virtual Account & terverifikasi instan.'
+                : 'Mode Sandbox: pembayaran QRIS/VA bisa disimulasikan langsung setelah pesanan dibuat.';
+        }
         await window.refreshShipping();
     };
 
@@ -378,7 +384,21 @@
 
                 <div class="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
                     <div class="lg:col-span-6 space-y-4">
-                        ${o.status === 'MENUNGGU_BAYAR' ? `
+                        ${o.status === 'MENUNGGU_BAYAR' ? (o.midtransRedirectUrl || window.PAYMENT_MODE === 'midtrans' ? `
+                            <div class="rounded-2xl bg-blue-50/90 border border-blue-200 p-4 space-y-3">
+                                <div class="flex items-center justify-between gap-2">
+                                    <p class="font-heading font-bold text-sm text-slate-900">Pembayaran Otomatis — Midtrans</p>
+                                    <span class="font-mono-tech text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">Nominal Terkunci</span>
+                                </div>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    Total tagihan <strong class="text-slate-900">${rp(o.total)}</strong> sudah terisi otomatis di halaman pembayaran Midtrans (QRIS, Virtual Account BRI/BNI/Mandiri/BCA, atau E-Wallet). Status pesanan berubah otomatis menjadi <em>Sedang Dikemas</em> setelah Anda membayar.
+                                </p>
+                                <button onclick="payWithMidtrans('${o.invoice}', '${esc(o.midtransRedirectUrl || '')}')" class="btn-orange w-full py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2">
+                                    <i data-lucide="credit-card" class="w-4 h-4"></i>
+                                    <span>Bayar Sekarang (${rp(o.total)})</span>
+                                </button>
+                            </div>
+                        ` : `
                             <div class="rounded-2xl bg-amber-50/80 border border-amber-200 p-4 space-y-3">
                                 <p class="font-heading font-bold text-sm text-amber-900">Selesaikan Pembayaran — ${esc(o.paymentLabel || o.paymentMethod)}</p>
                                 ${o.paymentMethod === 'QRIS' ? `
@@ -402,7 +422,7 @@
                                     ✓ Simulasikan Bayar Berhasil (Mode Sandbox)
                                 </button>
                             </div>
-                        ` : ''}
+                        `) : ''}
 
                         ${o.trackingNumber ? `
                             <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4 flex items-center justify-between gap-3">
@@ -449,6 +469,17 @@
             </div>
         `;
     }
+
+    window.payWithMidtrans = async function (invoice, existingUrl) {
+        if (existingUrl) {
+            window.open(existingUrl, '_blank', 'noopener');
+            return;
+        }
+        const res = await fetch(`/api/orders/${invoice}/midtrans-token`, { method: 'POST' });
+        const data = await res.json();
+        if (!res.ok || !data.redirect_url) return notify(data.error || 'Gagal membuka pembayaran Midtrans');
+        window.open(data.redirect_url, '_blank', 'noopener');
+    };
 
     window.simulatePayOrder = async function (invoice) {
         const res = await fetch(`/api/orders/${invoice}/simulate-pay`, { method: 'POST' });
