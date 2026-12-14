@@ -276,7 +276,6 @@
             document.getElementById('active-order-detail')?.classList.add('hidden');
         }
 
-        const listEl = document.getElementById('orders-list');
         if (!listEl) return;
         listEl.innerHTML = orders.length === 0
             ? `<div class="bg-white border border-slate-200 rounded-2xl p-8 text-center text-sm text-slate-500">Belum ada pesanan.</div>`
