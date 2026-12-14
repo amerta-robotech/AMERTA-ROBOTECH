@@ -253,50 +253,86 @@
     };
 
     // ==================== PESANAN SAYA & LACAK RESI ====================
+    window.searchOrderByInvoice = function () {
+        const q = document.getElementById('order-search')?.value.trim() || '';
+        if (!q) {
+            activeInvoice = null;
+        }
+        window.loadOrders();
+    };
+
+    window.resetOrderSearch = function () {
+        activeInvoice = null;
+        const input = document.getElementById('order-search');
+        if (input) input.value = '';
+        window.loadOrders();
+    };
+
     window.loadOrders = async function () {
+        const detailEl = document.getElementById('active-order-detail');
         const listEl = document.getElementById('orders-list');
         if (!window.IS_BACKEND_ACTIVE) {
-            document.getElementById('active-order-detail')?.classList.add('hidden');
+            detailEl?.classList.add('hidden');
             if (listEl) {
                 listEl.innerHTML = `<div class="bg-amber-50 border border-amber-200 rounded-2xl p-6 text-center space-y-2"><p class="font-heading font-bold text-slate-900">Fitur Lacak Pesanan Memerlukan Server Node.js</p><p class="text-xs text-slate-600">Anda sedang membuka versi statis GitHub Pages. Untuk fitur transaksi online &amp; pelacakan resi otomatis, deploy repo ini ke Render/Railway atau jalankan <code>npm start</code> secara lokal.</p></div>`;
             }
             return;
         }
-        const q = document.getElementById('order-search')?.value.trim() || '';
-        const res = await fetch(`/api/orders${q ? `?q=${encodeURIComponent(q)}` : ''}`);
-        const data = await res.json();
-        const orders = data.orders || [];
 
-        if (activeInvoice) {
-            const found = orders.find(o => o.invoice === activeInvoice);
-            if (found) renderOrderDetail(found);
-        } else if (orders.length > 0) {
-            renderOrderDetail(orders[0]);
-        } else {
-            document.getElementById('active-order-detail')?.classList.add('hidden');
+        const q = document.getElementById('order-search')?.value.trim() || '';
+        const queryKey = q || activeInvoice || '';
+
+        if (!queryKey) {
+            detailEl?.classList.add('hidden');
+            if (listEl) {
+                listEl.innerHTML = `
+                    <div class="bg-white border border-slate-200 rounded-2xl p-8 sm:p-10 text-center space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center mx-auto">
+                            <i data-lucide="package-search" class="w-6 h-6"></i>
+                        </div>
+                        <div class="space-y-1 max-w-md mx-auto">
+                            <p class="font-heading font-bold text-base sm:text-lg text-slate-900">Masukkan Nomor Invoice untuk Melacak Pesanan</p>
+                            <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+                                Ketik <strong>Nomor Invoice</strong> (contoh: <code class="font-mono-tech bg-slate-100 px-1.5 py-0.5 rounded text-slate-800">AMR-2026-1001</code>) atau <strong>Nomor Resi</strong> pada kolom di atas, lalu tekan tombol <strong>Lacak</strong> untuk menampilkan detail pembayaran, status pengemasan, dan pengiriman Anda.
+                            </p>
+                        </div>
+                    </div>
+                `;
+            }
+            if (window.lucide) lucide.createIcons();
+            return;
         }
 
-        if (!listEl) return;
-        listEl.innerHTML = orders.length === 0
-            ? `<div class="bg-white border border-slate-200 rounded-2xl p-8 text-center text-sm text-slate-500">Belum ada pesanan.</div>`
-            : orders.map(o => {
-                const m = STATUS_META[o.status] || STATUS_META.MENUNGGU_BAYAR;
-                return `
-                    <button onclick="openOrderDetail('${o.invoice}')" class="w-full text-left bg-white border border-slate-200 rounded-2xl p-4 hover:border-sig-400 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${activeInvoice === o.invoice ? 'ring-2 ring-sig-500' : ''}">
-                        <div>
-                            <div class="flex items-center gap-2">
-                                <span class="font-mono-tech font-bold text-sm text-slate-900">${esc(o.invoice)}</span>
-                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${m.cls}">${m.label}</span>
-                            </div>
-                            <p class="text-xs text-slate-500 mt-1">${esc(o.customerName)} • ${esc(o.destinationCity)} • ${o.items.length} item</p>
-                        </div>
-                        <div class="text-left sm:text-right">
-                            <p class="font-heading font-extrabold text-base text-sig-600">${rp(o.total)}</p>
-                            <p class="text-[11px] text-slate-400">${esc(o.shippingService)}</p>
-                        </div>
-                    </button>
+        const res = await fetch(`/api/orders?q=${encodeURIComponent(queryKey)}`);
+        const data = await res.json();
+        const orders = data.orders || [];
+        const qUpper = queryKey.toUpperCase();
+        const found = orders.find(o => o.invoice.toUpperCase() === qUpper)
+            || orders.find(o => (o.trackingNumber || '').toUpperCase() === qUpper)
+            || orders[0];
+
+        if (!found) {
+            detailEl?.classList.add('hidden');
+            if (listEl) {
+                listEl.innerHTML = `
+                    <div class="bg-white border border-rose-200 rounded-2xl p-8 text-center space-y-2.5">
+                        <p class="font-heading font-bold text-base text-slate-900">Pesanan "${esc(queryKey)}" Tidak Ditemukan</p>
+                        <p class="text-xs sm:text-sm text-slate-500">Pastikan Nomor Invoice (mis. <code class="font-mono-tech">AMR-2026-1001</code>) atau Nomor Resi yang Anda masukkan sudah benar.</p>
+                        <button onclick="resetOrderSearch()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Bersihkan Pencarian</button>
+                    </div>
                 `;
-            }).join('');
+            }
+            return;
+        }
+
+        renderOrderDetail(found);
+        if (listEl) {
+            listEl.innerHTML = `
+                <div class="flex justify-end">
+                    <button onclick="resetOrderSearch()" class="text-xs font-bold text-slate-500 hover:text-sig-600">← Lacak Invoice Lain</button>
+                </div>
+            `;
+        }
         if (window.lucide) lucide.createIcons();
     };
 

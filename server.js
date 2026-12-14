@@ -479,7 +479,12 @@ async function handleRequest(req, res) {
       const orders = await storage.getOrders();
       const q = (url.searchParams.get('q') || '').trim().toLowerCase();
       const filtered = q
-        ? orders.filter(o => o.invoice.toLowerCase().includes(q) || o.customerName.toLowerCase().includes(q) || o.customerPhone.includes(q))
+        ? orders.filter(o =>
+            o.invoice.toLowerCase().includes(q) ||
+            (o.trackingNumber || '').toLowerCase().includes(q) ||
+            o.customerName.toLowerCase().includes(q) ||
+            o.customerPhone.includes(q)
+          )
         : orders;
       return sendJson(res, 200, { orders: filtered });
     }
