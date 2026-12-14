@@ -1330,7 +1330,7 @@
                                 <i data-lucide="shield-check" class="w-4 h-4"></i>
                                 <span>Buat Pesanan Sekarang</span>
                             </button>
-                            <p class="text-[11px] text-slate-500 text-center">Mode Sandbox: pembayaran QRIS/VA bisa disimulasikan langsung setelah pesanan dibuat.</p>
+                            <p id="co-payment-note" class="text-[11px] text-slate-500 text-center">Mode Sandbox: pembayaran QRIS/VA bisa disimulasikan langsung setelah pesanan dibuat.</p>
                         </div>
                     </div>
                 </div>
@@ -3383,6 +3383,7 @@
                     if (res.ok && (res.headers.get("content-type") || "").includes("application/json")) {
                         const data = await res.json();
                         window.IS_BACKEND_ACTIVE = true;
+                        window.PAYMENT_MODE = data.mode || "sandbox-local";
                         SHOW_PRICES = true;
                         window.storeCities = Array.isArray(data.cities) && data.cities.length ? data.cities : ["Kota Bengkulu"];
                         if (Array.isArray(data.products) && data.products.length > 0) {
