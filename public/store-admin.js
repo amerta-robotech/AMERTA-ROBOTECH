@@ -1283,5 +1283,12 @@ function syncProductsSheet_(ss, products) {
         if (pageId === 'admin') window.loginAdminRole(true);
     };
 
+    window.addEventListener('keydown', (e) => {
+        if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
+            e.preventDefault();
+            if (typeof window.navigateTo === 'function') window.navigateTo('admin');
+        }
+    });
+
     window.addEventListener('DOMContentLoaded', initPrivacyBanner);
 })();

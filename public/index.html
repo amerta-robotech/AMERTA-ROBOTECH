@@ -369,10 +369,6 @@
                 <span>Lacak Pesanan &amp; Resi</span>
                 <i data-lucide="chevron-right" class="w-4 h-4 opacity-60"></i>
             </button>
-            <button onclick="navigateTo('admin')" data-mobile-nav="admin" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl text-xs font-semibold text-slate-400 transition-colors flex items-center justify-between">
-                <span>Admin Panel (Internal)</span>
-                <i data-lucide="lock" class="w-3.5 h-3.5 opacity-60"></i>
-            </button>
             <div class="pt-2 border-t border-white/10 flex items-center justify-between px-2">
                 <a href="https://www.instagram.com/amerta_robotech?utm_source=ig_web_button_share_sheet&knvt=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-sig-400 inline-flex items-center gap-1.5">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 shrink-0" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
@@ -1668,9 +1664,6 @@
                     <button onclick="navigateTo('kontak')" class="hover:text-sig-400 transition-colors">Kontak</button>
                     <button onclick="navigateTo('orders')" class="hover:text-sig-400 transition-colors">Lacak Pesanan</button>
                     <button onclick="togglePrivacyModal(true)" class="text-slate-400 hover:text-white transition-colors text-xs">Kebijakan Privasi</button>
-                    <button onclick="navigateTo('admin')" class="text-slate-400 hover:text-sky-300 transition-colors text-xs inline-flex items-center gap-1">
-                        <i data-lucide="lock" class="w-3.5 h-3.5"></i><span>Admin</span>
-                    </button>
                     <a href="https://www.instagram.com/amerta_robotech?utm_source=ig_web_button_share_sheet&knvt=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="text-sig-400 hover:text-sig-300 inline-flex items-center gap-1.5">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 shrink-0" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
                         <span>@amerta_robotech</span>
@@ -1679,7 +1672,7 @@
             </div>
 
             <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] sm:text-xs text-slate-400 text-center sm:text-left">
-                <p>&copy; <span id="copyright-year">2026</span> <strong class="text-white">AMERTA ROBOTECH</strong>. Hak Cipta Dilindungi Undang-Undang.</p>
+                <p ondblclick="navigateTo('admin')" class="select-none">&copy; <span id="copyright-year">2026</span> <strong class="text-white">AMERTA ROBOTECH</strong>. Hak Cipta Dilindungi Undang-Undang.</p>
                 <p class="text-slate-500">Desain Custom Blue PCB, Perangkat Lunak &amp; QR E-Modul merupakan kekayaan intelektual Tim AMERTA ROBOTECH.</p>
             </div>
         </div>
