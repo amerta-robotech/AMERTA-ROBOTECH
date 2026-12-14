@@ -1347,9 +1347,9 @@
                         <p class="text-sm text-slate-500">Pantau status pembayaran, pengemasan, dan nomor resi pengiriman.</p>
                     </div>
                     <div class="flex gap-2">
-                        <label for="order-search" class="sr-only">Cari nomor invoice</label>
-                        <input id="order-search" type="text" placeholder="Cari invoice (AMR-2026-...)" class="field-light sm:w-64 bg-white">
-                        <button onclick="loadOrders()" class="px-4 py-2 rounded-xl bg-obsidian-900 text-white text-xs font-bold shrink-0">Cari</button>
+                        <label for="order-search" class="sr-only">Masukkan nomor invoice atau resi</label>
+                        <input id="order-search" type="text" onkeydown="if(event.key==='Enter') searchOrderByInvoice()" placeholder="Masukkan No. Invoice (AMR-2026-...)" class="field-light sm:w-72 bg-white font-mono-tech text-xs sm:text-sm">
+                        <button onclick="searchOrderByInvoice()" class="btn-orange px-5 py-2 rounded-xl text-xs font-bold shrink-0">Lacak</button>
                     </div>
                 </div>
 
