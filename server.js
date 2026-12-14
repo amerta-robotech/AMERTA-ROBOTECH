@@ -1,20 +1,13 @@
 import http from 'node:http';
 import fs from 'node:fs/promises';
-import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import * as storage from './storage.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const IS_VERCEL = Boolean(process.env.VERCEL);
-const SEED_DATA_DIR = path.join(__dirname, 'data');
-const DATA_DIR = IS_VERCEL ? path.join(os.tmpdir(), 'amerta-data') : SEED_DATA_DIR;
 const PUBLIC_DIR = path.join(__dirname, 'public');
-const PRODUCTS_FILE = path.join(DATA_DIR, 'products.json');
-const ORDERS_FILE = path.join(DATA_DIR, 'orders.json');
-const FINANCE_FILE = path.join(DATA_DIR, 'finance.json');
-const SETTINGS_FILE = path.join(DATA_DIR, 'settings.json');
-const CUSTOMERS_FILE = path.join(DATA_DIR, 'customers.json');
 
 const PORT = Number(process.env.PORT || 3000);
 const ROLE_PINS = {
@@ -68,29 +61,6 @@ const CITY_ZONES = {
   'Makassar': { zone: 'EAST', base: 38000, etd: '4–6 hari' },
   'Balikpapan / Samarinda': { zone: 'EAST', base: 37000, etd: '4–6 hari' }
 };
-
-async function readJson(filePath, fallback) {
-  try {
-    const raw = await fs.readFile(filePath, 'utf8');
-    return JSON.parse(raw);
-  } catch {
-    if (IS_VERCEL && filePath.startsWith(DATA_DIR)) {
-      try {
-        const seedPath = path.join(SEED_DATA_DIR, path.basename(filePath));
-        const rawSeed = await fs.readFile(seedPath, 'utf8');
-        return JSON.parse(rawSeed);
-      } catch {
-        return fallback;
-      }
-    }
-    return fallback;
-  }
-}
-
-async function writeJson(filePath, data) {
-  await fs.mkdir(path.dirname(filePath), { recursive: true });
-  await fs.writeFile(filePath, JSON.stringify(data, null, 2), 'utf8');
-}
 
 function sendJson(res, status, payload) {
   const body = JSON.stringify(payload);
@@ -153,7 +123,7 @@ function inferSegment(text) {
 }
 
 async function upsertCustomerRecord(payload) {
-  const customers = await readJson(CUSTOMERS_FILE, []);
+  const customers = await storage.getCustomers();
   const normPhone = normalizePhone(payload.phone);
   const cleanName = String(payload.name || '').trim();
   if (!cleanName && !normPhone) return null;
@@ -181,8 +151,7 @@ async function upsertCustomerRecord(payload) {
       }
     }
     existing.updatedAt = now;
-    await writeJson(CUSTOMERS_FILE, customers);
-    return existing;
+    return storage.saveCustomer(existing);
   }
 
   const record = {
@@ -200,9 +169,7 @@ async function upsertCustomerRecord(payload) {
     createdAt: now,
     updatedAt: now
   };
-  customers.unshift(record);
-  await writeJson(CUSTOMERS_FILE, customers);
-  return record;
+  return storage.saveCustomer(record);
 }
 
 function buildCrmDirectory(customers, orders) {
@@ -277,7 +244,7 @@ function buildCrmDirectory(customers, orders) {
 }
 
 async function getSheetsConfig() {
-  const saved = await readJson(SETTINGS_FILE, {});
+  const saved = await storage.getSettings();
   const webhookUrl = (saved.sheetsWebhookUrl ?? ENV_SHEETS_WEBHOOK_URL ?? '').trim();
   const autoSync = saved.sheetsAutoSync !== false;
   return {
@@ -313,9 +280,9 @@ async function pushToGoogleSheets(payload, { force = false } = {}) {
     if (!res.ok) {
       return { synced: false, error: `HTTP ${res.status}: ${text.slice(0, 180)}` };
     }
-    const saved = await readJson(SETTINGS_FILE, {});
+    const saved = await storage.getSettings();
     saved.lastSyncedAt = new Date().toISOString();
-    await writeJson(SETTINGS_FILE, saved);
+    await storage.saveSettings(saved);
     return { synced: true, response: parsed || text.slice(0, 180), syncedAt: saved.lastSyncedAt };
   } catch (err) {
     return { synced: false, error: err.message || 'Gagal menghubungi Google Sheets' };
@@ -485,7 +452,7 @@ async function handleRequest(req, res) {
 
     // 1. GET /api/products
     if (method === 'GET' && pathname === '/api/products') {
-      const products = await readJson(PRODUCTS_FILE, []);
+      const products = await storage.getProducts();
       return sendJson(res, 200, {
         mode: MIDTRANS_SERVER_KEY ? 'midtrans' : 'sandbox-local',
         cities: Object.keys(CITY_ZONES),
@@ -496,7 +463,7 @@ async function handleRequest(req, res) {
     // 2. POST /api/shipping
     if (method === 'POST' && pathname === '/api/shipping') {
       const body = await parseBody(req);
-      const products = await readJson(PRODUCTS_FILE, []);
+      const products = await storage.getProducts();
       const items = Array.isArray(body.items) ? body.items : [];
       let totalWeightGrams = 0;
       for (const it of items) {
@@ -509,7 +476,7 @@ async function handleRequest(req, res) {
 
     // 3. GET /api/orders
     if (method === 'GET' && pathname === '/api/orders') {
-      const orders = await readJson(ORDERS_FILE, []);
+      const orders = await storage.getOrders();
       const q = (url.searchParams.get('q') || '').trim().toLowerCase();
       const filtered = q
         ? orders.filter(o => o.invoice.toLowerCase().includes(q) || o.customerName.toLowerCase().includes(q) || o.customerPhone.includes(q))
@@ -520,8 +487,7 @@ async function handleRequest(req, res) {
     // 4. GET /api/orders/:invoice
     const orderMatch = pathname.match(/^\/api\/orders\/([A-Z0-9-]+)$/);
     if (method === 'GET' && orderMatch) {
-      const orders = await readJson(ORDERS_FILE, []);
-      const order = orders.find(o => o.invoice === orderMatch[1]);
+      const order = await storage.getOrderByInvoice(orderMatch[1]);
       if (!order) return sendJson(res, 404, { error: 'Pesanan tidak ditemukan' });
       return sendJson(res, 200, { order });
     }
@@ -538,7 +504,7 @@ async function handleRequest(req, res) {
         return sendJson(res, 400, { error: 'Harap setujui Kebijakan Privasi terlebih dahulu.' });
       }
 
-      const products = await readJson(PRODUCTS_FILE, []);
+      const products = await storage.getProducts();
       const orderItems = [];
       let subtotal = 0;
       let totalWeightGrams = 0;
@@ -565,15 +531,11 @@ async function handleRequest(req, res) {
       const total = subtotal + chosenShip.cost;
 
       // Kurangi stok
-      for (const it of orderItems) {
-        const prod = products.find(p => p.id === it.productId);
-        if (prod) prod.stock = Math.max(0, prod.stock - it.qty);
-      }
-      await writeJson(PRODUCTS_FILE, products);
+      const updatedProducts = await storage.decrementProductStocks(orderItems);
 
-      const orders = await readJson(ORDERS_FILE, []);
-      const seq = 1001 + orders.length;
-      const invoice = `AMR-${new Date().getFullYear()}-${seq}`;
+      const orders = await storage.getOrders();
+      const maxSeq = orders.reduce((m, o) => Math.max(m, Number(String(o.invoice).split('-').pop()) || 1000), 1000);
+      const invoice = `AMR-${new Date().getFullYear()}-${maxSeq + 1}`;
       const payInfo = generatePaymentPayload(paymentMethod || 'QRIS', invoice);
       const now = new Date().toISOString();
 
@@ -608,21 +570,20 @@ async function handleRequest(req, res) {
         newOrder.midtransToken = midtrans.token;
       }
 
-      orders.unshift(newOrder);
-      await writeJson(ORDERS_FILE, orders);
+      const savedOrder = await storage.createOrder(newOrder);
       // Otomatis simpan ke database CRM pelanggan
       await upsertCustomerRecord({
-        name: newOrder.customerName,
-        phone: newOrder.customerPhone,
-        city: newOrder.destinationCity,
+        name: savedOrder.customerName,
+        phone: savedOrder.customerPhone,
+        city: savedOrder.destinationCity,
         source: 'CHECKOUT',
-        optInPromo: newOrder.optInPromo,
-        privacyConsent: newOrder.privacyConsent,
-        notes: newOrder.customerAddress
+        optInPromo: savedOrder.optInPromo,
+        privacyConsent: savedOrder.privacyConsent,
+        notes: savedOrder.customerAddress
       });
       // Auto-sync ke Google Sheets (fire-and-forget agar checkout tetap cepat)
-      pushToGoogleSheets({ action: 'upsert_order', order: newOrder, products }).catch(() => {});
-      return sendJson(res, 201, { order: newOrder });
+      pushToGoogleSheets({ action: 'upsert_order', order: savedOrder, products: updatedProducts }).catch(() => {});
+      return sendJson(res, 201, { order: savedOrder });
     }
 
     // 5b. POST /api/leads (Form Kontak / Kemitraan Sekolah masuk otomatis ke CRM)
@@ -658,35 +619,35 @@ async function handleRequest(req, res) {
     // 6. POST /api/orders/:invoice/simulate-pay (Mode Sandbox)
     const simPayMatch = pathname.match(/^\/api\/orders\/([A-Z0-9-]+)\/simulate-pay$/);
     if (method === 'POST' && simPayMatch) {
-      const orders = await readJson(ORDERS_FILE, []);
-      const order = orders.find(o => o.invoice === simPayMatch[1]);
+      const order = await storage.getOrderByInvoice(simPayMatch[1]);
       if (!order) return sendJson(res, 404, { error: 'Pesanan tidak ditemukan' });
       if (order.status !== 'MENUNGGU_BAYAR') {
         return sendJson(res, 400, { error: 'Pesanan ini sudah tidak dalam status Menunggu Pembayaran.' });
       }
       const now = new Date().toISOString();
-      order.status = 'DIKEMAS';
-      order.paidAt = now;
-      order.updatedAt = now;
-      await writeJson(ORDERS_FILE, orders);
-      pushToGoogleSheets({ action: 'upsert_order', order }).catch(() => {});
-      return sendJson(res, 200, { order });
+      const updated = await storage.updateOrderByInvoice(order.invoice, {
+        status: 'DIKEMAS',
+        paidAt: now,
+        updatedAt: now
+      });
+      pushToGoogleSheets({ action: 'upsert_order', order: updated }).catch(() => {});
+      return sendJson(res, 200, { order: updated });
     }
 
     // 7. POST /api/orders/:invoice/confirm (Pembeli klik "Pesanan Diterima")
     const confirmMatch = pathname.match(/^\/api\/orders\/([A-Z0-9-]+)\/confirm$/);
     if (method === 'POST' && confirmMatch) {
-      const orders = await readJson(ORDERS_FILE, []);
-      const order = orders.find(o => o.invoice === confirmMatch[1]);
+      const order = await storage.getOrderByInvoice(confirmMatch[1]);
       if (!order) return sendJson(res, 404, { error: 'Pesanan tidak ditemukan' });
       if (order.status !== 'DIKIRIM') {
         return sendJson(res, 400, { error: 'Pesanan hanya bisa dikonfirmasi setelah status Dikirim.' });
       }
-      order.status = 'SELESAI';
-      order.updatedAt = new Date().toISOString();
-      await writeJson(ORDERS_FILE, orders);
-      pushToGoogleSheets({ action: 'upsert_order', order }).catch(() => {});
-      return sendJson(res, 200, { order });
+      const updated = await storage.updateOrderByInvoice(order.invoice, {
+        status: 'SELESAI',
+        updatedAt: new Date().toISOString()
+      });
+      pushToGoogleSheets({ action: 'upsert_order', order: updated }).catch(() => {});
+      return sendJson(res, 200, { order: updated });
     }
 
     // 8. POST /api/webhooks/midtrans (Webhook resmi Midtrans dengan verifikasi SHA-512)
@@ -701,18 +662,17 @@ async function handleRequest(req, res) {
           return sendJson(res, 403, { error: 'Invalid signature' });
         }
       }
-      const orders = await readJson(ORDERS_FILE, []);
-      const order = orders.find(o => o.invoice === body.order_id);
+      const order = await storage.getOrderByInvoice(body.order_id);
       if (order) {
+        const patch = { updatedAt: new Date().toISOString() };
         if (body.transaction_status === 'settlement' || body.transaction_status === 'capture') {
-          order.status = 'DIKEMAS';
-          order.paidAt = new Date().toISOString();
+          patch.status = 'DIKEMAS';
+          patch.paidAt = new Date().toISOString();
         } else if (['cancel', 'deny', 'expire'].includes(body.transaction_status)) {
-          order.status = 'DIBATALKAN';
+          patch.status = 'DIBATALKAN';
         }
-        order.updatedAt = new Date().toISOString();
-        await writeJson(ORDERS_FILE, orders);
-        pushToGoogleSheets({ action: 'upsert_order', order }).catch(() => {});
+        const updated = await storage.updateOrderByInvoice(order.invoice, patch);
+        pushToGoogleSheets({ action: 'upsert_order', order: updated }).catch(() => {});
       }
       return sendJson(res, 200, { ok: true });
     }
@@ -726,16 +686,15 @@ async function handleRequest(req, res) {
       if (body.status && !allowed.includes(body.status)) {
         return sendJson(res, 400, { error: 'Status tidak valid' });
       }
-      const orders = await readJson(ORDERS_FILE, []);
-      const order = orders.find(o => o.invoice === adminOrderMatch[1]);
+      const order = await storage.getOrderByInvoice(adminOrderMatch[1]);
       if (!order) return sendJson(res, 404, { error: 'Pesanan tidak ditemukan' });
-      if (body.status) order.status = body.status;
-      if (typeof body.trackingNumber === 'string') order.trackingNumber = body.trackingNumber.trim();
-      if (order.status === 'DIKEMAS' && !order.paidAt) order.paidAt = new Date().toISOString();
-      order.updatedAt = new Date().toISOString();
-      await writeJson(ORDERS_FILE, orders);
-      pushToGoogleSheets({ action: 'upsert_order', order }).catch(() => {});
-      return sendJson(res, 200, { order });
+      const patch = { updatedAt: new Date().toISOString() };
+      if (body.status) patch.status = body.status;
+      if (typeof body.trackingNumber === 'string') patch.trackingNumber = body.trackingNumber.trim();
+      if ((body.status || order.status) === 'DIKEMAS' && !order.paidAt) patch.paidAt = new Date().toISOString();
+      const updated = await storage.updateOrderByInvoice(order.invoice, patch);
+      pushToGoogleSheets({ action: 'upsert_order', order: updated }).catch(() => {});
+      return sendJson(res, 200, { order: updated });
     }
 
     // 10. POST /api/admin/products (Tambah produk baru dari Dashboard Admin)
@@ -747,12 +706,13 @@ async function handleRequest(req, res) {
       if (!name || !Number.isFinite(price) || price < 0) {
         return sendJson(res, 400, { error: 'Nama produk dan harga valid wajib diisi.' });
       }
-      const products = await readJson(PRODUCTS_FILE, []);
+      const products = await storage.getProducts();
       const nextId = products.reduce((max, p) => Math.max(max, Number(p.id) || 0), 0) + 1;
       const specsRaw = Array.isArray(body.specs)
         ? body.specs
         : String(body.specs || '').split('\n').map(s => s.trim()).filter(Boolean);
 
+      const imgUrl = String(body.image || 'https://drive.google.com/thumbnail?id=1e6gVOFnuY-hFWUS4-oMvuezGnH90fRBb&sz=w900').trim();
       const newProduct = {
         id: nextId,
         name,
@@ -761,17 +721,18 @@ async function handleRequest(req, res) {
         levelCode: String(body.levelCode || `PRD ${String(nextId).padStart(2, '0')}`).trim(),
         price: Math.round(price),
         ...(body.originalPrice && Number(body.originalPrice) > 0 ? { originalPrice: Math.round(Number(body.originalPrice)) } : {}),
-        ...(body.costPrice && Number(body.costPrice) >= 0 ? { costPrice: Math.round(Number(body.costPrice)) } : {}),
+        ...(body.costPrice !== undefined && body.costPrice !== '' && Number(body.costPrice) >= 0 ? { costPrice: Math.round(Number(body.costPrice)) } : {}),
         weightGrams: Math.max(50, Math.round(Number(body.weightGrams) || 350)),
         stock: Math.max(0, Math.floor(Number(body.stock) || 0)),
-        image: String(body.image || 'https://drive.google.com/thumbnail?id=1e6gVOFnuY-hFWUS4-oMvuezGnH90fRBb&sz=w900').trim(),
+        image: imgUrl,
+        images: [imgUrl],
         shortDesc: String(body.shortDesc || 'Produk resmi AMERTA ROBOTECH.').trim(),
         specs: specsRaw
       };
-      products.push(newProduct);
-      await writeJson(PRODUCTS_FILE, products);
-      pushToGoogleSheets({ action: 'sync_products', products }).catch(() => {});
-      return sendJson(res, 201, { product: newProduct, products });
+      const saved = await storage.saveProduct(newProduct, true);
+      const updatedList = await storage.getProducts();
+      pushToGoogleSheets({ action: 'sync_products', products: updatedList }).catch(() => {});
+      return sendJson(res, 201, { product: saved, products: updatedList });
     }
 
     // 11. PATCH /api/admin/products/:id (Update harga, stok, atau detail produk)
@@ -780,7 +741,7 @@ async function handleRequest(req, res) {
       if (!requirePermission(req, res, url, 'products:write')) return;
       const prodId = Number(adminProdMatch[1]);
       const body = await parseBody(req);
-      const products = await readJson(PRODUCTS_FILE, []);
+      const products = await storage.getProducts();
       const product = products.find(p => p.id === prodId);
       if (!product) return sendJson(res, 404, { error: 'Produk tidak ditemukan' });
 
@@ -789,7 +750,11 @@ async function handleRequest(req, res) {
       if (typeof body.badge === 'string') product.badge = body.badge.trim();
       if (typeof body.levelCode === 'string' && body.levelCode.trim()) product.levelCode = body.levelCode.trim();
       if (typeof body.shortDesc === 'string') product.shortDesc = body.shortDesc.trim();
-      if (typeof body.image === 'string' && body.image.trim()) product.image = body.image.trim();
+      if (typeof body.image === 'string' && body.image.trim()) {
+        product.image = body.image.trim();
+        if (!Array.isArray(product.images) || !product.images.length) product.images = [product.image];
+        else product.images[0] = product.image;
+      }
 
       if (body.price !== undefined) {
         const p = Number(body.price);
@@ -821,34 +786,49 @@ async function handleRequest(req, res) {
           : String(body.specs || '').split('\n').map(s => s.trim()).filter(Boolean);
       }
 
-      await writeJson(PRODUCTS_FILE, products);
-      pushToGoogleSheets({ action: 'sync_products', products }).catch(() => {});
-      return sendJson(res, 200, { product, products });
+      const saved = await storage.saveProduct(product, false);
+      const updatedList = await storage.getProducts();
+      pushToGoogleSheets({ action: 'sync_products', products: updatedList }).catch(() => {});
+      return sendJson(res, 200, { product: saved, products: updatedList });
     }
 
     // 12. DELETE /api/admin/products/:id (Hapus produk)
     if (method === 'DELETE' && adminProdMatch) {
       if (!requirePermission(req, res, url, 'products:delete')) return;
       const prodId = Number(adminProdMatch[1]);
-      const products = await readJson(PRODUCTS_FILE, []);
-      const idx = products.findIndex(p => p.id === prodId);
-      if (idx === -1) return sendJson(res, 404, { error: 'Produk tidak ditemukan' });
-      const [removed] = products.splice(idx, 1);
-      await writeJson(PRODUCTS_FILE, products);
-      pushToGoogleSheets({ action: 'sync_products', products }).catch(() => {});
-      return sendJson(res, 200, { removed, products });
+      const removed = await storage.deleteProductById(prodId);
+      if (!removed) return sendJson(res, 404, { error: 'Produk tidak ditemukan' });
+      const updatedList = await storage.getProducts();
+      pushToGoogleSheets({ action: 'sync_products', products: updatedList }).catch(() => {});
+      return sendJson(res, 200, { removed, products: updatedList });
     }
 
-    // 13. GET /api/admin/finance (Ringkasan keuangan, buku kas & status Google Sheets)
+    // 13. GET /api/admin/finance (Ringkasan keuangan, buku kas & status Google Sheets + Storage)
     if (method === 'GET' && pathname === '/api/admin/finance') {
       if (!requirePermission(req, res, url, 'finance:read')) return;
-      const [orders, manualEntries, sheets] = await Promise.all([
-        readJson(ORDERS_FILE, []),
-        readJson(FINANCE_FILE, []),
-        getSheetsConfig()
+      const [orders, manualEntries, sheets, storageInfo] = await Promise.all([
+        storage.getOrders(),
+        storage.getFinanceEntries(),
+        getSheetsConfig(),
+        storage.getStorageStatus()
       ]);
       const summary = buildFinanceSummary(orders, manualEntries);
-      return sendJson(res, 200, { summary, manualEntries, orders, sheets });
+      return sendJson(res, 200, { summary, manualEntries, orders, sheets, storage: storageInfo });
+    }
+
+    // 13b. GET /api/admin/storage (Status database & migrasi Supabase)
+    if (method === 'GET' && pathname === '/api/admin/storage') {
+      if (!requirePermission(req, res, url, 'orders:read')) return;
+      const status = await storage.getStorageStatus();
+      return sendJson(res, 200, status);
+    }
+
+    // 13c. POST /api/admin/storage/migrate (Migrasi semua data JSON ke Supabase Cloud)
+    if (method === 'POST' && pathname === '/api/admin/storage/migrate') {
+      if (!requirePermission(req, res, url, 'settings:write')) return;
+      const counts = await storage.migrateSeedToSupabase();
+      const status = await storage.getStorageStatus();
+      return sendJson(res, 200, { ok: true, counts, storage: status });
     }
 
     // 14. POST /api/admin/finance (Catat pemasukan/pengeluaran manual)
@@ -861,7 +841,6 @@ async function handleRequest(req, res) {
       if (!description || !Number.isFinite(amount) || amount <= 0) {
         return sendJson(res, 400, { error: 'Keterangan dan nominal (> 0) wajib diisi.' });
       }
-      const entries = await readJson(FINANCE_FILE, []);
       const now = new Date().toISOString();
       const entry = {
         id: `FIN-${Date.now().toString(36).toUpperCase()}`,
@@ -874,21 +853,17 @@ async function handleRequest(req, res) {
         notes: String(body.notes || '').trim(),
         createdAt: now
       };
-      entries.unshift(entry);
-      await writeJson(FINANCE_FILE, entries);
-      const syncResult = await pushToGoogleSheets({ action: 'upsert_finance', entry });
-      return sendJson(res, 201, { entry, syncResult });
+      const saved = await storage.createFinanceEntry(entry);
+      const syncResult = await pushToGoogleSheets({ action: 'upsert_finance', entry: saved });
+      return sendJson(res, 201, { entry: saved, syncResult });
     }
 
     // 15. DELETE /api/admin/finance/:id (Hapus catatan keuangan manual)
     const finDelMatch = pathname.match(/^\/api\/admin\/finance\/([A-Z0-9-]+)$/);
     if (method === 'DELETE' && finDelMatch) {
       if (!requirePermission(req, res, url, 'finance:write')) return;
-      const entries = await readJson(FINANCE_FILE, []);
-      const idx = entries.findIndex(e => e.id === finDelMatch[1]);
-      if (idx === -1) return sendJson(res, 404, { error: 'Catatan keuangan tidak ditemukan' });
-      const [removed] = entries.splice(idx, 1);
-      await writeJson(FINANCE_FILE, entries);
+      const removed = await storage.deleteFinanceEntryById(finDelMatch[1]);
+      if (!removed) return sendJson(res, 404, { error: 'Catatan keuangan tidak ditemukan' });
       return sendJson(res, 200, { removed });
     }
 
@@ -896,7 +871,7 @@ async function handleRequest(req, res) {
     if (method === 'PATCH' && pathname === '/api/admin/settings') {
       if (!requirePermission(req, res, url, 'settings:write')) return;
       const body = await parseBody(req);
-      const saved = await readJson(SETTINGS_FILE, {});
+      const saved = await storage.getSettings();
       if (typeof body.sheetsWebhookUrl === 'string') {
         const trimmed = body.sheetsWebhookUrl.trim();
         if (trimmed && !/^https:\/\/script\.google\.com\//.test(trimmed) && !/^https?:\/\//.test(trimmed)) {
@@ -907,7 +882,7 @@ async function handleRequest(req, res) {
       if (typeof body.sheetsAutoSync === 'boolean') {
         saved.sheetsAutoSync = body.sheetsAutoSync;
       }
-      await writeJson(SETTINGS_FILE, saved);
+      await storage.saveSettings(saved);
       const sheets = await getSheetsConfig();
       return sendJson(res, 200, { sheets });
     }
@@ -916,10 +891,10 @@ async function handleRequest(req, res) {
     if (method === 'POST' && pathname === '/api/admin/sheets/sync-all') {
       if (!requirePermission(req, res, url, 'finance:write')) return;
       const [orders, manualEntries, products, rawCustomers] = await Promise.all([
-        readJson(ORDERS_FILE, []),
-        readJson(FINANCE_FILE, []),
-        readJson(PRODUCTS_FILE, []),
-        readJson(CUSTOMERS_FILE, [])
+        storage.getOrders(),
+        storage.getFinanceEntries(),
+        storage.getProducts(),
+        storage.getCustomers()
       ]);
       const summary = buildFinanceSummary(orders, manualEntries);
       const crm = buildCrmDirectory(rawCustomers, orders);
@@ -937,8 +912,8 @@ async function handleRequest(req, res) {
     if (method === 'GET' && pathname === '/api/admin/crm') {
       if (!requirePermission(req, res, url, 'crm:read')) return;
       const [rawCustomers, orders] = await Promise.all([
-        readJson(CUSTOMERS_FILE, []),
-        readJson(ORDERS_FILE, [])
+        storage.getCustomers(),
+        storage.getOrders()
       ]);
       const crm = buildCrmDirectory(rawCustomers, orders);
       return sendJson(res, 200, crm);
@@ -961,7 +936,7 @@ async function handleRequest(req, res) {
       if (!requirePermission(req, res, url, 'crm:write')) return;
       const id = crmMatch[1];
       const body = await parseBody(req);
-      const customers = await readJson(CUSTOMERS_FILE, []);
+      const customers = await storage.getCustomers();
       let target = customers.find(c => c.id === id);
       if (!target && body.phone) {
         target = await upsertCustomerRecord({
@@ -984,19 +959,15 @@ async function handleRequest(req, res) {
       if (typeof body.optInPromo === 'boolean') target.optInPromo = body.optInPromo;
       if (typeof body.notes === 'string') target.notes = body.notes.trim();
       target.updatedAt = new Date().toISOString();
-      await writeJson(CUSTOMERS_FILE, customers);
-      return sendJson(res, 200, { customer: target });
+      const saved = await storage.saveCustomer(target);
+      return sendJson(res, 200, { customer: saved });
     }
 
     // 17e. DELETE /api/admin/crm/:id (Hapus kontak CRM)
     if (method === 'DELETE' && crmMatch) {
       if (!requirePermission(req, res, url, 'crm:write')) return;
-      const id = crmMatch[1];
-      const customers = await readJson(CUSTOMERS_FILE, []);
-      const idx = customers.findIndex(c => c.id === id);
-      if (idx === -1) return sendJson(res, 404, { error: 'Kontak tidak ditemukan (kontak dari histori order tidak bisa dihapus permanen).' });
-      const [removed] = customers.splice(idx, 1);
-      await writeJson(CUSTOMERS_FILE, customers);
+      const removed = await storage.deleteCustomerById(crmMatch[1]);
+      if (!removed) return sendJson(res, 404, { error: 'Kontak tidak ditemukan (kontak dari histori order tidak bisa dihapus permanen).' });
       return sendJson(res, 200, { removed });
     }
 
@@ -1009,8 +980,8 @@ async function handleRequest(req, res) {
 
       if (type === 'crm') {
         const [rawCustomers, orders] = await Promise.all([
-          readJson(CUSTOMERS_FILE, []),
-          readJson(ORDERS_FILE, [])
+          storage.getCustomers(),
+          storage.getOrders()
         ]);
         const crm = buildCrmDirectory(rawCustomers, orders);
         const csv = toCsv(
@@ -1025,7 +996,7 @@ async function handleRequest(req, res) {
       }
 
       if (type === 'products') {
-        const products = await readJson(PRODUCTS_FILE, []);
+        const products = await storage.getProducts();
         const csv = toCsv(
           ['ID', 'Kode', 'Nama Produk', 'Kategori', 'Harga Jual (Rp)', 'Harga Coret (Rp)', 'Modal/HPP (Rp)', 'Stok', 'Berat (g)'],
           products.map(p => [p.id, p.levelCode, p.name, p.category, p.price, p.originalPrice || '', p.costPrice || '', p.stock, p.weightGrams])
@@ -1038,8 +1009,8 @@ async function handleRequest(req, res) {
       }
 
       const [orders, manualEntries] = await Promise.all([
-        readJson(ORDERS_FILE, []),
-        readJson(FINANCE_FILE, [])
+        storage.getOrders(),
+        storage.getFinanceEntries()
       ]);
       const rows = [];
       for (const o of orders) {

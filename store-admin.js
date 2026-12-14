@@ -474,8 +474,78 @@
         if (!auth.tabs.includes(activeAdminTab)) {
             activeAdminTab = auth.tabs[0] || 'orders';
         }
+        window.refreshStorageStatus();
         window.showAdminTab(activeAdminTab);
     }
+
+    window.refreshStorageStatus = async function () {
+        if (!currentAdminAuth) return;
+        try {
+            const res = await fetch('/api/admin/storage', { headers: { 'x-admin-pin': getAdminPin() } });
+            if (!res.ok) return;
+            const st = await res.json();
+            applyStorageStatusUI(st);
+        } catch {}
+    };
+
+    function applyStorageStatusUI(st) {
+        if (!st) return;
+        const headerBadge = document.getElementById('admin-storage-badge');
+        const modeBadge = document.getElementById('storage-mode-badge');
+        const desc = document.getElementById('storage-mode-desc');
+        const migBtn = document.getElementById('migrate-supabase-btn');
+
+        const isPerm = Boolean(st.persistent);
+        const cls = st.mode === 'supabase'
+            ? 'font-mono-tech text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200'
+            : st.mode === 'supabase-error'
+                ? 'font-mono-tech text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200'
+                : 'font-mono-tech text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200';
+
+        if (headerBadge) {
+            headerBadge.textContent = st.label || st.mode;
+            headerBadge.className = cls;
+            headerBadge.classList.remove('hidden');
+        }
+        if (modeBadge) {
+            modeBadge.textContent = st.label || st.mode;
+            modeBadge.className = cls;
+        }
+        if (desc) {
+            if (st.mode === 'supabase') {
+                desc.textContent = 'Database PostgreSQL Supabase aktif. Seluruh produk, stok, pesanan, keuangan, dan CRM tersimpan permanen di cloud.';
+            } else if (st.mode === 'supabase-error') {
+                desc.textContent = `Environment Supabase terdeteksi, tetapi tabel belum siap (${st.lastError || 'jalankan supabase/schema.sql di SQL Editor Supabase'}).`;
+            } else if (st.mode === 'vercel-tmp') {
+                desc.textContent = 'Mode sementara (/tmp Vercel). Tambahkan SUPABASE_URL & SUPABASE_SERVICE_ROLE_KEY di Vercel agar data tersimpan permanen 100%.';
+            } else {
+                desc.textContent = 'Mode JSON Lokal (data/*.json). Untuk cloud permanen, isi SUPABASE_URL & SUPABASE_SERVICE_ROLE_KEY.';
+            }
+        }
+        if (migBtn) {
+            const canMigrate = Boolean(st.supabaseReady && currentAdminAuth?.perms?.includes('settings:write'));
+            migBtn.classList.toggle('hidden', !canMigrate);
+        }
+        void isPerm;
+    }
+
+    window.migrateToSupabase = async function () {
+        const btn = document.getElementById('migrate-supabase-btn');
+        if (btn) { btn.disabled = true; btn.textContent = 'Memigrasi...'; }
+        try {
+            const res = await fetch('/api/admin/storage/migrate', {
+                method: 'POST',
+                headers: { 'x-admin-pin': getAdminPin() }
+            });
+            const data = await res.json();
+            if (!res.ok) return notify(data.error || 'Migrasi gagal');
+            const c = data.counts || {};
+            notify(`Migrasi ke Supabase sukses! (${c.products || 0} produk, ${c.orders || 0} order, ${c.finance || 0} kas, ${c.customers || 0} CRM)`);
+            if (data.storage) applyStorageStatusUI(data.storage);
+        } finally {
+            if (btn) { btn.disabled = false; btn.textContent = 'Migrasi Data Awal ke Supabase'; }
+        }
+    };
 
     window.loginAdminRole = async function (silent = false) {
         if (!window.IS_BACKEND_ACTIVE) {
@@ -779,6 +849,7 @@
         document.getElementById('sheets-last-sync').textContent = sh.lastSyncedAt
             ? `Sinkronisasi terakhir: ${new Date(sh.lastSyncedAt).toLocaleString('id-ID')}`
             : 'Sinkronisasi terakhir: belum pernah';
+        if (data.storage) applyStorageStatusUI(data.storage);
 
         renderFinanceLedger();
     }
