@@ -1366,6 +1366,7 @@
                         <div class="flex flex-wrap items-center gap-2">
                             <span class="font-mono-tech text-xs font-bold uppercase tracking-wider text-sig-600">Panel Internal Tim AMERTA</span>
                             <span id="admin-role-badge" class="font-mono-tech text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">Belum Login</span>
+                            <span id="admin-storage-badge" class="hidden font-mono-tech text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">Storage: ...</span>
                         </div>
                         <h1 class="font-heading text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Dashboard Admin &amp; CRM</h1>
                     </div>
@@ -1436,6 +1437,21 @@
 
                 <div id="admin-panel-finance" class="admin-panel hidden space-y-6">
                     <div id="finance-stats" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+                    <!-- Status Database & Migrasi Supabase -->
+                    <div id="storage-status-card" class="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h2 class="font-heading font-bold text-base text-slate-900">Status Penyimpanan Database</h2>
+                                <span id="storage-mode-badge" class="font-mono-tech text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">Memeriksa...</span>
+                            </div>
+                            <p id="storage-mode-desc" class="text-xs text-slate-500 mt-1">Untuk penyimpanan permanen di Vercel, hubungkan Supabase (`SUPABASE_URL` &amp; `SUPABASE_SERVICE_ROLE_KEY`) dan jalankan `supabase/schema.sql`.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 shrink-0">
+                            <button id="migrate-supabase-btn" onclick="migrateToSupabase()" class="hidden px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Migrasi Data Awal ke Supabase</button>
+                            <button onclick="refreshStorageStatus()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Cek Koneksi DB</button>
+                        </div>
+                    </div>
 
                     <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-4">
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
